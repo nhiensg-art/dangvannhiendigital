@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ĐẶNG VĂN NHIÊN DIGITAL – phương án B: chữ N dạng mạch">
+  <title>Phương án B – Chữ N dạng mạch điện tử</title>
+  <rect x="4" y="8" width="56" height="52" rx="14" fill="#B3000F"/>
+  <rect x="4" y="4" width="56" height="52" rx="14" fill="#F00016"/>
+  <path d="M19 43 V17 L45 43 V17" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="19" cy="43" r="4.2" fill="#FFD54A"/>
+  <circle cx="45" cy="17" r="4.2" fill="#FFD54A"/>
+  <circle cx="32" cy="30" r="2.6" fill="#FFFFFF"/>
+</svg>

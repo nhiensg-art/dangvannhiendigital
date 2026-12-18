@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ĐẶNG VĂN NHIÊN DIGITAL – phương án C: ngoặc mã ĐVN">
+  <title>Phương án C – Ngoặc mã ‹ĐVN›</title>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#123D82"/>
+  <path d="M14 22 L7 32 L14 42" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 22 L57 32 L50 42" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="38.5" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, Helvetica, sans-serif" font-weight="800" font-size="17" fill="#FFFFFF" letter-spacing="-0.5">ĐVN</text>
+  <rect x="19" y="45" width="26" height="4" rx="2" fill="#FFD54A"/>
+  <rect x="19" y="45" width="8" height="4" rx="2" fill="#F00016"/>
+</svg>
