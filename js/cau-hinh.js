@@ -1,6 +1,6 @@
 window.CDS = window.CDS || {};
 CDS.cauHinh = {
-    phienBan: "2.2.22 · 18/12/2026",
+    phienBan: "2.2.27 · 18/12/2026",
     cheDo: "duyet",
     moRong: { congKhai: true, daoTao: true },
     datMua: false,
@@ -74,6 +74,7 @@ CDS.cauHinh = {
         manHinh: "assets/tammi-man-hinh.webp",
         tuNgay: "01/09/2026"
     },
+    demLuot: { diemDem: "", ma: "dvn" },
     tiepNhan: {
         diemNhan: "",
         emailNhan: "",
