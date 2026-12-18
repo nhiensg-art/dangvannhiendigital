@@ -64,6 +64,7 @@
         "dt": '<path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>',
         "thu": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
         "mui": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+        "phong": '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
         "tim": '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
         "qr": '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M20 20v.01M17 20v.01M20 17v.01"/>',
         "chat": '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/>',
@@ -258,7 +259,7 @@
     }
     var MENU = [
         ["trang-chu", "Trang chủ", "Trang chủ"], ["san-pham", "Sản phẩm", "Sản phẩm – Dịch vụ"], ["giai-phap", "Giải pháp", "Giải pháp chuyển đổi số"],
-        ["ai", "AI & Tự động hóa", "AI & Tự động hóa", 1], ["dao-tao", "Đào tạo AI", "Đào tạo AI", 1], ["tu-van", "Tư vấn", "Tư vấn", 1], ["du-an", "Dự án", "Dự án thực chiến"],
+        ["ai", "AI & Tự động hóa", "AI & Tự động hóa", 1], ["dao-tao", "Đào tạo AI", "Đào tạo AI", "dt"], ["tu-van", "Tư vấn", "Tư vấn", 1], ["du-an", "Dự án", "Dự án thực chiến"],
         ["bai-viet", "Góc nhìn", "Góc nhìn công nghệ"], ["gioi-thieu", "Giới thiệu", "Giới thiệu"]
     ];
     function megaSP() {
@@ -336,7 +337,7 @@
         goi();
         capNhatNutQT();
     }
-    function menuHien() { return MENU.filter(function (m) { return (m[0] !== "bai-viet" || DUYET || dsBaiViet().length) && (!m[3] || mo()); }); }
+    function menuHien() { return MENU.filter(function (m) { return (m[0] !== "bai-viet" || DUYET || dsBaiViet().length) && (!m[3] || (m[3] === "dt" ? moDT() : mo())); }); }
     function moNganKeo(mo) {
         $("#ngan-keo").hidden = !mo;
         $("#nut-menu").setAttribute("aria-expanded", mo ? "true" : "false");
@@ -623,8 +624,10 @@
         if (CNG.length)
             h += '<section class="dai" id="cong-nghe"><div class="khung">' + dauDai("Công nghệ tương lai", "Công nghệ đang định hình chuyển đổi số", "Giới thiệu chung về từng công nghệ và sản phẩm Viettel liên quan.") +
                 '<div class="luoi-cn truot ds-gon">' + CNG.map(theCN).join("") + "</div></div></section>";
+        if (moDT())
+            h += khuDaoTaoTC();
         if (mo())
-            h += khuDaoTaoTC() + khuTuVanTC();
+            h += khuTuVanTC();
         if (duAn.length || DUYET) {
             h += '<section class="dai"><div class="khung">' + dauDai("Dự án", "Dự án tiêu biểu", "Các dự án đã triển khai và được phép công bố.", duAn.length ? '<a class="lk" href="' + lk("du-an") + '">Xem tất cả ' + bt("mui") + "</a>" : "") +
                 (duAn.length ? '<div class="luoi-sp">' + duAn.slice(0, 3).map(theND).join("") + "</div>" : oTrong("Chưa có dự án nào được duyệt công bố", "Mục này chỉ hiện dự án thật, đã được phép công bố. Khi trống, bản công khai sẽ tự ẩn mục này.")) + "</div></section>";
@@ -650,12 +653,15 @@
         h += '<section class="dai kem" id="ket-noi"><div class="khung">' + dauDai("Kết nối", "Kết nối và tư vấn", "Khảo sát hiện trạng, đề xuất lộ trình, báo giá theo nhu cầu. Kênh liên lạc chính là Viettel Tammi, điện thoại và email.") +
             '<div class="kn-luoi"><div class="kn-cta"><h3>Khảo sát, đề xuất lộ trình chuyển đổi số</h3><p>Anh chị để lại thông tin trong một phút. Tôi hoặc đầu mối phụ trách sẽ liên hệ theo thời gian anh chị chọn.</p>' +
             '<div class="hang-nut"><a class="nut nut-do" href="' + lk("dang-ky") + '" data-dk="tu-van">Tư vấn sản phẩm</a><a class="nut nut-xanh" href="' + lk("dang-ky") + '" data-dk="tu-van-cds">Tư vấn chuyển đổi số</a><a class="nut nut-vien phu" href="' + lk("dang-ky") + '" data-dk="khao-sat">Khảo sát doanh nghiệp</a>' +
-            (mo() ? '<a class="nut nut-vien phu" href="' + lk("dang-ky") + '" data-dk="dao-tao-ai">Đăng ký đào tạo AI</a><a class="nut nut-vien phu" href="' + lk("dang-ky") + '" data-dk="nhan-kien-thuc">Nhận kiến thức công nghệ</a>' : "") +
+            (moDT() ? '<a class="nut nut-vien phu" href="' + lk("dang-ky") + '" data-dk="dao-tao-ai">Đăng ký đào tạo AI</a><a class="nut nut-vien phu" href="' + lk("dang-ky") + '" data-dk="nhan-kien-thuc">Nhận kiến thức công nghệ</a>' : "") +
             '<a class="nut nut-vien" href="' + lk("dang-ky") + '" data-dk="bao-gia">Yêu cầu báo giá</a></div>' +
-            '<p class="kn-ghi">Khảo sát doanh nghiệp' + (mo() ? ", đào tạo AI, nhận kiến thức" : "") + ': chọn trong mẫu đăng ký.</p>' + khoiLienHe() + "</div>" + khoiTammiQR() + "</div></div></section>";
+            '<p class="kn-ghi">Khảo sát doanh nghiệp' + (moDT() ? ", đào tạo AI, nhận kiến thức" : "") + ': chọn trong mẫu đăng ký.</p>' + khoiLienHe() + "</div>" + khoiTammiQR() + "</div></div></section>";
         return h;
     }
     function mo() { return DUYET || !!(C.moRong && C.moRong.congKhai); }
+    function moDT() { return mo() || !!(C.moRong && C.moRong.daoTao); }
+    function acCo(r) { return DUYET || (CDS.academy && CDS.academy.menu || []).some(function (m) { return m[0] === r; }); }
+    function daDuyet(ngay) { return (DUYET ? "Anh đã duyệt " : "Đã duyệt ") + (ngay || ""); }
     function coDatMua() { return DUYET || C.datMua !== false; }
     var KH = CDS.khoaHoc || [], DVTV = CDS.dichVuTV || [], DGS = CDS.danhGiaSo || [];
     function khTheoId(id) { return KH.filter(function (k) { return k.id === id; })[0]; }
@@ -734,7 +740,7 @@
             '<pre class="tin" id="pr-' + p.id + '">' + esc(p.nd) + "</pre>" + (gon ? "" : '<p class="pr-tc"><b>Tùy chỉnh:</b> ' + esc(p.tuyChinh) + "</p>") +
             '<div class="pr-chan"><button class="nut nut-vien nut-nho" data-chep-tu="pr-' + p.id + '">Sao chép Prompt</button>' + chipCD(p.cd) + "</div></div>";
     }
-    function tvBanXemThu() { return '<p class="ac-luu">' + bt("khien") + "<span>Bản xem thử, chờ anh duyệt. Chưa công bố học phí, lịch khai giảng, chứng nhận. Không dùng dữ liệu khách hàng thật trong bài tập.</span></p>"; }
+    function tvBanXemThu() { return '<p class="ac-luu">' + bt("khien") + "<span>" + (DUYET ? "Bản xem thử, chờ anh duyệt. " : "") + "Chưa công bố học phí, lịch khai giảng, chứng nhận. Không dùng dữ liệu khách hàng thật trong bài tập.</span></p>"; }
     function daoTaoTrang() {
         var h = acMenu("dao-tao") + '<section class="ac-hero"><div class="khung"><div class="ach-chu"><span class="nhan">DVN ACADEMY</span><h1>ĐÀO TẠO AI THỰC&nbsp;CHIẾN</h1>' +
             "<p>Từ sử dụng AI đến xây dựng hệ điều hành AI của riêng bạn.</p><strong>" + esc(AC.khauHieu) + "</strong>" +
@@ -747,16 +753,23 @@
         h += '<section class="dai"><div class="khung">' + dauDai("Chuyên đề", "Hai mươi bốn chuyên đề thực hành", "Một chuyên đề – một bộ nội dung gốc, dùng chung cho nhiều chương trình.", '<a class="lk" href="' + lk("ac-khoa-hoc") + '">Xem cả 24 chuyên đề ' + bt("mui") + "</a>") +
             '<div class="luoi-mini">' + CD.map(function (c) { var cp = capSo(c.cap); return '<a class="cd-mini" href="' + lkCD(c.id) + '"><span class="so m-' + cp.mau + '">' + c.id + "</span><b>" + esc(c.ten) + '</b><i class="cham-tt m-' + ttKHObj(c.tt).mau + '" title="' + esc(ttKHObj(c.tt).ten) + '"></i></a>'; }).join("") + "</div>" +
             '<div class="tt-day ac-tt">' + (CDS.trangThaiKH || []).map(function (t) { return ttKH(t.id) + "<small>" + CD.filter(function (c) { return c.tt === t.id; }).length + "</small>"; }).join("") + "</div>" +
-            '<p class="ghi-chu xam">“Đã thực hành” nghĩa là tôi đã làm thực tế; giáo trình, slide, video đang biên soạn. Hiện 24 chuyên đề mới có đề cương.</p></div></section>';
-        h += '<section class="dai kem"><div class="khung">' + dauDai("Thư viện", "Prompt và Skill", "Bản đào tạo đã loại bỏ dữ liệu riêng. Sao chép, sửa phần trong ngoặc vuông rồi dùng.") +
-            '<div class="ac-hai"><div><div class="luoi-pr mot">' + (AC.prompt || []).slice(0, 2).map(function (p) { return thePrompt(p, true); }).join("") + '</div><a class="lk" href="' + lk("ac-prompt") + '">Cả ' + (AC.prompt || []).length + " Prompt " + bt("mui") + "</a></div>" +
-            '<div class="khoi"><h3>Một Skill chuẩn có 11 thành phần</h3><ol class="ds-gon so-thu-tu cot2">' + (AC.khungSkill || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ol><a class="lk" href="' + lk("ac-skill") + '">Thư viện Skill ' + bt("mui") + "</a></div></div></div></section>";
-        h += '<section class="dai"><div class="khung">' + dauDai("Thư viện", "Template dùng ngay", "Mẫu có sẵn được đánh dấu; các mẫu còn lại đang xây dựng.", '<a class="lk" href="' + lk("ac-template") + '">Thư viện Template ' + bt("mui") + "</a>") +
-            '<div class="chip-hang lon">' + (AC.template || []).map(function (t) { return '<a class="chip' + (t.co !== "chua" ? " co" : "") + '" href="' + lk("ac-template") + '">' + (t.co !== "chua" ? bt("tick") : "") + esc(t.ten) + "</a>"; }).join("") + "</div></div></section>";
-        h += '<section class="dai kem"><div class="khung">' + dauDai("Công cụ", "Công cụ AI theo nhu cầu", "Chọn công cụ theo việc cần làm, không theo trào lưu.", '<a class="lk" href="' + lk("ac-cong-cu") + '">Thư viện công cụ ' + bt("mui") + "</a>") +
-            '<div class="luoi-nhu-cau">' + (AC.congCu || []).map(function (g, i) { return '<a class="nc-the" href="' + lk("ac-cong-cu") + '"><span class="o3d m-' + ["xanh", "vang", "do"][i % 3] + '">' + bt(["chat", "tai-lieu", "man-hinh", "ve", "phat", "gio"][i] || "ai") + "</span><b>" + esc(g.nhom) + "</b><small>" + g.ds.map(function (x) { return esc(x.ten); }).join(" · ") + "</small></a>"; }).join("") + "</div></div></section>";
-        h += '<section class="dai"><div class="khung">' + dauDai("Case Study", "Bài toán thực tế đang đóng gói", "Chỉ công bố khi có kết quả đo được và được phép chia sẻ.", '<a class="lk" href="' + lk("ac-case") + '">Tất cả Case Study ' + bt("mui") + "</a>") +
-            '<div class="luoi-case truot">' + (AC.caseStudy || []).slice(0, 3).map(theCase).join("") + "</div></div></section>";
+            '<p class="ghi-chu xam">“Đã thực hành” nghĩa là tôi đã làm thực tế. ' + (function () {
+            var sl = CD.filter(function (c) { var s = (AC.slidePDF || {})[c.id]; return s && s.tt === "duyet"; }).length, gt = CD.filter(function (c) { return c.gt && c.gt.duyet; }).map(function (c) { return c.id; });
+            return (sl ? sl + " chuyên đề đã có slide bài giảng" + (sl < CD.length ? "" : " (đủ cả " + CD.length + ")") + "; " : "") + (gt.length ? "giáo trình đầy đủ: " + gt.join(", ") + "; " : "") + "video đang chuẩn bị.";
+        })() + "</p></div></section>";
+        if ((AC.prompt || []).length)
+            h += '<section class="dai kem"><div class="khung">' + dauDai("Thư viện", "Prompt và Skill", "Bản đào tạo đã loại bỏ dữ liệu riêng. Sao chép, sửa phần trong ngoặc vuông rồi dùng.") +
+                '<div class="ac-hai"><div><div class="luoi-pr mot">' + (AC.prompt || []).slice(0, 2).map(function (p) { return thePrompt(p, true); }).join("") + '</div><a class="lk" href="' + lk("ac-prompt") + '">Cả ' + (AC.prompt || []).length + " Prompt " + bt("mui") + "</a></div>" +
+                '<div class="khoi"><h3>Một Skill chuẩn có 11 thành phần</h3><ol class="ds-gon so-thu-tu cot2">' + (AC.khungSkill || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ol><a class="lk" href="' + lk("ac-skill") + '">Thư viện Skill ' + bt("mui") + "</a></div></div></div></section>";
+        if ((AC.template || []).length)
+            h += '<section class="dai"><div class="khung">' + dauDai("Thư viện", "Template dùng ngay", "Mẫu có sẵn được đánh dấu; các mẫu còn lại đang xây dựng.", '<a class="lk" href="' + lk("ac-template") + '">Thư viện Template ' + bt("mui") + "</a>") +
+                '<div class="chip-hang lon">' + (AC.template || []).map(function (t) { return '<a class="chip' + (t.co !== "chua" ? " co" : "") + '" href="' + lk("ac-template") + '">' + (t.co !== "chua" ? bt("tick") : "") + esc(t.ten) + "</a>"; }).join("") + "</div></div></section>";
+        if ((AC.congCu || []).length)
+            h += '<section class="dai kem"><div class="khung">' + dauDai("Công cụ", "Công cụ AI theo nhu cầu", "Chọn công cụ theo việc cần làm, không theo trào lưu.", '<a class="lk" href="' + lk("ac-cong-cu") + '">Thư viện công cụ ' + bt("mui") + "</a>") +
+                '<div class="luoi-nhu-cau">' + (AC.congCu || []).map(function (g, i) { return '<a class="nc-the" href="' + lk("ac-cong-cu") + '"><span class="o3d m-' + ["xanh", "vang", "do"][i % 3] + '">' + bt(["chat", "tai-lieu", "man-hinh", "ve", "phat", "gio"][i] || "ai") + "</span><b>" + esc(g.nhom) + "</b><small>" + g.ds.map(function (x) { return esc(x.ten); }).join(" · ") + "</small></a>"; }).join("") + "</div></div></section>";
+        if ((AC.caseStudy || []).length)
+            h += '<section class="dai"><div class="khung">' + dauDai("Case Study", "Bài toán thực tế đang đóng gói", "Chỉ công bố khi có kết quả đo được và được phép chia sẻ.", '<a class="lk" href="' + lk("ac-case") + '">Tất cả Case Study ' + bt("mui") + "</a>") +
+                '<div class="luoi-case truot">' + (AC.caseStudy || []).slice(0, 3).map(theCase).join("") + "</div></div></section>";
         h += '<section class="dai kem"><div class="khung">' + dauDai("Miễn phí", "Bài học miễn phí", "") + '<div class="khoi ac-trong"><span class="o3d m-vang">' + bt("sach") + '</span><div><h3>Chưa có bài học được duyệt công bố</h3><p>Bài học miễn phí sẽ hiện ở đây khi đã biên soạn xong và được duyệt. Đăng ký nhận thông tin để được báo khi có bài mới.</p><a class="lk" href="' + lk("dang-ky") + '" data-dk="dao-tao-ai">Đăng ký nhận thông tin ' + bt("mui") + "</a></div></div>" + "</div></section>";
         h += '<section class="dai"><div class="khung"><div class="ac-nguoi"><img src="' + esc(CN.anhVuong || CN.anhNho) + '" alt="' + esc(CN.hoTen) + '" width="160" height="160" loading="lazy"><div><span class="nhan">Người hướng dẫn</span><h2>' + esc(CN.hoTen) + "</h2><p class=\"an-cd\">" + esc(CN.chucDanhNgan) + " · " + esc(CN.donVi) + "</p>" +
             "<p>" + esc((CN.gioiThieu || [])[0] || "") + "</p><p><b>Phương pháp:</b> " + esc((AC.phuongPhap || []).join(" – ")) + ".</p><p class=\"ghi-chu xam\">" + esc(AC.dongChot) + "</p></div></div></div></section>";
@@ -795,11 +808,74 @@
             return c.gt.phienBan;
         return (c.gt.ghi || {})[j] || (c.gt.duyet ? "Có" : "Có – bản nháp");
     } return j === 17 ? AC.phienBan : "Có – đề cương"; }
+    function slideCD(id) { var s = (AC.slidePDF || {})[id]; return s && (s.tt === "duyet" || DUYET) ? s : null; }
+    var SL_DAI = 8;
+    function anhSL(id, i, so) { var d = Math.ceil(i / SL_DAI); return { src: "assets/hoc-lieu/slide/" + id + "/" + d + ".webp", k: Math.min(SL_DAI, so - (d - 1) * SL_DAI), j: (i - 1) % SL_DAI }; }
+    function kieuSL(a) { return "width:" + a.k * 100 + "%;transform:translateX(-" + +(a.j * 100 / a.k).toFixed(4) + "%)"; }
+    function xemSlide(id, s) {
+        return '<div class="sl-xem" data-sl="' + esc(id) + '" data-so="' + s.so + '" data-i="1" tabindex="0" role="group" aria-roledescription="trình xem slide" aria-label="Slide ' + esc(id) + ', ' + s.so + ' trang. Phím mũi tên để lật.">' +
+            '<div class="sl-man"><img src="' + anhSL(id, 1, s.so).src + '" style="' + kieuSL(anhSL(id, 1, s.so)) + '" alt="Slide 1/' + s.so + " – " + esc(id) + '" decoding="async" draggable="false">' +
+            '<button type="button" class="sl-phong" data-sl-to aria-label="Phóng to slide toàn màn hình">' + bt("phong") + '<span>Phóng to</span></button>' +
+            '<button type="button" class="sl-lat truoc" data-sl-di="-1" aria-label="Slide trước" disabled>' + bt("mui") + '</button><button type="button" class="sl-lat sau" data-sl-di="1" aria-label="Slide sau">' + bt("mui") + "</button></div>" +
+            '<div class="sl-thanh"><button type="button" class="nut nut-vien nut-nho" data-sl-di="-1" disabled><i class="sl-trai">' + bt("mui") + "</i>Trước</button>" +
+            '<span class="sl-dem so" aria-live="polite">1 / ' + s.so + "</span>" +
+            '<button type="button" class="nut nut-do nut-nho" data-sl-di="1">Sau' + bt("mui") + "</button></div></div>";
+    }
+    function nutSlide(id, s) {
+        if (TRONG_CLAUDE)
+            return '<p class="sl-ghi">Trong ứng dụng Claude chỉ xem được dạng ảnh: lật bằng nút Sau hoặc vuốt ngang, bấm Phóng to để xem toàn màn hình. Bản PDF để trình chiếu có trong Google Drive của anh, hoặc tải ở trang web khi mở bằng trình duyệt.</p>';
+        var tep = "assets/hoc-lieu/slide/" + id + ".pdf";
+        return '<div class="hang-nut sl-nut"><a class="nut nut-vien nut-nho" href="' + tep + '" download="' + esc(id) + ' – slide DVN ACADEMY.pdf">' + bt("sach") + 'Tải PDF</a><a class="nut nut-vien nut-nho" href="' + tep + '" target="_blank" rel="noopener">Mở PDF</a></div>';
+    }
+    function datSlide(k, i) {
+        var so = +k.dataset.so;
+        i = Math.max(1, Math.min(so, i));
+        k.dataset.i = i;
+        var im = k.querySelector("img"), a = anhSL(k.dataset.sl, i, so), doi = im.getAttribute("src") !== a.src;
+        im.style.cssText = kieuSL(a);
+        if (doi) {
+            im.style.opacity = "0";
+            im.onload = im.onerror = function () { im.style.opacity = ""; };
+            im.src = a.src;
+        }
+        im.alt = "Slide " + i + "/" + so + " – " + k.dataset.sl;
+        k.querySelector(".sl-dem").textContent = i + " / " + so;
+        k.querySelectorAll('[data-sl-di="-1"]').forEach(function (b) { b.disabled = i <= 1; });
+        k.querySelectorAll('[data-sl-di="1"]').forEach(function (b) { b.disabled = i >= so; });
+        if (i < so && anhSL(k.dataset.sl, i + 1, so).src !== a.src)
+            (new Image()).src = anhSL(k.dataset.sl, i + 1, so).src;
+    }
+    function toSlide(k, bat) {
+        k.classList.toggle("sl-to", bat);
+        document.documentElement.classList.toggle("sl-khoa", bat);
+        var n = k.querySelector(".sl-phong");
+        n.setAttribute("aria-label", bat ? "Thu nhỏ slide" : "Phóng to slide toàn màn hình");
+        n.lastChild.textContent = bat ? "Thu nhỏ" : "Phóng to";
+        if (bat)
+            k.focus();
+    }
+    function nhanSlide(s) { return s.tt === "duyet" ? '<span class="tt-kh m-xanh">Đã duyệt ' + esc(s.duyet || "") + "</span>" : nhanNhap(); }
+    function khoiSlide(c) {
+        var s = slideCD(c.id);
+        if (!s)
+            return "";
+        return '<div class="khoi sl-khoi"><h2>Slide bài giảng ' + nhanSlide(s) + '</h2><p style="color:var(--than);font-size:14.5px">' + esc(s.so + " slide · " + s.phienBan + " · khổ 16:9 · " + s.phut + " phút giảng (đề xuất)") + "</p>" +
+            xemSlide(c.id, s) + nutSlide(c.id, s) +
+            '<p style="color:var(--than);font-size:13.5px;margin-top:8px">Cấu trúc: Giới thiệu – Kiến thức nền – Thực hành từng bước – Case Study – Tài nguyên – Tổng kết. Ảnh thao tác thật bổ sung khi quay video; không dùng ảnh dựng giả.</p></div>';
+    }
+    function acSlide() {
+        var ds = CD.filter(function (c) { return slideCD(c.id); });
+        return acDau("Thư viện slide bài giảng", "Bộ slide theo phương pháp cầm tay chỉ việc cho từng chuyên đề. Lật xem ngay trên trang, hoặc tải PDF để trình chiếu khi đào tạo.", "Slide PDF", "ac-slide") +
+            '<section class="dai"><div class="khung">' + (ds.some(function (c) { return slideCD(c.id).tt !== "duyet"; }) ? nhanNhap() : "") + (ds.length ? '<div class="luoi-sl">' + ds.map(function (c) {
+            var s = slideCD(c.id);
+            return '<div class="khoi sl-the"><div class="sl-dau"><span class="so">' + esc(c.id) + '</span>' + nhanSlide(s) + '</div><a class="sl-ten" href="' + lkCD(c.id) + '">' + esc(c.ten) + '</a><p>' + esc(s.so + " slide · " + s.phienBan) + "</p>" + xemSlide(c.id, s) + nutSlide(c.id, s) + "</div>";
+        }).join("") + "</div>" : "<p>Chưa có bộ slide nào được duyệt công khai.</p>") + tvBanXemThu() + "</div></section>";
+    }
     function khoiGT(c) {
         var g = c.gt;
         if (!g)
             return "";
-        return '<div class="khoi gt-ac"><h2>Giáo trình ' + esc(g.phienBan) + " " + (g.duyet ? '<span class="tt-kh m-xanh">Anh đã duyệt ' + esc(g.duyet) + "</span>" : nhanNhap()) + '</h2><p style="color:var(--than);font-size:14.5px">' + esc(g.thoiLuong) + "</p>" +
+        return '<div class="khoi gt-ac"><h2>Giáo trình ' + esc(g.phienBan) + " " + (g.duyet ? '<span class="tt-kh m-xanh">' + esc(daDuyet(g.duyet)) + "</span>" : nhanNhap()) + '</h2><p style="color:var(--than);font-size:14.5px">' + esc(g.thoiLuong) + "</p>" +
             '<ol class="gt-bai">' + g.bai.map(function (b, i) { return "<li><b>Bài " + (i + 1) + ". " + esc(b[0]) + "</b><span>" + esc(b[1]) + "</span></li>"; }).join("") + "</ol>" +
             "<h3>Bài tập thực hành</h3>" + dsMuc(g.baiTap, true) +
             "<h3>Đánh giá</h3><p>" + esc(g.danhGia) + "</p>" +
@@ -821,10 +897,10 @@
             (c.thucTe ? '<div class="khoi"><h2>Căn cứ thực hành</h2><p>' + esc(c.thucTe) + "</p></div>" : "") +
             '<div class="khoi"><h2>Dùng trong chương trình</h2>' + (ct.length ? '<div class="chip-hang lon">' + ct.map(function (k) { return '<a class="chip" href="' + lk("kh-" + k.id) + '">' + esc(k.so + " · " + k.ten) + "</a>"; }).join("") + "</div>" : "<p>Chưa gắn chương trình.</p>") + "</div>" +
             (lt.length ? '<div class="khoi"><h2>Có trong lộ trình</h2><div class="chip-hang lon">' + lt.map(function (l) { return '<a class="chip" href="' + lk("ac-lo-trinh") + '">' + esc(l.ten) + "</a>"; }).join("") + "</div></div>" : "") +
-            (pr.length ? '<div class="khoi"><h2>Prompt mẫu ' + (c.gt && c.gt.duyet ? '<span class="tt-kh m-xanh">Anh đã duyệt ' + esc(c.gt.duyet) + "</span>" : nhanNhap()) + "</h2>" + pr.map(function (p) { return thePrompt(p); }).join("") + "</div>" : "") +
-            khoiGT(c) +
+            (pr.length ? '<div class="khoi"><h2>Prompt mẫu ' + (c.gt && c.gt.duyet ? '<span class="tt-kh m-xanh">' + esc(daDuyet(c.gt.duyet)) + "</span>" : nhanNhap()) + "</h2>" + pr.map(function (p) { return thePrompt(p); }).join("") + "</div>" : "") +
+            khoiSlide(c) + khoiGT(c) +
             '<div class="khoi"><h2>Chuẩn giáo trình 18 hạng mục</h2><p style="color:var(--than);font-size:14.5px">Chuyên đề chỉ được ghi “Đã chuẩn hóa” khi đủ 18 hạng mục.' + (c.gt ? " " + esc(c.gt.chua) : "") + '</p><ol class="gt18">' + (AC.chuanGT || []).map(function (x, j) { var co = gtDa(c).indexOf(j) >= 0; return '<li class="' + (co ? "co" : "") + '"><span>' + esc(x) + "</span><i>" + (co ? esc(gtNhan(c, j)) : (c.gt && c.gt.ghi && c.gt.ghi[j] ? esc(c.gt.ghi[j]) : "Chưa có")) + "</i></li>"; }).join("") + "</ol></div>" +
-            '</div><aside class="kh-ben"><div class="khoi"><h3>Trạng thái</h3>' + ttKH(c.tt) + '<p class="kh-moc"><b>Học liệu:</b> ' + (c.gt ? gtDa(c).length + "/18 hạng mục" + (c.gt.duyet ? ", bản " + gtBan(c) + " anh đã duyệt " + c.gt.duyet + "; còn thiếu video, chưa dạy thử." : ", bản nháp chờ anh duyệt.") : "mới có đề cương (" + gtDa(c).length + "/18 hạng mục).") + "</p>" +
+            '</div><aside class="kh-ben"><div class="khoi"><h3>Trạng thái</h3>' + ttKH(c.tt) + '<p class="kh-moc"><b>Học liệu:</b> ' + (c.gt ? gtDa(c).length + "/18 hạng mục" + (c.gt.duyet ? ", bản " + gtBan(c) + " " + daDuyet(c.gt.duyet).toLowerCase() + "; còn thiếu video, chưa dạy thử." : ", bản nháp chờ anh duyệt.") : "mới có đề cương (" + gtDa(c).length + "/18 hạng mục).") + "</p>" +
             '<h3 style="margin-top:16px">Cấp độ</h3><p><span class="so">' + c.cap + "</span> " + esc(cp.ten) + " – " + esc(cp.phu) + "</p>" +
             '<p style="color:var(--than);font-size:13.5px;margin-top:12px">Chưa công bố học phí, lịch khai giảng, chứng nhận.</p>' +
             '<div style="display:grid;gap:10px;margin-top:16px"><a class="nut nut-do" href="' + lk("dang-ky") + '" data-dk="dao-tao-ai">Đăng ký nhận thông tin</a><a class="nut nut-vien" href="' + lk("ac-khoa-hoc") + '">Cả 24 chuyên đề</a></div></div></aside></div></section>';
@@ -917,23 +993,23 @@
         var h = acMenu("ac-khoa-hoc") + heroMoRong("Khóa " + k.so + " · DVN Academy", k.tenDai, k.gioiThieu, [["dao-tao", "Đào tạo AI"], ["", k.ten]], '<a class="nut nut-do" href="' + lk("dang-ky") + '" data-dk="dao-tao-ai">' + bt("lich") + 'Đăng ký tư vấn đào tạo</a><a class="nut nut-vien" href="' + lk("dang-ky") + '" data-dk="nhan-kien-thuc">Đăng ký nhận thông tin</a>', '<div class="kh-media m-' + k.mau + '"><span class="kh-so-lon so">' + k.so + '</span><span class="o3d lon m-' + k.mau + '">' + bt(k.bt) + "</span>" + ttKH(k.trangThai) + "<small>Video giới thiệu sẽ bổ sung khi quay xong</small></div>");
         h += '<section class="dai"><div class="khung kh-bo"><div class="kh-chinh">' +
             '<div class="khoi"><h2>Giới thiệu chương trình</h2><p>' + esc(k.gioiThieu) + "</p></div>" +
-            '<div class="khoi"><h2>Đối tượng học viên</h2>' + dsMuc(k.doiTuong) + "</div>" +
+            (DUYET ? '<div class="khoi"><h2>Đối tượng học viên ' + nhanNhap() + '</h2>' + dsMuc(k.doiTuong) + "</div>" : "") +
             '<div class="khoi"><h2>Bài toán giải quyết</h2><p>' + esc(k.baiToan) + "</p></div>" +
-            '<div class="khoi"><h2>Mục tiêu</h2>' + dsMuc(k.mucTieu) + "</div>" +
+            (DUYET ? '<div class="khoi"><h2>Mục tiêu ' + nhanNhap() + '</h2>' + dsMuc(k.mucTieu) + "</div>" : "") +
             '<div class="khoi"><h2>Nội dung bài học</h2>' + dsMuc(k.baiHoc, true) + "</div>" +
             (((AC.maTran || {})[k.id] || []).length ? '<div class="khoi"><h2>Chuyên đề trong chương trình</h2><p style="color:var(--than);font-size:14.5px">Dùng chung bộ nội dung gốc với các chương trình khác.</p><div class="chip-hang lon">' + AC.maTran[k.id].map(chipCD).join("") + "</div></div>" : "") +
             '<div class="khoi"><h2>Công cụ sử dụng</h2><div class="chip-hang">' + k.congCu.map(function (c) { return '<span class="chip">' + esc(c) + "</span>"; }).join("") + "</div></div>" +
             '<div class="khoi dau-ra"><h2>Sản phẩm đầu ra</h2><p><b>' + esc(k.dauRa) + "</b></p></div>" +
-            '<div class="khoi"><h2>Prompt mẫu ' + nhanNhap() + '</h2><pre class="tin" id="pr-' + k.id + '">' + esc(k.prompt) + '</pre><button class="nut nut-vien nut-nho" data-chep-tu="pr-' + k.id + '">Sao chép prompt</button><p style="color:var(--than);font-size:14px;margin-top:10px">Bộ Skill đầy đủ chỉ chuyển giao khi đã kiểm chứng và được phép chia sẻ.</p></div>' +
-            '<div class="khoi"><h2>Bài tập thực hành ' + nhanNhap() + "</h2>" + dsMuc(k.baiTap, true) + "</div>" +
-            '<div class="khoi"><h2>Checklist ' + nhanNhap() + '</h2><ul class="ds-tick">' + k.checklist.map(function (c) { return "<li>" + bt("tick") + "<span>" + esc(c) + "</span></li>"; }).join("") + "</ul></div>" +
+            (DUYET ? '<div class="khoi"><h2>Prompt mẫu ' + nhanNhap() + '</h2><pre class="tin" id="pr-' + k.id + '">' + esc(k.prompt) + '</pre><button class="nut nut-vien nut-nho" data-chep-tu="pr-' + k.id + '">Sao chép prompt</button><p style="color:var(--than);font-size:14px;margin-top:10px">Bộ Skill đầy đủ chỉ chuyển giao khi đã kiểm chứng và được phép chia sẻ.</p></div>' +
+                '<div class="khoi"><h2>Bài tập thực hành ' + nhanNhap() + "</h2>" + dsMuc(k.baiTap, true) + "</div>" +
+                '<div class="khoi"><h2>Checklist ' + nhanNhap() + '</h2><ul class="ds-tick">' + k.checklist.map(function (c) { return "<li>" + bt("tick") + "<span>" + esc(c) + "</span></li>"; }).join("") + "</ul></div>" : "") +
             '<div class="khoi"><h2>Case study</h2>' + (k.caseStudy ? "<p>" + esc(k.caseStudy) + "</p>" : '<p style="color:var(--than)">Chưa có case study được phép công bố. Chỉ đưa vào khi có kết quả thật và được đồng ý.</p>') + "</div>" +
             '</div><aside class="kh-ben"><div class="khoi"><h3>Tình trạng</h3>' + ttKH(k.trangThai) + (DUYET ? '<p class="kh-moc"><b>Mốc dự kiến (nội bộ):</b> ' + esc(k.moc) + "</p>" : "") +
-            '<h3 style="margin-top:18px">Tài liệu</h3><ul class="ds-tl"><li><span>Giáo trình, slide</span><i>Đang biên soạn</i></li><li><span>Video hướng dẫn</span><i>Chưa có</i></li><li><span>Prompt, Skill mẫu</span><i>Bản nháp</i></li><li><span>Bài tập, checklist</span><i>Bản nháp</i></li></ul>' +
+            '<h3 style="margin-top:18px">Tài liệu</h3><ul class="ds-tl"><li><span>Giáo trình, slide</span><i>Đang biên soạn</i></li><li><span>Video hướng dẫn</span><i>Chưa có</i></li><li><span>Prompt, Skill mẫu</span><i>' + (DUYET ? "Bản nháp" : "Chưa công bố") + '</i></li><li><span>Bài tập, checklist</span><i>' + (DUYET ? "Bản nháp" : "Chưa công bố") + "</i></li></ul>" +
             '<p style="color:var(--than);font-size:13.5px;margin-top:12px">Chưa công bố học phí, lịch khai giảng, chứng nhận.</p>' +
             '<div style="display:grid;gap:10px;margin-top:16px"><a class="nut nut-do" href="' + lk("dang-ky") + '" data-dk="dao-tao-ai">Đăng ký tư vấn đào tạo</a><a class="nut nut-vien" href="' + lk("dang-ky") + '" data-dk="nhan-kien-thuc">Nhận thông tin khi mở lớp</a></div></div></aside></div></section>';
         h += '<section class="dai kem"><div class="khung kh-chuyen">' + (truoc ? '<a class="khoi" href="' + lk("kh-" + truoc.id) + '"><small>Khóa trước</small><b>' + esc(truoc.so + " · " + truoc.tenDai) + "</b></a>" : '<a class="khoi" href="' + lk("dao-tao") + '"><small>Quay lại</small><b>Toàn bộ chương trình đào tạo</b></a>') +
-            (sau ? '<a class="khoi phai" href="' + lk("kh-" + sau.id) + '"><small>Khóa tiếp theo</small><b>' + esc(sau.so + " · " + sau.tenDai) + "</b></a>" : '<a class="khoi phai" href="' + lk("tu-van") + '"><small>Cần tư vấn cho đơn vị?</small><b>Tư vấn chuyển đổi số</b></a>') + "</div></section>";
+            (sau ? '<a class="khoi phai" href="' + lk("kh-" + sau.id) + '"><small>Khóa tiếp theo</small><b>' + esc(sau.so + " · " + sau.tenDai) + "</b></a>" : mo() ? '<a class="khoi phai" href="' + lk("tu-van") + '"><small>Cần tư vấn cho đơn vị?</small><b>Tư vấn chuyển đổi số</b></a>' : '<a class="khoi phai" href="' + lk("ac-slide") + '"><small>Học liệu</small><b>Thư viện slide bài giảng</b></a>') + "</div></section>";
         return h;
     }
     function tuVanTrang() {
@@ -1344,7 +1420,7 @@
         dk.batDau = Date.now();
         var dsDK = spDK(), con = spHien().filter(function (p) { return dsDK.indexOf(p.id) < 0; });
         o.innerHTML = '<form class="dk" id="f-dk" novalidate>' +
-            (laDon ? "" : '<fieldset class="truong"><legend>Anh chị cần gì?</legend><div class="chon-hang">' + CDS.loaiYeuCau.filter(function (l) { return l.id !== "dat-mua" && (!l.moRong || mo()); }).map(function (l) { return '<label><input type="radio" name="loai" value="' + l.id + '"' + (dk.loai === l.id ? " checked" : "") + ">" + esc(l.ten) + "</label>"; }).join("") + "</div></fieldset>") +
+            (laDon ? "" : '<fieldset class="truong"><legend>Anh chị cần gì?</legend><div class="chon-hang">' + CDS.loaiYeuCau.filter(function (l) { return l.id !== "dat-mua" && (!l.moRong || moDT()); }).map(function (l) { return '<label><input type="radio" name="loai" value="' + l.id + '"' + (dk.loai === l.id ? " checked" : "") + ">" + esc(l.ten) + "</label>"; }).join("") + "</div></fieldset>") +
             '<div class="hang2"><div class="truong"><label for="dk-ten">Họ và tên <i>*</i></label><input id="dk-ten" type="text" autocomplete="name" maxlength="80"><span class="loi" id="l-ten"></span></div>' +
             '<div class="truong"><label for="dk-sdt">Số điện thoại <i>*</i></label><input id="dk-sdt" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="09xx xxx xxx"><span class="loi" id="l-sdt"></span></div></div>' +
             '<div class="hang2"><div class="truong"><label for="dk-email">Email</label><input id="dk-email" type="email" autocomplete="email" maxlength="120" placeholder="Để nhận thư xác nhận"><span class="loi" id="l-email"></span></div>' +
@@ -1961,48 +2037,52 @@
             h = aiTrang();
             td = "AI & Tự động hóa";
         }
-        else if (r === "dao-tao" && mo()) {
+        else if (r === "dao-tao" && moDT()) {
             h = daoTaoTrang();
             td = "DVN Academy – Đào tạo AI thực chiến";
         }
-        else if (r === "ac-lo-trinh" && mo()) {
+        else if (r === "ac-lo-trinh" && moDT() && acCo("ac-lo-trinh")) {
             h = acLoTrinh();
             td = "Lộ trình học · DVN Academy";
         }
-        else if (r === "ac-khoa-hoc" && mo()) {
+        else if (r === "ac-khoa-hoc" && moDT() && acCo("ac-khoa-hoc")) {
             h = acKhoaHoc();
             td = "Khóa học · DVN Academy";
         }
-        else if (r === "ac-prompt" && mo()) {
+        else if (r === "ac-prompt" && moDT() && acCo("ac-prompt")) {
             h = acPrompt();
             td = "Thư viện Prompt · DVN Academy";
         }
-        else if (r === "ac-skill" && mo()) {
+        else if (r === "ac-skill" && moDT() && acCo("ac-skill")) {
             h = acSkill();
             td = "Thư viện Skill · DVN Academy";
         }
-        else if (r === "ac-template" && mo()) {
+        else if (r === "ac-template" && moDT() && acCo("ac-template")) {
             h = acTemplate();
             td = "Thư viện Template · DVN Academy";
         }
-        else if (r === "ac-cong-cu" && mo()) {
+        else if (r === "ac-cong-cu" && moDT() && acCo("ac-cong-cu")) {
             h = acCongCu();
             td = "Công cụ AI · DVN Academy";
         }
-        else if (r === "ac-case" && mo()) {
+        else if (r === "ac-case" && moDT() && acCo("ac-case")) {
             h = acCase();
             td = "Case Study · DVN Academy";
+        }
+        else if (r === "ac-slide" && moDT() && acCo("ac-slide")) {
+            h = acSlide();
+            td = "Thư viện slide bài giảng · DVN Academy";
         }
         else if (r === "ac-hoc-lieu" && DUYET) {
             h = acHocLieu();
             td = "Quản lý học liệu · DVN Academy";
         }
-        else if (r.indexOf("cd-") === 0 && mo() && cdTheoId(r.slice(3))) {
+        else if (r.indexOf("cd-") === 0 && moDT() && cdTheoId(r.slice(3))) {
             var cdx = cdTheoId(r.slice(3));
             h = acChuyenDe(r.slice(3));
             td = cdx.id + " – " + cdx.ten;
         }
-        else if (r.indexOf("kh-") === 0 && mo() && khTheoId(r.slice(3))) {
+        else if (r.indexOf("kh-") === 0 && moDT() && khTheoId(r.slice(3))) {
             h = khoaHocTrang(r.slice(3));
             td = khTheoId(r.slice(3)).tenDai;
         }
@@ -2081,6 +2161,32 @@
         if (!e.target.closest("#f-tim") && f.classList.contains("mo") && !$("#tim-dau").value)
             f.classList.remove("mo");
     });
+    document.addEventListener("click", function (e) { var b = e.target.closest("[data-sl-di]"); if (!b)
+        return; var k = b.closest(".sl-xem"); if (k)
+        datSlide(k, +k.dataset.i + +b.dataset.slDi); });
+    document.addEventListener("click", function (e) { var b = e.target.closest("[data-sl-to]"); if (!b)
+        return; var k = b.closest(".sl-xem"); toSlide(k, !k.classList.contains("sl-to")); });
+    document.addEventListener("keydown", function (e) { var k = document.querySelector(".sl-xem.sl-to"); if (k && e.key === "Escape")
+        toSlide(k, false); });
+    window.addEventListener("hashchange", function () { var k = document.querySelector(".sl-xem.sl-to"); if (k)
+        toSlide(k, false); document.documentElement.classList.remove("sl-khoa"); });
+    document.addEventListener("keydown", function (e) { var k = e.target.closest && e.target.closest(".sl-xem"); if (!k || (e.key !== "ArrowLeft" && e.key !== "ArrowRight"))
+        return; e.preventDefault(); datSlide(k, +k.dataset.i + (e.key === "ArrowRight" ? 1 : -1)); });
+    (function () {
+        var x0 = null, y0 = 0, k = null;
+        document.addEventListener("touchstart", function (e) { k = e.target.closest(".sl-man"); if (k) {
+            x0 = e.touches[0].clientX;
+            y0 = e.touches[0].clientY;
+        } }, { passive: true });
+        document.addEventListener("touchend", function (e) {
+            if (!k || x0 === null)
+                return;
+            var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0, kh = k.closest(".sl-xem");
+            x0 = null;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5 && kh)
+                datSlide(kh, +kh.dataset.i + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+    })();
     document.addEventListener("click", function (e) { var a = e.target.closest("a.an-chu"); if (a) {
         e.preventDefault();
         $("#noi-dung").focus();
