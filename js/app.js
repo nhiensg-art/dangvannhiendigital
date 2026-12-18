@@ -255,8 +255,9 @@
             var m = $('meta[name="cds-tuyen"]');
             return (m && m.content) || "trang-chu";
         }
-        return (location.hash || "").replace(/^#/, "") || "trang-chu";
+        return (location.hash || "").replace(/^#/, "").split("#")[0] || "trang-chu";
     }
+    function neoTrang() { var p = (location.hash || "").replace(/^#/, "").split("#"); return C.duongDan === "thu-muc" ? "" : (p[1] || ""); }
     var MENU = [
         ["trang-chu", "Trang chủ", "Trang chủ"], ["san-pham", "Sản phẩm", "Sản phẩm – Dịch vụ"], ["giai-phap", "Giải pháp", "Giải pháp chuyển đổi số"],
         ["ai", "AI & Tự động hóa", "AI & Tự động hóa", 1], ["dao-tao", "Đào tạo AI", "Đào tạo AI", "dt"], ["tu-van", "Tư vấn", "Tư vấn", 1], ["du-an", "Dự án", "Dự án thực chiến"],
@@ -810,28 +811,28 @@
     } return j === 17 ? AC.phienBan : "Có – đề cương"; }
     function slideCD(id) { var s = (AC.slidePDF || {})[id]; return s && (s.tt === "duyet" || DUYET) ? s : null; }
     var SL_DAI = 8;
-    function anhSL(id, i, so) { var d = Math.ceil(i / SL_DAI); return { src: "assets/hoc-lieu/slide/" + id + "/" + d + ".webp", k: Math.min(SL_DAI, so - (d - 1) * SL_DAI), j: (i - 1) % SL_DAI }; }
+    function anhSL(id, i, so, goc) { var d = Math.ceil(i / SL_DAI); return { src: "assets/hoc-lieu/" + (goc || "slide") + "/" + id + "/" + d + ".webp", k: Math.min(SL_DAI, so - (d - 1) * SL_DAI), j: (i - 1) % SL_DAI }; }
     function kieuSL(a) { return "width:" + a.k * 100 + "%;transform:translateX(-" + +(a.j * 100 / a.k).toFixed(4) + "%)"; }
-    function xemSlide(id, s) {
-        return '<div class="sl-xem" data-sl="' + esc(id) + '" data-so="' + s.so + '" data-i="1" tabindex="0" role="group" aria-roledescription="trình xem slide" aria-label="Slide ' + esc(id) + ', ' + s.so + ' trang. Phím mũi tên để lật.">' +
-            '<div class="sl-man"><img src="' + anhSL(id, 1, s.so).src + '" style="' + kieuSL(anhSL(id, 1, s.so)) + '" alt="Slide 1/' + s.so + " – " + esc(id) + '" decoding="async" draggable="false">' +
-            '<button type="button" class="sl-phong" data-sl-to aria-label="Phóng to slide toàn màn hình">' + bt("phong") + '<span>Phóng to</span></button>' +
+    function xemSlide(id, s, goc) {
+        return '<div class="sl-xem" data-sl="' + esc(id) + '"' + (goc ? ' data-goc="' + esc(goc) + '"' : "") + ' data-so="' + s.so + '" data-i="1" tabindex="0" role="group" aria-roledescription="trình xem slide" aria-label="Slide ' + esc(id) + ', ' + s.so + ' trang. Phím mũi tên để lật.">' +
+            '<div class="sl-man"><img src="' + anhSL(id, 1, s.so, goc).src + '" style="' + kieuSL(anhSL(id, 1, s.so, goc)) + '" alt="Slide 1/' + s.so + " – " + esc(id) + '" decoding="async" draggable="false">' +
+            '<button type="button" class="sl-phong" data-sl-doc aria-label="Mở toàn bộ slide dạng đọc như PDF">' + bt("phong") + '<span>Xem như PDF</span></button>' +
             '<button type="button" class="sl-lat truoc" data-sl-di="-1" aria-label="Slide trước" disabled>' + bt("mui") + '</button><button type="button" class="sl-lat sau" data-sl-di="1" aria-label="Slide sau">' + bt("mui") + "</button></div>" +
             '<div class="sl-thanh"><button type="button" class="nut nut-vien nut-nho" data-sl-di="-1" disabled><i class="sl-trai">' + bt("mui") + "</i>Trước</button>" +
             '<span class="sl-dem so" aria-live="polite">1 / ' + s.so + "</span>" +
             '<button type="button" class="nut nut-do nut-nho" data-sl-di="1">Sau' + bt("mui") + "</button></div></div>";
     }
-    function nutSlide(id, s) {
+    function nutSlide(id, s, goc) {
         if (TRONG_CLAUDE)
-            return '<p class="sl-ghi">Trong ứng dụng Claude chỉ xem được dạng ảnh: lật bằng nút Sau hoặc vuốt ngang, bấm Phóng to để xem toàn màn hình. Bản PDF để trình chiếu có trong Google Drive của anh, hoặc tải ở trang web khi mở bằng trình duyệt.</p>';
-        var tep = "assets/hoc-lieu/slide/" + id + ".pdf";
+            return '<p class="sl-ghi">Bấm Xem như PDF (hoặc chạm vào giữa slide) để đọc toàn bộ: vuốt dọc qua từng trang, chụm hai ngón hoặc chạm đúp để phóng to. Bản PDF để trình chiếu có trong Google Drive của anh, hoặc tải ở trang web khi mở bằng trình duyệt.</p>';
+        var tep = "assets/hoc-lieu/" + (goc || "slide") + "/" + id + ".pdf";
         return '<div class="hang-nut sl-nut"><a class="nut nut-vien nut-nho" href="' + tep + '" download="' + esc(id) + ' – slide DVN ACADEMY.pdf">' + bt("sach") + 'Tải PDF</a><a class="nut nut-vien nut-nho" href="' + tep + '" target="_blank" rel="noopener">Mở PDF</a></div>';
     }
     function datSlide(k, i) {
         var so = +k.dataset.so;
         i = Math.max(1, Math.min(so, i));
         k.dataset.i = i;
-        var im = k.querySelector("img"), a = anhSL(k.dataset.sl, i, so), doi = im.getAttribute("src") !== a.src;
+        var im = k.querySelector("img"), a = anhSL(k.dataset.sl, i, so, k.dataset.goc), doi = im.getAttribute("src") !== a.src;
         im.style.cssText = kieuSL(a);
         if (doi) {
             im.style.opacity = "0";
@@ -842,8 +843,8 @@
         k.querySelector(".sl-dem").textContent = i + " / " + so;
         k.querySelectorAll('[data-sl-di="-1"]').forEach(function (b) { b.disabled = i <= 1; });
         k.querySelectorAll('[data-sl-di="1"]').forEach(function (b) { b.disabled = i >= so; });
-        if (i < so && anhSL(k.dataset.sl, i + 1, so).src !== a.src)
-            (new Image()).src = anhSL(k.dataset.sl, i + 1, so).src;
+        if (i < so && anhSL(k.dataset.sl, i + 1, so, k.dataset.goc).src !== a.src)
+            (new Image()).src = anhSL(k.dataset.sl, i + 1, so, k.dataset.goc).src;
     }
     function toSlide(k, bat) {
         k.classList.toggle("sl-to", bat);
@@ -854,6 +855,86 @@
         if (bat)
             k.focus();
     }
+    var DOC = null;
+    function tenBo(id, goc) { var b = goc === "thuc-chien" && TC.bo && TC.bo[id]; if (b)
+        return b.ten; var c = CD.filter(function (x) { return x.id === id; })[0]; return c ? c.ten : ""; }
+    function moDoc(k) {
+        var id = k.dataset.sl, so = +k.dataset.so, goc = k.dataset.goc, ten = tenBo(id, goc), tr = "";
+        for (var i = 1; i <= so; i++) {
+            var a = anhSL(id, i, so, goc);
+            tr += '<div class="sl-doc-tr" data-i="' + i + '"><img src="' + a.src + '" style="' + kieuSL(a) + '" alt="Trang ' + i + "/" + so + '" loading="' + (Math.abs(i - +k.dataset.i) < 3 ? "eager" : "lazy") + '" decoding="async" draggable="false"></div>';
+        }
+        var d = document.createElement("div");
+        d.className = "sl-doc";
+        d.setAttribute("role", "dialog");
+        d.setAttribute("aria-modal", "true");
+        d.setAttribute("aria-label", "Slide " + id + (ten ? " – " + ten : "") + ", đọc như PDF");
+        d.tabIndex = -1;
+        d.innerHTML = '<div class="sl-doc-dau"><button type="button" class="sl-doc-dong" data-doc-dong aria-label="Đóng">' + BT_DONG + '<span>Đóng</span></button>' +
+            '<div class="sl-doc-ten"><b>' + esc(id) + "</b>" + (ten ? "<span>" + esc(ten) + "</span>" : "") + "</div>" +
+            '<span class="sl-doc-so so" aria-live="polite">' + k.dataset.i + " / " + so + '</span><span class="sl-doc-zoom"><button type="button" data-doc-z="-1" aria-label="Thu nhỏ">−</button><button type="button" data-doc-z="1" aria-label="Phóng to">+</button></span></div>' +
+            '<div class="sl-doc-cuon"><div class="sl-doc-cot">' + tr + "</div></div>";
+        document.body.appendChild(d);
+        document.documentElement.classList.add("sl-khoa");
+        DOC = { d: d, k: k, so: so, z: 1, cuon: d.querySelector(".sl-doc-cuon"), cot: d.querySelector(".sl-doc-cot"), dem: d.querySelector(".sl-doc-so"), i: +k.dataset.i };
+        rongDoc();
+        toiTrang(+k.dataset.i);
+        try {
+            history.pushState({ slDoc: 1 }, "");
+            DOC.ls = 1;
+        }
+        catch (e) { }
+        DOC.cuon.addEventListener("scroll", demDoc, { passive: true });
+        d.focus({ preventScroll: true });
+    }
+    var BT_DONG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    function rongGoc() { return Math.min(DOC.cuon.clientWidth - 16, 1100); }
+    function rongDoc() { DOC.cot.style.width = Math.round(rongGoc() * DOC.z) + "px"; }
+    function buocDoc() { var t = DOC.cot.children; return t.length > 1 ? t[1].offsetTop - t[0].offsetTop : t[0].offsetHeight; }
+    function toiTrang(i) { var t = DOC.cot.children[Math.max(1, Math.min(DOC.so, i)) - 1]; if (t)
+        DOC.cuon.scrollTop = t.offsetTop - 8; demDoc(); }
+    function demDoc() {
+        if (!DOC)
+            return;
+        var b = buocDoc(), i = Math.max(1, Math.min(DOC.so, Math.floor((DOC.cuon.scrollTop + Math.min(DOC.cuon.clientHeight / 3, b / 2) - DOC.cot.offsetTop) / b) + 1));
+        if (DOC.cuon.scrollTop + DOC.cuon.clientHeight >= DOC.cuon.scrollHeight - 2)
+            i = DOC.so;
+        if (i !== DOC.i) {
+            DOC.i = i;
+            DOC.dem.textContent = i + " / " + DOC.so;
+        }
+    }
+    function zoomDoc(z, mx, my) {
+        var c = DOC.cuon, z0 = DOC.z;
+        z = Math.max(1, Math.min(4, z));
+        if (Math.abs(z - z0) < 0.001)
+            return;
+        if (mx == null) {
+            mx = c.clientWidth / 2;
+            my = c.clientHeight / 2;
+        }
+        var x = c.scrollLeft + mx - DOC.cot.offsetLeft, y = c.scrollTop + my - DOC.cot.offsetTop, f = z / z0;
+        DOC.z = z;
+        rongDoc();
+        c.scrollLeft = x * f + DOC.cot.offsetLeft - mx;
+        c.scrollTop = y * f + DOC.cot.offsetTop - my;
+        demDoc();
+    }
+    function dongDoc(tuLichSu) {
+        if (!DOC)
+            return;
+        var d = DOC;
+        DOC = null;
+        d.d.remove();
+        document.documentElement.classList.remove("sl-khoa");
+        datSlide(d.k, d.i);
+        if (!tuLichSu && d.ls && history.state && history.state.slDoc)
+            history.back();
+        try {
+            d.k.focus({ preventScroll: true });
+        }
+        catch (e) { }
+    }
     function nhanSlide(s) { return s.tt === "duyet" ? '<span class="tt-kh m-xanh">Đã duyệt ' + esc(s.duyet || "") + "</span>" : nhanNhap(); }
     function khoiSlide(c) {
         var s = slideCD(c.id);
@@ -863,13 +944,49 @@
             xemSlide(c.id, s) + nutSlide(c.id, s) +
             '<p style="color:var(--than);font-size:13.5px;margin-top:8px">Cấu trúc: Giới thiệu – Kiến thức nền – Thực hành từng bước – Case Study – Tài nguyên – Tổng kết. Ảnh thao tác thật bổ sung khi quay video; không dùng ảnh dựng giả.</p></div>';
     }
+    var TC = (window.CDS && CDS.thucChien) || {};
+    function boTC(id) { return DUYET && TC.bo ? TC.bo[id] || null : null; }
+    function mdTC(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
+    var NHAN_BC = { kc: ["Đã kiểm chứng", "bc-kc"], td: ["Tái hiện để giảng dạy", "bc-td"], dk: ["Dự kiến – chưa thử", "bc-dk"] };
+    function nhanBC(t) { var n = NHAN_BC[t.bc]; return n ? '<span class="bc ' + n[1] + '">' + n[0] + (t.bcNgay ? " · " + esc(t.bcNgay) : "") + "</span>" : ""; }
+    function khoiTC(c) {
+        var b = boTC(c.id);
+        if (!b)
+            return "";
+        var k = "tc-" + c.id.toLowerCase();
+        return '<div class="khoi tc-khoi"><h2>Giáo trình thực chiến ' + esc(TC.phienBan || "") + " " + nhanNhap() + "</h2>" +
+            '<p class="tc-cau">' + mdTC(b.cauHoi) + "</p>" + (b.sanPham ? '<p class="tc-sp"><b>Học xong làm ra:</b> ' + mdTC(b.sanPham) + "</p>" : "") +
+            '<p class="tc-meta">' + esc(b.so + " slide · khoảng " + String(Math.round(b.phut / 6) / 10).replace(".", ",") + " giờ (10% nền tảng · 20% thao tác · 70% thực hành) · " + b.phienBan + " · cập nhật " + (TC.capNhat || "")) + "</p>" +
+            xemSlide(c.id, b, "thuc-chien") + nutSlide(c.id, b, "thuc-chien") +
+            (b.tinhHuong.length ? "<h3>Tình huống thực tế</h3><p class=\"tc-ghi\">Nhãn cho biết mức bằng chứng: đã kiểm chứng (có nhật ký, biên bản), tái hiện để giảng dạy (nhân vật hư cấu), dự kiến (chưa thử).</p>" + b.tinhHuong.map(function (t) {
+                return '<details class="tc-th"><summary>' + nhanBC(t) + "<span>" + esc(t.tieuDe) + ' <small>slide ' + t.trang + "</small></span></summary>" + (t.loi ? "<p><b>Lỗi:</b> " + mdTC(t.loi) + "</p>" : "") + (t.sua ? "<p><b>Cách sửa:</b> " + mdTC(t.sua) + "</p>" : "") + (t.baiHoc ? '<p class="tc-bh"><b>Bài học:</b> ' + mdTC(t.baiHoc) + "</p>" : "") + "</details>";
+            }).join("") : "") +
+            (b.prompt.length ? "<h3>Prompt sao chép (" + b.prompt.length + ")</h3>" + b.prompt.map(function (m, i) {
+                return '<div class="pr-the tc-pr"><h4>' + esc(m.ten) + ' <small>slide ' + m.trang + '</small></h4><pre class="tin" id="' + k + "-p" + i + '">' + esc(m.lenh) + '</pre><div class="pr-chan"><button class="nut nut-vien nut-nho" data-chep-tu="' + k + "-p" + i + '">Sao chép Prompt</button>' + (m.dung ? "<small>" + mdTC(m.dung) + "</small>" : "") + "</div></div>";
+            }).join("") : "") +
+            (b.tep.length ? "<h3>Mẫu, Template, Skill Training Edition (" + b.tep.length + ")</h3>" + b.tep.map(function (m, i) {
+                return '<details class="tc-tep"><summary>' + esc(m.ten) + ' <small>slide ' + m.trang + '</small></summary><pre class="tin" id="' + k + "-t" + i + '">' + esc(m.noi) + '</pre><button class="nut nut-vien nut-nho" data-chep-tu="' + k + "-t" + i + '">Sao chép mẫu</button></details>';
+            }).join("") : "") +
+            (b.baiTap.length ? "<h3>Bài tập thực hành</h3>" + dsMuc(b.baiTap, true) : "") +
+            (b.checklist.length ? "<h3>Checklist đạt</h3>" + dsMuc(b.checklist, true) : "") +
+            (b.manHinh.length ? '<p class="tc-ghi"><b>Ảnh màn hình thật còn chờ chụp:</b> ' + b.manHinh.map(function (m) { return esc(m.ungDung) + " (slide " + m.trang + ")"; }).join(" · ") + ". Không dùng ảnh dựng giả.</p>" : "") + "</div>";
+    }
+    function dsTC() {
+        var ds = CD.filter(function (c) { return boTC(c.id); });
+        if (!ds.length)
+            return "";
+        return '<h2 class="tc-tieu">Giáo trình thực chiến ' + esc(TC.phienBan || "") + " " + nhanNhap() + '</h2><div class="luoi-sl">' + ds.map(function (c) {
+            var b = boTC(c.id);
+            return '<div class="khoi sl-the"><div class="sl-dau"><span class="so">' + esc(c.id) + "</span>" + nhanNhap() + '</div><a class="sl-ten" href="' + lkCD(c.id) + '">' + esc(b.ten) + "</a><p>" + esc(b.so + " slide · " + b.tinhHuong.length + " tình huống · " + b.prompt.length + " prompt · " + b.phienBan) + "</p>" + xemSlide(c.id, b, "thuc-chien") + nutSlide(c.id, b, "thuc-chien") + "</div>";
+        }).join("") + "</div>";
+    }
     function acSlide() {
         var ds = CD.filter(function (c) { return slideCD(c.id); });
         return acDau("Thư viện slide bài giảng", "Bộ slide theo phương pháp cầm tay chỉ việc cho từng chuyên đề. Lật xem ngay trên trang, hoặc tải PDF để trình chiếu khi đào tạo.", "Slide PDF", "ac-slide") +
             '<section class="dai"><div class="khung">' + (ds.some(function (c) { return slideCD(c.id).tt !== "duyet"; }) ? nhanNhap() : "") + (ds.length ? '<div class="luoi-sl">' + ds.map(function (c) {
             var s = slideCD(c.id);
             return '<div class="khoi sl-the"><div class="sl-dau"><span class="so">' + esc(c.id) + '</span>' + nhanSlide(s) + '</div><a class="sl-ten" href="' + lkCD(c.id) + '">' + esc(c.ten) + '</a><p>' + esc(s.so + " slide · " + s.phienBan) + "</p>" + xemSlide(c.id, s) + nutSlide(c.id, s) + "</div>";
-        }).join("") + "</div>" : "<p>Chưa có bộ slide nào được duyệt công khai.</p>") + tvBanXemThu() + "</div></section>";
+        }).join("") + "</div>" : "<p>Chưa có bộ slide nào được duyệt công khai.</p>") + dsTC() + tvBanXemThu() + "</div></section>";
     }
     function khoiGT(c) {
         var g = c.gt;
@@ -898,7 +1015,7 @@
             '<div class="khoi"><h2>Dùng trong chương trình</h2>' + (ct.length ? '<div class="chip-hang lon">' + ct.map(function (k) { return '<a class="chip" href="' + lk("kh-" + k.id) + '">' + esc(k.so + " · " + k.ten) + "</a>"; }).join("") + "</div>" : "<p>Chưa gắn chương trình.</p>") + "</div>" +
             (lt.length ? '<div class="khoi"><h2>Có trong lộ trình</h2><div class="chip-hang lon">' + lt.map(function (l) { return '<a class="chip" href="' + lk("ac-lo-trinh") + '">' + esc(l.ten) + "</a>"; }).join("") + "</div></div>" : "") +
             (pr.length ? '<div class="khoi"><h2>Prompt mẫu ' + (c.gt && c.gt.duyet ? '<span class="tt-kh m-xanh">' + esc(daDuyet(c.gt.duyet)) + "</span>" : nhanNhap()) + "</h2>" + pr.map(function (p) { return thePrompt(p); }).join("") + "</div>" : "") +
-            khoiSlide(c) + khoiGT(c) +
+            khoiTC(c) + khoiSlide(c) + khoiGT(c) +
             '<div class="khoi"><h2>Chuẩn giáo trình 18 hạng mục</h2><p style="color:var(--than);font-size:14.5px">Chuyên đề chỉ được ghi “Đã chuẩn hóa” khi đủ 18 hạng mục.' + (c.gt ? " " + esc(c.gt.chua) : "") + '</p><ol class="gt18">' + (AC.chuanGT || []).map(function (x, j) { var co = gtDa(c).indexOf(j) >= 0; return '<li class="' + (co ? "co" : "") + '"><span>' + esc(x) + "</span><i>" + (co ? esc(gtNhan(c, j)) : (c.gt && c.gt.ghi && c.gt.ghi[j] ? esc(c.gt.ghi[j]) : "Chưa có")) + "</i></li>"; }).join("") + "</ol></div>" +
             '</div><aside class="kh-ben"><div class="khoi"><h3>Trạng thái</h3>' + ttKH(c.tt) + '<p class="kh-moc"><b>Học liệu:</b> ' + (c.gt ? gtDa(c).length + "/18 hạng mục" + (c.gt.duyet ? ", bản " + gtBan(c) + " " + daDuyet(c.gt.duyet).toLowerCase() + "; còn thiếu video, chưa dạy thử." : ", bản nháp chờ anh duyệt.") : "mới có đề cương (" + gtDa(c).length + "/18 hạng mục).") + "</p>" +
             '<h3 style="margin-top:16px">Cấp độ</h3><p><span class="so">' + c.cap + "</span> " + esc(cp.ten) + " – " + esc(cp.phu) + "</p>" +
@@ -2165,6 +2282,108 @@
         datSlide(k, +k.dataset.i + +b.dataset.slDi); });
     document.addEventListener("click", function (e) { var b = e.target.closest("[data-sl-to]"); if (!b)
         return; var k = b.closest(".sl-xem"); toSlide(k, !k.classList.contains("sl-to")); });
+    document.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-sl-doc]") || (e.target.matches && e.target.matches(".sl-man img") ? e.target : null);
+        if (b) {
+            var k = b.closest(".sl-xem");
+            if (k)
+                moDoc(k);
+            return;
+        }
+        if (!DOC)
+            return;
+        if (e.target.closest("[data-doc-dong]")) {
+            dongDoc();
+            return;
+        }
+        var z = e.target.closest("[data-doc-z]");
+        if (z)
+            zoomDoc(DOC.z * (+z.dataset.docZ > 0 ? 1.5 : 1 / 1.5));
+    });
+    window.addEventListener("popstate", function () { if (DOC)
+        dongDoc(true); });
+    window.addEventListener("hashchange", function () { if (DOC)
+        dongDoc(true); });
+    window.addEventListener("resize", function () { if (DOC) {
+        var i = DOC.i;
+        rongDoc();
+        if (DOC.z === 1)
+            toiTrang(i);
+    } });
+    document.addEventListener("keydown", function (e) {
+        if (!DOC)
+            return;
+        var k = e.key;
+        if (k === "Escape") {
+            e.preventDefault();
+            dongDoc();
+        }
+        else if (k === "+" || k === "=")
+            zoomDoc(DOC.z * 1.5);
+        else if (k === "-")
+            zoomDoc(DOC.z / 1.5);
+        else if (k === "ArrowRight" || k === "PageDown" || (k === " " && !e.shiftKey)) {
+            e.preventDefault();
+            toiTrang(DOC.i + 1);
+        }
+        else if (k === "ArrowLeft" || k === "PageUp") {
+            e.preventDefault();
+            toiTrang(DOC.i - 1);
+        }
+        else if (k === "Home")
+            toiTrang(1);
+        else if (k === "End")
+            toiTrang(DOC.so);
+    });
+    (function () {
+        var p = null, cham = 0, cx = 0, cy = 0, keo = false, hen = 0;
+        function kc(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+        function giua(t, c) { var r = c.getBoundingClientRect(); return [(t[0].clientX + t[1].clientX) / 2 - r.left, (t[0].clientY + t[1].clientY) / 2 - r.top]; }
+        document.addEventListener("touchstart", function (e) {
+            if (!DOC || !e.target.closest(".sl-doc-cuon"))
+                return;
+            if (e.touches.length === 2) {
+                p = { d: kc(e.touches), z: DOC.z };
+                keo = true;
+            }
+            else if (e.touches.length === 1)
+                keo = false;
+        }, { passive: true });
+        document.addEventListener("touchmove", function (e) {
+            if (!DOC || !p || e.touches.length !== 2)
+                return;
+            e.preventDefault();
+            var z = p.z * kc(e.touches) / p.d, m = giua(e.touches, DOC.cuon);
+            if (hen)
+                cancelAnimationFrame(hen);
+            hen = requestAnimationFrame(function () { hen = 0; if (DOC)
+                zoomDoc(z, m[0], m[1]); });
+        }, { passive: false });
+        document.addEventListener("touchend", function (e) {
+            if (!DOC)
+                return;
+            if (e.touches.length < 2)
+                p = null;
+            if (keo || e.touches.length || !e.target.closest(".sl-doc-cuon")) {
+                if (!e.touches.length)
+                    keo = false;
+                return;
+            }
+            var t = e.changedTouches[0], r = DOC.cuon.getBoundingClientRect(), now = Date.now();
+            if (now - cham < 320 && Math.hypot(t.clientX - cx, t.clientY - cy) < 30) {
+                e.preventDefault();
+                zoomDoc(DOC.z > 1.2 ? 1 : 2.5, t.clientX - r.left, t.clientY - r.top);
+                cham = 0;
+            }
+            else {
+                cham = now;
+                cx = t.clientX;
+                cy = t.clientY;
+            }
+        }, { passive: false });
+        document.addEventListener("dblclick", function (e) { if (!DOC || !e.target.closest(".sl-doc-cuon"))
+            return; var r = DOC.cuon.getBoundingClientRect(); zoomDoc(DOC.z > 1.2 ? 1 : 2.5, e.clientX - r.left, e.clientY - r.top); });
+    })();
     document.addEventListener("keydown", function (e) { var k = document.querySelector(".sl-xem.sl-to"); if (k && e.key === "Escape")
         toSlide(k, false); });
     window.addEventListener("hashchange", function () { var k = document.querySelector(".sl-xem.sl-to"); if (k)
@@ -2630,7 +2849,9 @@
         });
     })();
     window.addEventListener("hashchange", function () { if (C.duongDan === "thu-muc")
-        return; ve(); window.scrollTo(0, 0); $("#noi-dung").focus({ preventScroll: true }); });
+        return; ve(); window.scrollTo(0, 0); $("#noi-dung").focus({ preventScroll: true }); cuonNeo(); });
+    function cuonNeo() { var n = neoTrang(), el = n && document.getElementById(n); if (el)
+        setTimeout(function () { el.scrollIntoView({ block: "start" }); }, 30); }
     var henNen;
     window.addEventListener("resize", function () { clearTimeout(henNen); henNen = setTimeout(veNen, 150); });
     try {
@@ -2647,6 +2868,7 @@
     veKhung();
     ve();
     veTroLy();
+    cuonNeo();
     (function noiNen() {
         var hetGio = setTimeout(function () { nenDaXong = true; if (tuyen() === "quan-tri")
             veQT(); }, 10000);
