@@ -914,7 +914,7 @@
             nhom.push(p.nhom); });
         return acDau("Thư viện Prompt", "Bản đào tạo (Training Edition): không chứa dữ liệu riêng, dữ liệu khách hàng hay tài liệu nội bộ. Sao chép rồi sửa phần trong ngoặc vuông.", "Prompt", "ac-prompt") +
             '<section class="dai"><div class="khung"><div class="chip-hang lon ac-loc">' + nhom.map(function (n) { return '<span class="chip">' + esc(n) + "</span>"; }).join("") + "</div>" + nhanNhap() +
-            '<div class="luoi-pr">' + (AC.prompt || []).map(function (p) { return thePrompt(p); }).join("") + "</div>" + tvBanXemThu() + "</div></section>";
+            '<div class="luoi-pr">' + (AC.prompt || []).map(function (p) { return thePrompt(p); }).join("") + "</div>" + (DUYET ? "" : '<p style="color:var(--than);font-size:14px;margin-top:16px">Đang hiện prompt của các chuyên đề đã có giáo trình. Prompt khác bổ sung khi giáo trình chuyên đề hoàn thiện.</p>') + tvBanXemThu() + "</div></section>";
     }
     function acSkill() {
         var khung = (AC.khungSkill || []).map(function (x, i) { return (i + 1) + ". " + x + ":"; }).join("\n");
@@ -922,16 +922,15 @@
             '<section class="dai"><div class="khung ac-hai"><div class="khoi"><h2>Khung một Skill chuẩn ' + nhanNhap() + '</h2><pre class="tin" id="ac-khung-skill">' + esc(khung) + '</pre><button class="nut nut-vien nut-nho" data-chep-tu="ac-khung-skill">Sao chép khung Skill</button></div>' +
             '<div class="khoi"><h2>Lưu ý theo nền tảng</h2><ul class="ds-gon"><li>ChatGPT, Claude, Gemini có cơ chế lưu hướng dẫn, dự án, Skill khác nhau. Không giả định giống nhau.</li><li>Viết Skill một lần ở dạng văn bản chung, lưu trên Google Drive; chuyển sang định dạng riêng khi nền tảng yêu cầu.</li><li>Kiểm tra lại tính năng hiện hành của từng nền tảng trước khi hướng dẫn.</li></ul></div></div></section>' +
             '<section class="dai kem"><div class="khung">' + dauDai("Danh mục", "17 Skill trong chương trình", "Lớp 1 – MASTER riêng của tôi. Lớp 2 – TRAINING EDITION cho học viên.") +
-            '<div class="bang-cuon"><table class="bang-ac"><thead><tr><th>Skill</th><th>Chuyên đề</th><th>MASTER (riêng)</th><th>Training Edition</th></tr></thead><tbody>' +
-            (AC.skill || []).map(function (s) { return "<tr><td><b>" + esc(s.ten) + "</b></td><td>" + chipCD(s.cd) + "</td><td>" + (s.master ? '<span class="tt-kh m-xanh">Đang dùng</span>' : '<span class="tt-kh m-xam">Chưa có</span>') + '</td><td><span class="tt-kh m-vang">Cần xây dựng</span></td></tr>'; }).join("") +
+            '<div class="bang-cuon"><table class="bang-ac"><thead><tr><th>Skill</th><th>Chuyên đề</th>' + (DUYET ? "<th>MASTER (riêng)</th>" : "") + '<th>Training Edition</th></tr></thead><tbody>' +
+            (AC.skill || []).map(function (s) { return "<tr><td><b>" + esc(s.ten) + "</b></td><td>" + chipCD(s.cd) + "</td>" + (DUYET ? "<td>" + (s.master ? '<span class="tt-kh m-xanh">Đang dùng</span>' : '<span class="tt-kh m-xam">Chưa có</span>') + "</td>" : "") + '<td><span class="tt-kh m-vang">Cần xây dựng</span></td></tr>'; }).join("") +
             "</tbody></table></div>" + tvBanXemThu() + "</div></section>";
     }
     function acTemplate() {
-        var nd = { "Mẫu cấu trúc Google Drive": AC.mauDrive, "Mẫu danh mục Skill": AC.mauIndex, "Mẫu hồ sơ cá nhân": AC.mauHoSo, "Mẫu CHANGELOG": AC.mauChangelog, "Mẫu biên bản kiểm tra AI đọc kho": AC.mauKiemTra, "Mẫu bản rút gọn để cài vào AI": AC.mauRutGon, "Mẫu biên bản kiểm tra nhất quán": AC.mauNhatQuan, "Mẫu Master Skill": AC.mauMasterSkill, "Mẫu Skill 11 thành phần": AC.mauSkill11, "Mẫu tệp SKILL.md": AC.mauSkillMd, "Mẫu danh mục Skill": AC.mauDanhMucSkill, "Mẫu biên bản kiểm thử Skill": AC.mauKiemThuSkill };
-        return acDau("Thư viện Template", "Mẫu dùng ngay có nhãn “Đã duyệt” hoặc “Bản nháp”. Các mẫu còn lại đang xây dựng.", "Template", "ac-template") +
+        return acDau("Thư viện Template", "Mẫu dùng ngay có nhãn “Đã duyệt”. Các mẫu còn lại đang xây dựng.", "Template", "ac-template") +
             '<section class="dai"><div class="khung"><div class="luoi-pr">' + (AC.template || []).map(function (t, i) {
             return '<div class="pr-the"><div class="pr-dau">' + (t.co === "duyet" ? '<span class="tt-kh m-xanh">Đã duyệt ' + esc(((cdTheoId(t.cd) || {}).gt || {}).duyet || '') + ' · ' + esc(t.cd) + '</span>' : t.co === "nhap" ? '<span class="tt-kh m-vang">Bản nháp – chờ duyệt</span>' : '<span class="tt-kh m-xam">Cần xây dựng</span>') + chipCD(t.cd) + "</div><h3>" + esc(t.ten) + "</h3>" +
-                (nd[t.ten] ? '<pre class="tin" id="tp-' + i + '">' + esc(nd[t.ten]) + '</pre><div class="pr-chan"><button class="nut nut-vien nut-nho" data-chep-tu="tp-' + i + '">Sao chép mẫu</button></div>' : '<p style="color:var(--than)">Sẽ bổ sung khi có bản đào tạo đã kiểm thử.</p>') + "</div>";
+                (t.mau && AC[t.mau] ? '<pre class="tin" id="tp-' + i + '">' + esc(AC[t.mau]) + '</pre><div class="pr-chan"><button class="nut nut-vien nut-nho" data-chep-tu="tp-' + i + '">Sao chép mẫu</button></div>' : '<p style="color:var(--than)">Sẽ bổ sung khi có bản đào tạo đã kiểm thử.</p>') + "</div>";
         }).join("") + "</div>" + tvBanXemThu() + "</div></section>";
     }
     function acCongCu() {
@@ -946,7 +945,7 @@
     }
     function acCase() {
         return acDau("Case Study", "Bài toán thực tế tôi đã làm, đang đóng gói. Chưa công bố kết quả đo; mỗi case chỉ đưa nội dung khi được phép chia sẻ.", "Case Study", "ac-case") +
-            '<section class="dai"><div class="khung"><div class="luoi-case">' + (AC.caseStudy || []).map(theCase).join("") + "</div>" +
+            '<section class="dai"><div class="khung">' + ((AC.caseStudy || []).length ? '<div class="luoi-case">' + AC.caseStudy.map(theCase).join("") + "</div>" : '<p class="ac-luu">' + bt("khien") + "<span>Các case study đang đóng gói. Chỉ công bố khi có kết quả đo được và được phép chia sẻ.</span></p>") +
             '<div class="khoi" style="margin-top:24px"><h3>Cấu trúc một Case Study</h3><ol class="ds-gon so-thu-tu cot2">' + (AC.khungCase || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div>" + tvBanXemThu() + "</div></section>";
     }
     function acHocLieu() {
