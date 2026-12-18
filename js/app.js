@@ -323,8 +323,9 @@
                 '<a href="' + lk("tammi") + '">Tammi ID: ' + esc(C.tammi.id) + "</a>" +
                 '<a href="' + lk("bao-mat") + '">Chính sách bảo mật</a>' +
                 (TINH && !DUYET ? "" : '<a href="' + lk("quan-tri") + '">Quản trị</a>') + (DUYET ? '<a href="' + lk("thuong-hieu") + '">Logo chính thức</a><a href="' + lk("kho-tai-san") + '">Kho tài sản trí tuệ</a>' : "") + "</div>" +
-                '<div class="chan-doi-tac"><span>Đối tác sản phẩm</span><img src="' + esc(DT.logo) + '" alt="' + esc(DT.ten) + '" width="96" height="21"><p>' + esc(DT.tuyenBo) + "</p></div>" +
+                '<div class="chan-doi-tac chan-thong-diep"><span>Kiến tạo giá trị từ công nghệ</span><p>Không gian chia sẻ kiến thức, đúc kết kinh nghiệm, cập nhật xu hướng và ứng dụng công nghệ, AI, chuyển đổi số vào công việc và cuộc sống.</p></div>' +
                 '<div class="dem-luot" id="dem-luot" hidden></div>' +
+                (DT.tuyenBo ? '<p class="chan-minh-bach">' + esc(DT.tuyenBo) + "</p>" : "") +
                 '<div class="duoi"><span>© ' + new Date().getFullYear() + " " + esc(TH.ten) + "</span><span>Bản " + esc(C.phienBan) + "</span></div></div>";
         $("#nut-menu").addEventListener("click", function () { moNganKeo($("#ngan-keo").hidden); });
         $("#ngan-keo").addEventListener("click", function (e) { if (e.target.closest("a"))
