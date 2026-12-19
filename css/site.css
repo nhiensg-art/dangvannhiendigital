@@ -211,6 +211,8 @@ a.sp:hover{box-shadow:var(--bong-noi);transform:translateY(-2px)}
 .bv-chu li{margin-bottom:8px}
 .bv-chu li::marker{color:var(--do)}
 .bv-ghi{background:var(--xam-nhat);border-left:4px solid var(--xam);border-radius:var(--bo-nho);padding:12px 16px;font-size:15px;line-height:1.6;color:var(--than)}
+.bv-cta{margin:20px 0 4px}.bv-cta + .bv-cta{margin-top:10px}.bv-cta .nut{min-height:48px;padding:0 22px}
+@media (max-width:760px){.bv-cta .nut{width:100%}}
 .bv-tk{border-top:1px solid var(--ke);margin-top:28px;padding-top:18px;font-size:14.5px;color:var(--than)}
 .bv-tk h3{font-size:16px;font-weight:800;color:var(--den,#000);margin-bottom:8px}
 .bv-tk ul{margin:0 0 10px;padding-left:20px}

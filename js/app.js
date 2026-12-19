@@ -176,6 +176,8 @@
             return "<ul>" + k.ds.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
         if (k && k.ghi)
             return '<p class="bv-ghi">' + esc(k.ghi) + "</p>";
+        if (k && k.lk)
+            return '<p class="bv-cta"><a class="nut nut-do" href="' + lk(k.lk) + '"' + (k.dk ? ' data-dk="' + esc(k.dk) + '"' : "") + ">" + esc(k.ten) + "</a></p>";
         return "";
     }
     function baiVietCT(id) {
