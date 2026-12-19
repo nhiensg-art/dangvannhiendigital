@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.060
+Chào anh chị. Video này hướng dẫn: Google Sheets: kiểm vùng, mở Apps Script, dán mã.
+
+2
+00:00:06.060 --> 00:00:10.079
+Nơi làm: sheets.google.com – bảng TIEP-NHAN.
+
+3
+00:00:10.079 --> 00:00:14.920
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+4
+00:00:14.920 --> 00:00:18.778
+Bước 1. File, rồi chọn Settings: xem Locale.
+
+5
+00:00:18.778 --> 00:00:23.100
+Việt Nam thì công thức dùng dấu ; – ghi lại vào phiếu mô tả.
+
+6
+00:00:23.100 --> 00:00:28.690
+Bước 2. Extensions, rồi chọn Apps Script: mở trình soạn mã gắn với bảng này.
+
+7
+00:00:28.690 --> 00:00:33.720
+Bước 3. Xóa mã mẫu, dán mã AI viết (Prompt 2), bấm lưu.
+
+8
+00:00:33.720 --> 00:00:34.870
+Bước 4. Chọn hàm,
+
+9
+00:00:34.870 --> 00:00:39.810
+bấm Run một lần · Review permissions: chỉ đồng ý trên tài khoản của mình.
+
+10
+00:00:39.810 --> 00:00:42.373
+Xong. Nếu màn hình của anh chị khác một chút,
+
+11
+00:00:42.373 --> 00:00:45.506
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+12
+00:00:45.506 --> 00:00:48.321
+Xem bảng chữ tiếng Anh trên màn hình ở slide 12.
+
+13
+00:00:48.321 --> 00:00:50.756
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

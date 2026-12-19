@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.134
+Chào anh chị. Video này hướng dẫn: GitHub: tạo kho mã và bật Pages.
+
+2
+00:00:05.134 --> 00:00:07.600
+Nơi làm: GitHub – kho mã › Settings › Pages.
+
+3
+00:00:07.600 --> 00:00:14.540
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+4
+00:00:14.540 --> 00:00:17.352
+Bước 1. Tạo New repository,
+
+5
+00:00:17.352 --> 00:00:24.850
+tên ngắn không dấu (ví dụ web-tran-minh-khoa); chọn Private hoặc Public.
+
+6
+00:00:24.850 --> 00:00:30.550
+Bước 2. Nhờ Claude Code commit và push mã lên kho; đọc từng lệnh trước khi đồng ý.
+
+7
+00:00:30.550 --> 00:00:34.673
+Bước 3. Vào kho, rồi chọn Settings, rồi chọn Pages,
+
+8
+00:00:34.673 --> 00:00:41.060
+rồi chọn Deploy from a branch, rồi chọn main, rồi chọn / (root), rồi chọn Save.
+
+9
+00:00:41.060 --> 00:00:45.430
+Bước 4. Chờ vài phút, mở địa chỉ Pages hiện ở đầu trang bằng điện thoại.
+
+10
+00:00:45.430 --> 00:00:47.951
+Xong. Nếu màn hình của anh chị khác một chút,
+
+11
+00:00:47.951 --> 00:00:51.031
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+12
+00:00:51.031 --> 00:00:53.757
+Xem bảng chữ tiếng Anh trên màn hình ở slide 12.
+
+13
+00:00:53.757 --> 00:00:56.189
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

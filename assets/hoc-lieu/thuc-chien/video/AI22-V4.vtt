@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.021
+Chào anh chị. Video này hướng dẫn: Mở rộng: nhận đăng ký từ trang web riêng (web app).
+
+2
+00:00:06.021 --> 00:00:09.970
+Nơi làm: script.google.com – Deploy.
+
+3
+00:00:09.970 --> 00:00:15.110
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+4
+00:00:15.110 --> 00:00:21.210
+Bước 1. Chỉ làm trên máy tính – tác giả thử trên iPhone: dán mã, triển khai không được.
+
+5
+00:00:21.210 --> 00:00:27.010
+Bước 2. Deploy, rồi chọn New deployment, rồi chọn chọn loại Web app.
+
+6
+00:00:27.010 --> 00:00:33.070
+Bước 3. Execute as (chạy dưới quyền ai) · Who has access (ai được gửi tới): đọc kỹ,
+
+7
+00:00:33.070 --> 00:00:35.260
+hỏi giảng viên trước khi chọn.
+
+8
+00:00:35.260 --> 00:00:39.853
+Bước 4. Deploy, rồi chọn chép địa chỉ web app: giữ kín như chìa khóa,
+
+9
+00:00:39.853 --> 00:00:41.650
+thử bằng dữ liệu giả trước.
+
+10
+00:00:41.650 --> 00:00:44.317
+Xong. Nếu màn hình của anh chị khác một chút,
+
+11
+00:00:44.317 --> 00:00:47.576
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+12
+00:00:47.576 --> 00:00:50.391
+Xem bảng chữ tiếng Anh trên màn hình ở slide 12.
+
+13
+00:00:50.391 --> 00:00:52.846
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.821
+Chào anh chị. Video này hướng dẫn: Apps Script: cài hai lịch chạy – mỗi hàm đúng một.
+
+2
+00:00:05.821 --> 00:00:09.599
+Nơi làm: script.google.com – Triggers.
+
+3
+00:00:09.599 --> 00:00:14.790
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+4
+00:00:14.790 --> 00:00:18.940
+Bước 1. Bấm biểu tượng đồng hồ (Triggers) ở cột bên trái.
+
+5
+00:00:18.940 --> 00:00:25.388
+Bước 2. Add Trigger, rồi chọn hàm khiCoDangKy, rồi chọn nguồn From spreadsheet,
+
+6
+00:00:25.388 --> 00:00:28.980
+rồi chọn loại On form submit, rồi chọn Save.
+
+7
+00:00:28.980 --> 00:00:33.543
+Bước 3. Add Trigger lần nữa, rồi chọn hàm guiLaiHangCho,
+
+8
+00:00:33.543 --> 00:00:37.210
+rồi chọn Time-driven, rồi chọn mỗi [15] phút.
+
+9
+00:00:37.210 --> 00:00:42.670
+Bước 4. Nhìn lại danh sách: mỗi hàm đúng 1 lịch – cài 2 lần là báo 2 lần.
+
+10
+00:00:42.670 --> 00:00:45.357
+Xong. Nếu màn hình của anh chị khác một chút,
+
+11
+00:00:45.357 --> 00:00:48.640
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+12
+00:00:48.640 --> 00:00:51.469
+Xem bảng chữ tiếng Anh trên màn hình ở slide 12.
+
+13
+00:00:51.469 --> 00:00:54.047
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.616
+Chào anh chị. Video này hướng dẫn: Claude Code: cài, rồi mở trong thư mục dự án.
+
+2
+00:00:05.616 --> 00:00:09.408
+Nơi làm: Terminal (Mac) · PowerShell (Windows) – Claude Code.
+
+3
+00:00:09.408 --> 00:00:15.490
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+4
+00:00:15.490 --> 00:00:21.100
+Bước 1. Mở code.claude.com, chép lệnh cài đúng hệ điều hành của máy.
+
+5
+00:00:21.100 --> 00:00:24.649
+Bước 2. Dán vào Terminal hoặc PowerShell, Enter.
+
+6
+00:00:24.649 --> 00:00:29.740
+Xong gõ claude --version: hiện số phiên bản là đạt.
+
+7
+00:00:29.740 --> 00:00:40.150
+Bước 3. Tạo thư mục web-tran-minh-khoa, chép vào đó MUC_TIEU.md và thư mục noi-dung.
+
+8
+00:00:40.150 --> 00:00:45.668
+Bước 4. Mở cửa sổ lệnh ở thư mục đó, gõ claude, đăng nhập lần đầu.
+
+9
+00:00:45.668 --> 00:00:47.480
+Lỗi lạ: chạy claude doctor.
+
+10
+00:00:47.480 --> 00:00:50.029
+Xong. Nếu màn hình của anh chị khác một chút,
+
+11
+00:00:50.029 --> 00:00:53.144
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+12
+00:00:53.144 --> 00:00:55.947
+Xem bảng chữ tiếng Anh trên màn hình ở slide 12.
+
+13
+00:00:55.947 --> 00:00:58.358
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

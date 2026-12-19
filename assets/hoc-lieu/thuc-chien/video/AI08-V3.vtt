@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.761
+Chào anh chị. Video này hướng dẫn: Claude Code: đặt gói vào thư mục,
+
+2
+00:00:04.761 --> 00:00:06.302
+để Claude Code tự đọc.
+
+3
+00:00:06.302 --> 00:00:09.350
+Nơi làm: Cửa sổ lệnh – Claude Code.
+
+4
+00:00:09.350 --> 00:00:14.440
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+5
+00:00:14.440 --> 00:00:19.850
+Bước 1. Đặt tệp BAN-GIAO.md vào thư mục dự án, cùng chỗ với mã.
+
+6
+00:00:19.850 --> 00:00:26.850
+Bước 2. Mở Terminal (macOS) hoặc PowerShell (Windows) tại thư mục đó, gõ claude.
+
+7
+00:00:26.850 --> 00:00:28.809
+Bước 3. Dán câu mở chặng.
+
+8
+00:00:28.809 --> 00:00:32.210
+Chờ Claude Code tóm đúng việc của nó rồi mới cho làm.
+
+9
+00:00:32.210 --> 00:00:38.630
+Bước 4. Thêm vào CLAUDE.md một dòng: "Trước mỗi việc, đọc BAN-GIAO.md".
+
+10
+00:00:38.630 --> 00:00:41.255
+Xong. Nếu màn hình của anh chị khác một chút,
+
+11
+00:00:41.255 --> 00:00:44.462
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+12
+00:00:44.462 --> 00:00:47.258
+Xem bảng chữ tiếng Anh trên màn hình ở slide 14.
+
+13
+00:00:47.258 --> 00:00:49.711
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

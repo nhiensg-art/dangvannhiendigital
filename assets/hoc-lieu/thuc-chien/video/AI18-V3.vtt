@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.450
+Chào anh chị. Video này hướng dẫn: Tên miền: xác minh trước, rồi gắn vào kho.
+
+2
+00:00:05.450 --> 00:00:11.035
+Nơi làm: GitHub (cài đặt tài khoản và kho) · trang DNS của nhà đăng ký.
+
+3
+00:00:11.035 --> 00:00:16.200
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+4
+00:00:16.200 --> 00:00:20.391
+Bước 1. GitHub: ảnh đại diện, rồi chọn Settings,
+
+5
+00:00:20.391 --> 00:00:24.845
+rồi chọn Pages, rồi chọn Add a domain, gõ tên miền.
+
+6
+00:00:24.845 --> 00:00:27.800
+GitHub hiện một bản ghi TXT.
+
+7
+00:00:27.800 --> 00:00:33.258
+Bước 2. Trang DNS của nhà đăng ký: thêm bản ghi TXT đó, lưu.
+
+8
+00:00:33.258 --> 00:00:36.780
+Quay lại GitHub bấm Verify (có thể phải chờ).
+
+9
+00:00:36.780 --> 00:00:41.196
+Bước 3. Vào kho, rồi chọn Settings, rồi chọn Pages,
+
+10
+00:00:41.196 --> 00:00:44.920
+ô Custom domain gõ tên miền, rồi chọn Save.
+
+11
+00:00:44.920 --> 00:00:49.690
+Bước 4. Ghi tên miền, ngày làm vào bảng bản ghi DNS của dự án.
+
+12
+00:00:49.690 --> 00:00:52.346
+Xong. Nếu màn hình của anh chị khác một chút,
+
+13
+00:00:52.346 --> 00:00:55.591
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+14
+00:00:55.591 --> 00:00:58.433
+Xem bảng chữ tiếng Anh trên màn hình ở slide 12.
+
+15
+00:00:58.433 --> 00:01:00.918
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

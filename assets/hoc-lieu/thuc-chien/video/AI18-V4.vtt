@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.129
+Chào anh chị. Video này hướng dẫn: Nhập DNS ở nhà đăng ký, rồi bật HTTPS.
+
+2
+00:00:06.129 --> 00:00:10.952
+Nơi làm: Trang quản lý DNS của nhà đăng ký · GitHub – Settings › Pages.
+
+3
+00:00:10.952 --> 00:00:16.920
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+4
+00:00:16.920 --> 00:00:25.696
+Bước 1. Xóa bản ghi A, AAAA, CNAME có sẵn của @ và www (bản ghi mặc định).
+
+5
+00:00:25.696 --> 00:00:28.960
+Không đụng bản ghi MX, TXT khác.
+
+6
+00:00:28.960 --> 00:00:31.887
+Bước 2. Thêm 4 bản ghi A,
+
+7
+00:00:31.887 --> 00:00:40.200
+4 AAAA cho @ và 1 CNAME cho www theo slide 8 – từng bản, lưu, kiểm lại.
+
+8
+00:00:40.200 --> 00:00:45.680
+Bước 3. Chờ GitHub báo kiểm tra DNS thành công (DNS check successful).
+
+9
+00:00:45.680 --> 00:00:49.614
+Bước 4. Chứng chỉ đã cấp: tích Enforce HTTPS.
+
+10
+00:00:49.614 --> 00:00:56.820
+Mở trên điện thoại thấy ổ khóa; gõ http, www đều về địa chỉ https chính.
+
+11
+00:00:56.820 --> 00:00:59.343
+Xong. Nếu màn hình của anh chị khác một chút,
+
+12
+00:00:59.343 --> 00:01:02.427
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+13
+00:01:02.427 --> 00:01:05.131
+Xem bảng chữ tiếng Anh trên màn hình ở slide 12.
+
+14
+00:01:05.131 --> 00:01:07.553
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

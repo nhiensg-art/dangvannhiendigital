@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.356
+Chào anh chị. Video này hướng dẫn: Cài Claude Code trên máy tính.
+
+2
+00:00:04.356 --> 00:00:08.351
+Nơi làm: Terminal (macOS, Linux) · PowerShell (Windows).
+
+3
+00:00:08.351 --> 00:00:14.240
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+4
+00:00:14.240 --> 00:00:20.800
+Bước 1. Mở trang chính thức code.claude.com, chép lệnh cài – không chép từ trang lạ.
+
+5
+00:00:20.800 --> 00:00:23.410
+Bước 2. macOS,
+
+6
+00:00:23.410 --> 00:00:45.040
+Linux: curl -fsSL https://claude.ai/install.sh | bash · Windows PowerShell: irm https://claude.ai/install.ps1 | iex.
+
+7
+00:00:45.040 --> 00:00:51.602
+Bước 3. Mở lại cửa sổ lệnh, gõ claude --version: hiện số phiên bản là xong.
+
+8
+00:00:51.602 --> 00:00:53.200
+Lỗi lạ: claude doctor.
+
+9
+00:00:53.200 --> 00:00:56.960
+Bước 4. Gõ claude, làm theo hướng dẫn đăng nhập lần đầu.
+
+10
+00:00:56.960 --> 00:00:59.456
+Xong. Nếu màn hình của anh chị khác một chút,
+
+11
+00:00:59.456 --> 00:01:02.507
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+12
+00:01:02.507 --> 00:01:05.269
+Xem bảng chữ tiếng Anh trên màn hình ở slide 12.
+
+13
+00:01:05.269 --> 00:01:07.709
+Gặp chỗ khó, ghi lại để hỏi giảng viên.
