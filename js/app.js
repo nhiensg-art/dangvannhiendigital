@@ -186,12 +186,12 @@
         var khac = dsBaiViet().filter(function (x) { return x.id !== b.id; }).slice(0, 3);
         var h = dauTrang(tenCM(b.chuyenMuc), b.tieuDe, b.tomTat || "", [["bai-viet", "Bài viết"], ["", tenCM(b.chuyenMuc)]]);
         if (!b.duyet)
-            h += '<div class="khung" style="margin-top:20px"><p class="ghi-chu">Bản nháp' + (b.soanBoi === "tro-ly" ? " do trợ lý soạn từ thông tin trên trang chính thức Viettel" : "") + ", chờ anh duyệt. Bài chỉ hiện ở bản xem thử; duyệt ở trang Quản trị › Nội dung thì bài mới lên bản công khai.</p></div>";
+            h += '<div class="khung" style="margin-top:20px"><p class="ghi-chu">Bản nháp' + (b.soanBoi === "tro-ly" ? (b.ngayDocNguon ? " do trợ lý soạn từ các nguồn ghi cuối bài" : " do trợ lý soạn từ thông tin trên trang chính thức Viettel") : "") + ", chờ anh duyệt. Bài chỉ hiện ở bản xem thử; duyệt ở trang Quản trị › Nội dung thì bài mới lên bản công khai.</p></div>";
         h += '<section class="dai"><div class="khung bv-ct"><article class="bv-bai">' +
             '<div class="bv-meta"><span>' + esc(CN.hoTen) + "</span>" + (b.ngay ? "<span>" + esc(ngayVN(b.ngay)) + "</span>" : "") + "</div>" +
             (b.anh ? '<figure class="bv-hinh"><img src="' + esc(b.anh) + '" alt="" width="1200" height="800"><figcaption>' + (/^https:/.test(b.anhGoc || "") ? "Ảnh từ trang chính thức " + esc(tenMien(b.anhGoc)) : "Ảnh minh họa") + "</figcaption></figure>" : "") +
             '<div class="bv-chu">' + b.noiDung.map(khoiBV).join("") + "</div>" +
-            ((b.nguonThamKhao || []).length ? '<div class="bv-tk"><h3>Nguồn tham khảo</h3><ul>' + b.nguonThamKhao.filter(function (x) { return httpsOk(x.url); }).map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.ten) + "</a></li>"; }).join("") + "</ul><p>Thông tin sản phẩm có thể thay đổi; áp dụng theo thông tin chính thức của Viettel tại thời điểm triển khai.</p></div>" : "") +
+            ((b.nguonThamKhao || []).length ? '<div class="bv-tk"><h3>Nguồn tham khảo</h3><ul>' + b.nguonThamKhao.filter(function (x) { return httpsOk(x.url); }).map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.ten) + "</a></li>"; }).join("") + "</ul><p>" + (b.ngayDocNguon ? "Số liệu theo nguồn tại thời điểm đọc (" + esc(ngayVN(b.ngayDocNguon)) + "); có thể đã được cập nhật sau đó." + ((b.spLienQuan || []).length ? " " : "") : "") + ((b.spLienQuan || []).length || !b.ngayDocNguon ? "Thông tin sản phẩm có thể thay đổi; áp dụng theo thông tin chính thức của Viettel tại thời điểm triển khai." : "") + "</p></div>" : "") +
             "</article>" +
             '<aside class="dinh"><div class="khoi"><div class="nguoi-tv"><img src="' + esc(CN.anhVuong || CN.anhNho) + '" alt="' + esc(CN.hoTen) + '" width="64" height="64" loading="lazy"><div><small>Tư vấn trực tiếp</small><b>' + esc(CN.hoTen) + "</b><span>" + esc(CN.chucDanhNgan) + " · " + esc(CN.donVi) + '</span><a class="so" href="tel:' + esc(CN.dienThoai) + '">' + sdtDep(CN.dienThoai) + "</a></div></div>" +
             '<div style="display:grid;gap:10px"><a class="nut nut-do" href="' + lk("dang-ky") + '" data-dk="tu-van">Đăng ký tư vấn</a><button class="nut nut-vien" data-tammi="1">' + bt("qr") + "Kết nối Tammi</button></div></div></aside></div></section>";
@@ -262,8 +262,8 @@
     function neoTrang() { var p = (location.hash || "").replace(/^#/, "").split("#"); return C.duongDan === "thu-muc" ? "" : (p[1] || ""); }
     var MENU = [
         ["trang-chu", "Trang chủ", "Trang chủ"], ["san-pham", "Sản phẩm", "Sản phẩm – Dịch vụ"], ["giai-phap", "Giải pháp", "Giải pháp chuyển đổi số"],
-        ["ai", "AI & Tự động hóa", "AI & Tự động hóa", 1], ["dao-tao", "Đào tạo AI", "Đào tạo AI", "dt"], ["tu-van", "Tư vấn", "Tư vấn", 1], ["du-an", "Dự án", "Dự án thực chiến"],
-        ["bai-viet", "Góc nhìn", "Góc nhìn công nghệ"], ["san-pham-so", "Sản phẩm số", "Sản phẩm số"], ["gioi-thieu", "Giới thiệu", "Giới thiệu"]
+        ["ai", "AI & Tự động hóa", "AI & Tự động hóa", 1], ["dao-tao", "Đào tạo AI", "Đào tạo AI", "dt"], ["san-pham-so", "Sản phẩm số", "Sản phẩm số"], ["tu-van", "Tư vấn", "Tư vấn", 1], ["du-an", "Dự án", "Dự án thực chiến"],
+        ["bai-viet", "Góc nhìn", "Góc nhìn công nghệ"], ["gioi-thieu", "Giới thiệu", "Giới thiệu"]
     ];
     function megaSP() {
         return '<div class="mega" role="group" aria-label="Danh mục sản phẩm"><div class="mega-luoi">' + DM.map(function (d) {
@@ -403,7 +403,7 @@
     }
     function khungVideo(p) {
         if (p.videoTep)
-            return '<div class="video tep"><video controls preload="none" playsinline' + ((p.videoAnh || p.anh) ? ' poster="' + esc(p.videoAnh || p.anh) + '"' : "") + ' aria-label="' + esc(p.videoTen || "Video giới thiệu " + p.ten) + '"><source src="' + esc(p.videoTep) + '" type="video/mp4"></video></div>' +
+            return '<div class="video tep"><video controls controlsList="nodownload" disablePictureInPicture preload="none" playsinline' + ((p.videoAnh || p.anh) ? ' poster="' + esc(p.videoAnh || p.anh) + '"' : "") + ' aria-label="' + esc(p.videoTen || "Video giới thiệu " + p.ten) + '"><source src="' + esc(p.videoTep) + '" type="video/mp4"></video></div>' +
                 '<p class="video-nguon">' + (p.videoTen ? esc(p.videoTen) + ". " : "") + 'Video của Viettel đang đăng trên trang chính thức <a href="' + esc(p.videoNguon || p.nguon) + '" target="_blank" rel="noopener">' + esc(tenMien(p.videoNguon || p.nguon)) + "</a>.</p>";
         var id = ytId(p.video);
         if (!id)
@@ -455,7 +455,7 @@
             '<div class="ts-than"><h3><a href="' + url + '">' + esc(p.ten) + "</a></h3>" +
             (li.length ? '<ul class="ts-li">' + li.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
             '<div class="ts-gia">' + (gt ? "<small>" + esc(gt.kieu) + (gt.vat ? " · " + esc(gt.vat) : "") + "</small><b>" + gt.gia + "</b><span>" + esc(gt.goi) + (gt.so > 1 ? " · " + gt.so + " gói" : "") + "</span>"
-            : '<small>Giá</small><b class="lh">Liên hệ báo giá</b>') + "</div>" +
+            : '<small>Giá</small><b class="gia-lh">Liên hệ báo giá</b>') + "</div>" +
             (nhanTinCay(p) ? '<div class="ts-tc">' + nhanTinCay(p) + "</div>" : "") +
             '<div class="ts-nut"><a class="nut nut-vien nut-nho" href="' + url + '"><span class="ts-xem">Xem chi tiết</span><span class="ts-ngan">Chi tiết</span></a><a class="nut nut-do nut-nho" href="' + lk("dang-ky") + '" data-dk="tu-van" data-sp="' + p.id + '">Đăng ký</a></div></div></article>';
     }
@@ -827,11 +827,8 @@
             '<span class="sl-dem so" aria-live="polite">1 / ' + s.so + "</span>" +
             '<button type="button" class="nut nut-do nut-nho" data-sl-di="1">Sau' + bt("mui") + "</button></div></div>";
     }
-    function nutSlide(id, s, goc) {
-        if (TRONG_CLAUDE)
-            return '<p class="sl-ghi">Bấm Xem như PDF (hoặc chạm vào giữa slide) để đọc toàn bộ: vuốt dọc qua từng trang, chụm hai ngón hoặc chạm đúp để phóng to. Bản PDF để trình chiếu có trong Google Drive của anh, hoặc tải ở trang web khi mở bằng trình duyệt.</p>';
-        var tep = "assets/hoc-lieu/" + (goc || "slide") + "/" + id + ".pdf";
-        return '<div class="hang-nut sl-nut"><a class="nut nut-vien nut-nho" href="' + tep + '" download="' + esc(id) + ' – slide DVN ACADEMY.pdf">' + bt("sach") + 'Tải PDF</a><a class="nut nut-vien nut-nho" href="' + tep + '" target="_blank" rel="noopener">Mở PDF</a></div>';
+    function nutSlide() {
+        return '<p class="sl-ghi">Bấm Xem như PDF (hoặc chạm vào giữa slide) để đọc toàn bộ: vuốt dọc qua từng trang, chụm hai ngón hoặc chạm đúp để phóng to. Slide chỉ xem trên trang, không tải về.</p>';
     }
     function datSlide(k, i) {
         var so = +k.dataset.so;
@@ -1042,7 +1039,7 @@
             '<p class="tc-ghi">Video slide: từng bước trên slide thao tác, giọng đọc AI tiếng Việt, có phụ đề. <b>Chưa phải quay màn hình thật</b>: giao diện thật có thể khác, làm theo màn hình của anh chị. ' + (DUYET ? "Video quay màn hình thật làm theo kịch bản dưới đây; chưa quay thì để khung chờ, không dùng hình dựng giả." : "Video quay màn hình thật sẽ bổ sung sau.") + '</p><div class="vd-luoi">' +
             m.map(function (x, i) {
                 var id = k + "-ld" + i, da = /^https:\/\//.test(x.video), s = x.slideVideo;
-                var khung = s ? '<video class="vd-phat" controls preload="none" playsinline' + (s.anh ? ' poster="' + esc(s.anh) + '"' : "") + ' src="' + esc(s.mp4) + '"><track kind="subtitles" srclang="vi" label="Tiếng Việt" src="' + esc(s.vtt) + '" default></video>'
+                var khung = s ? '<video class="vd-phat" controls controlsList="nodownload" disablePictureInPicture preload="none" playsinline' + (s.anh ? ' poster="' + esc(s.anh) + '"' : "") + ' src="' + esc(s.mp4) + '"><track kind="subtitles" srclang="vi" label="Tiếng Việt" src="' + esc(s.vtt) + '" default></video>'
                     : '<div class="vd-khung">' + (da ? "" : "<b>Video chờ quay</b><span>" + esc(x.ungDung) + "</span>") + "</div>";
                 return '<div class="vd-the">' + khung +
                     (s ? '<p class="vd-nhan">Video slide · giọng đọc AI · ' + s.giay + " giây" + (s.duyet ? ' · <b class="vd-duyet">Đã duyệt nội dung ' + esc(s.duyet) + "</b>" : DUYET ? " · chờ anh duyệt" : "") + "</p>" : "") +
@@ -1064,7 +1061,7 @@
     }
     function acSlide() {
         var ds = CD.filter(function (c) { return slideCD(c.id); });
-        return acDau("Thư viện slide bài giảng", "Bộ slide theo phương pháp cầm tay chỉ việc cho từng chuyên đề. Lật xem ngay trên trang, hoặc tải PDF để trình chiếu khi đào tạo.", "Slide PDF", "ac-slide") +
+        return acDau("Thư viện slide bài giảng", "Bộ slide theo phương pháp cầm tay chỉ việc cho từng chuyên đề. Lật xem ngay trên trang; chỉ xem, không tải về.", "Slide PDF", "ac-slide") +
             '<section class="dai"><div class="khung">' + (ds.some(function (c) { return slideCD(c.id).tt !== "duyet"; }) ? nhanNhap() : "") + (ds.length ? '<div class="luoi-sl">' + ds.map(function (c) {
             var s = slideCD(c.id);
             return '<div class="khoi sl-the"><div class="sl-dau"><span class="so">' + esc(c.id) + '</span>' + nhanSlide(s) + '</div><a class="sl-ten" href="' + lkCD(c.id) + '">' + esc(c.ten) + '</a><p>' + esc(s.so + " slide · " + s.phienBan) + "</p>" + xemSlide(c.id, s) + nutSlide(c.id, s) + "</div>";
@@ -1260,7 +1257,7 @@
         var lop = { "noi-bo": ["Nội bộ", "do"], "cho-duyet": ["Công khai sau khi duyệt", "vang"], "cong-khai": ["Đã công khai", "xanh"] };
         return '<p class="ghi-chu" style="margin-bottom:16px">Chỉ chủ trang xem được. Danh sách chỉ ghi tài sản thật đã có; chưa nối tự động với kho tài liệu riêng, cập nhật tay khi có tài sản mới. Không lưu trùng: tài liệu gốc nằm ở một nơi (cột "Nơi lưu"), website chỉ giữ đường dẫn.</p>' +
             '<div class="khoi"><h3>Quy trình hình thành tài sản trí tuệ</h3><ol class="ts-qt">' + (CDS.quyTrinhTaiSan || []).map(function (b, i) { return '<li><span class="so">' + (i + 1) + "</span>" + esc(b) + "</li>"; }).join("") + "</ol></div>" +
-            '<div class="khoi"><h3>Mười bốn loại tài sản</h3><div class="bang-bo"><table><thead><tr><th>Loại</th><th>Nơi lưu gốc</th><th>Phân lớp</th><th>Đã có</th></tr></thead><tbody>' + (CDS.loaiTaiSan || []).map(function (t) {
+            '<div class="khoi"><h3>Mười bốn loại tài sản</h3><div class="bang-bo"><table class="bang-ac"><thead><tr><th>Loại</th><th>Nơi lưu gốc</th><th>Phân lớp</th><th>Đã có</th></tr></thead><tbody>' + (CDS.loaiTaiSan || []).map(function (t) {
             var l = lop[t.lop] || ["", "xam"];
             return "<tr><td><b>" + esc(t.ten) + "</b></td><td>" + esc(t.noi) + '</td><td><span class="tt-kh m-' + l[1] + '">' + esc(l[0]) + "</span></td><td>" + (t.daCo.length ? dsMuc(t.daCo) : '<span style="color:var(--than)">Chưa có</span>') + "</td></tr>";
         }).join("") + "</tbody></table></div></div>" +
@@ -1480,7 +1477,7 @@
             : anhSP(p, 1) + (chuAnh ? "<figcaption>" + chuAnh + "</figcaption>" : "")) + "</figure>" +
             "<div>" + (n.ten ? '<span class="nhan">' + esc(n.ten) + "</span>" : "") + "<h1>" + esc(p.ten) + "</h1>" +
             '<p class="sp-mo">' + esc(p.khauHieu || p.gioiThieu) + "</p>" +
-            '<div class="sp-gia-nhanh">' + (gt ? "<small>" + esc(gt.kieu) + (gt.vat ? " · " + esc(gt.vat) : "") + "</small><b>" + gt.gia + "</b><span>" + esc(gt.goi) + (gt.so > 1 ? " · xem " + gt.so + " gói bên dưới" : "") + "</span>" : '<small>Giá</small><b class="lh">Liên hệ báo giá</b><span>Báo giá chính thức theo quy mô sử dụng</span>') + "</div>" +
+            '<div class="sp-gia-nhanh">' + (gt ? "<small>" + esc(gt.kieu) + (gt.vat ? " · " + esc(gt.vat) : "") + "</small><b>" + gt.gia + "</b><span>" + esc(gt.goi) + (gt.so > 1 ? " · xem " + gt.so + " gói bên dưới" : "") + "</span>" : '<small>Giá</small><b class="gia-lh">Liên hệ báo giá</b><span>Báo giá chính thức theo quy mô sử dụng</span>') + "</div>" +
             '<div class="hang-nut"><button type="button" class="nut nut-do" data-cuon="dk-sp">Đăng ký</button>' +
             (p.bangGia ? '<button type="button" class="nut nut-vien" data-cuon="bang-gia">Xem bảng giá</button>' : nutDK("bao-gia", "Nhận báo giá", "nut-vien")) + nutQT(p.id) +
             (coVideo ? '<button type="button" class="nut nut-mo" data-cuon="video-sp">' + bt("phat") + "Video</button>" : "") + "</div></div></div></div></section>";
@@ -2170,11 +2167,23 @@
             return "";
         return m.duyetND ? (DUYET ? '<span class="nhan-nhap">Đã duyệt nội dung – chờ duyệt công khai</span>' : "") : nhanNhap();
     }
+    function spsCot(nhom, n) {
+        var max = { video: 4, "bai-hat": 5, anh: 7, sach: 2, slide: 2 }[nhom] || 4, tot = Math.min(n, max);
+        if (n > max)
+            for (var c = max, it = max; c >= Math.max(2, max - 2); c--) {
+                var du = (c - n % c) % c;
+                if (du < it) {
+                    it = du;
+                    tot = c;
+                }
+            }
+        return Math.max(1, tot);
+    }
     function spsBia(m) {
         return '<span class="sps-bia-chu"><small>' + esc((m.bia || {}).tren || "") + "</small><b>" + esc(m.ten) + "</b><i>" + esc(CN.hoTen) + "</i></span>";
     }
     function theSPS(m) {
-        var n = spsNhom(m.nhom), anh = m.anh ? '<img src="' + esc(m.anh) + '" alt="" loading="lazy" decoding="async">' : m.bia ? spsBia(m) : '<span class="o3d m-xanh">' + bt(n.bt) + "</span>";
+        var n = spsNhom(m.nhom), anh = m.anh ? '<img src="' + esc(m.anh) + '" alt="" loading="lazy" decoding="async" draggable="false"' + (m.viTri ? ' style="object-position:' + esc(m.viTri) + '"' : "") + ">" : m.bia ? spsBia(m) : '<span class="o3d m-xanh">' + bt(n.bt) + "</span>";
         var nut = { video: "Xem video", "bai-hat": "Nghe bài hát", sach: "Đọc thử", slide: "Xem slide", anh: "Xem ảnh", "goc-nhin": "Xem" }[m.nhom] || "Xem";
         return '<a class="sps-the spsl-' + esc(m.nhom) + '" href="' + spsLk(m) + '"><span class="sps-hinh">' + anh + (m.nhom === "video" ? '<span class="sps-phat">' + bt("phat") + "</span>" : "") + "</span>" +
             '<span class="sps-than"><small>' + esc(n.ten) + (m.ai ? ' · <em class="sps-ai-nho">AI</em>' : "") + "</small><b>" + esc(m.ten) + "</b>" + spsNhanNhap(m) +
@@ -2190,7 +2199,7 @@
             nh.map(function (n) {
                 var dm = ds.filter(function (m) { return m.nhom === n.id; });
                 return '<div class="sps-nhom" data-nhom="' + n.id + '"><div class="sps-nhom-dau"><span class="o3d m-do">' + bt(n.bt) + "</span><div><h2>" + esc(n.ten) + "</h2><p>" + esc(n.mo) + "</p></div></div>" +
-                    '<div class="sps-luoi' + (n.id === "anh" ? " sps-luoi-anh" : "") + '">' + dm.map(theSPS).join("") + "</div></div>";
+                    '<div class="sps-luoi sps-l-' + n.id + '" style="--c:' + spsCot(n.id, dm.length) + '">' + dm.map(theSPS).join("") + "</div></div>";
             }).join("") + "</div></section>";
         return h;
     }
@@ -2213,23 +2222,22 @@
     }
     function spsNoi(m) {
         if (m.nhom === "video" || /\.mp4$/i.test(m.tep || ""))
-            return m.tep ? '<div class="sps-video' + ((m.cao || 0) > (m.rong || 1) ? " doc" : "") + '"><video controls playsinline preload="metadata" poster="' + esc(m.anh) + '" width="' + (m.rong || 1280) + '" height="' + (m.cao || 720) + '" src="' + esc(m.tep) + '"></video></div>' : "";
+            return m.tep ? '<div class="sps-video' + ((m.cao || 0) > (m.rong || 1) ? " doc" : "") + '"><video controls controlsList="nodownload" disablePictureInPicture playsinline preload="metadata" poster="' + esc(m.anh) + '" width="' + (m.rong || 1280) + '" height="' + (m.cao || 720) + '" src="' + esc(m.tep) + '"></video></div>' : "";
         if (m.nhom === "bai-hat")
             return '<div class="khoi sps-nghe">' + (m.anh ? '<img src="' + esc(m.anh) + '" alt="" width="160" height="200">' : "") + "<div><b>" + esc(m.ten) + "</b><span>" + spsMeta(m) + "</span>" +
-                (m.tep ? '<audio controls preload="none" src="' + esc(m.tep) + '"></audio>' : '<p class="sps-cho">Tệp nhạc đang được bổ sung.</p>') + "</div></div>" +
+                (m.tep ? '<audio controls controlsList="nodownload" preload="none" src="' + esc(m.tep) + '"></audio>' : '<p class="sps-cho">Tệp nhạc đang được bổ sung.</p>') + "</div></div>" +
                 ((m.loi || []).length ? '<div class="khoi sps-loi"><h2>Lời bài hát</h2>' + m.loi.join("\n").split("\n\n").map(function (k) { return "<p>" + k.split("\n").map(esc).join("<br>") + "</p>"; }).join("") + "</div>" : "");
-        if (m.nhom === "sach") {
-            var d = m.docThu || {}, h = '<div class="sps-doc-dau"><b>Đọc thử:</b> ' + esc(d.gom || "") + (d.trang ? " (" + d.trang + "/" + m.soTrang + " trang)" : "") + ".</div>";
+        if (m.nhom === "sach" || (m.nhom === "slide" && (m.docThu || {}).thuMuc)) {
+            var d = m.docThu || {}, sl = m.nhom === "slide", rong = sl ? 1280 : 911, h = sl ? "" : '<div class="sps-doc-dau"><b>Đọc thử:</b> ' + esc(d.gom || "") + (d.trang ? " (" + d.trang + "/" + m.soTrang + " trang)" : "") + ".</div>";
             if (d.thuMuc) {
                 var tr = "";
                 for (var i = 1; i <= d.trang; i++)
-                    tr += '<img src="' + esc(d.thuMuc) + "/" + i + '.webp" alt="Trang ' + i + "/" + d.trang + '" width="911" height="1287" loading="' + (i < 3 ? "eager" : "lazy") + '" decoding="async">';
-                h += '<div class="sps-trang">' + tr + "</div>";
+                    tr += '<img src="' + esc(d.thuMuc) + "/" + i + '.webp" alt="' + (sl ? "Slide " : "Trang ") + i + "/" + d.trang + '" width="' + rong + '" height="' + (sl ? 720 : (i > 1 && d.cao || 1287)) + '" loading="' + (i < 3 ? "eager" : "lazy") + '" decoding="async" draggable="false">';
+                h += '<div class="sps-trang' + (sl ? " sl" : "") + '">' + tr + "</div>";
             }
             if (d.khoi)
                 h += ((d.mucLuc || []).length ? '<div class="khoi sps-muc-luc"><h2>Mục lục</h2><ul>' + d.mucLuc.map(function (x) { return "<li" + (/^PHẦN/.test(x[0]) ? ' class="phan"' : "") + ">" + esc(x[0]) + "</li>"; }).join("") + "</ul></div>" : "") + '<article class="sps-sach">' + d.khoi.map(khoiSach).join("") + "</article>";
-            h += '<div class="khoi sps-het"><b>Hết phần đọc thử.</b><span>Sách có ' + m.soTrang + " trang. " + esc(CN.hoTen) + " giữ bản quyền; vui lòng không sao chép khi chưa được đồng ý.</span>" +
-                (d.pdf && !TRONG_CLAUDE ? '<a class="nut nut-vien nut-nho" href="' + esc(d.pdf) + '" download>' + bt("sach") + "Tải bản đọc thử (PDF)</a>" : "") + "</div>";
+            h += '<div class="khoi sps-het"><b>' + (sl ? "Hết bộ slide." : "Hết phần đọc thử.") + "</b><span>" + (sl ? "Bộ slide có " + d.trang + " trang. " : "Sách có " + m.soTrang + " trang. ") + esc(CN.hoTen) + " giữ bản quyền; nội dung chỉ xem trên trang, vui lòng không sao chép khi chưa được đồng ý.</span></div>";
             return h;
         }
         if (m.nhom === "anh")
@@ -2252,7 +2260,7 @@
             h += '<p class="sps-ai">' + bt("ai") + "<span>" + esc(m.ai) + "</span></p>";
         h += '<p class="sps-tb">' + esc(SPS.tuyenBo) + "</p>";
         if (khac.length)
-            h += '<h2 class="sps-khac">' + esc(n.ten) + ' khác</h2><div class="sps-luoi' + (m.nhom === "anh" ? " sps-luoi-anh" : "") + '">' + khac.map(theSPS).join("") + "</div>";
+            h += '<h2 class="sps-khac">' + esc(n.ten) + ' khác</h2><div class="sps-luoi sps-l-' + m.nhom + '" style="--c:' + spsCot(m.nhom, khac.length) + '">' + khac.map(theSPS).join("") + "</div>";
         h += '<p style="margin-top:18px"><a class="lk" href="' + lk("san-pham-so") + '">Tất cả sản phẩm số ' + bt("mui") + "</a></p></div></section>";
         return h;
     }
@@ -2466,6 +2474,8 @@
         if (!e.target.closest("#f-tim") && f.classList.contains("mo") && !$("#tim-dau").value)
             f.classList.remove("mo");
     });
+    ["contextmenu", "dragstart"].forEach(function (ev) { document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest("img, video, audio, .sps-trang, .sl-xem, .sl-doc"))
+        e.preventDefault(); }); });
     document.addEventListener("click", function (e) { var b = e.target.closest("[data-sl-di]"); if (!b)
         return; var k = b.closest(".sl-xem"); if (k)
         datSlide(k, +k.dataset.i + +b.dataset.slDi); });
