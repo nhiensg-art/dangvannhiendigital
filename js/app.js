@@ -986,7 +986,7 @@
     }
     var TC = (window.CDS && CDS.thucChien) || {};
     function boTC(id) { return TC.bo && (DUYET || TC.tt === "duyet") ? TC.bo[id] || null : null; }
-    function nhanTC() { return TC.tt === "duyet" ? '<span class="tt-kh m-xanh">Đã duyệt ' + esc(TC.duyet || "") + "</span>" : nhanNhap(); }
+    function nhanTC(b) { return TC.tt === "duyet" ? '<span class="tt-kh m-xanh">Đã duyệt ' + esc((b && b.duyet) || TC.duyet || "") + "</span>" : nhanNhap(); }
     function mdTC(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
     var NHAN_BC = { kc: ["Đã kiểm chứng", "bc-kc"], td: ["Tái hiện để giảng dạy", "bc-td"], dk: ["Dự kiến – chưa thử", "bc-dk"] };
     function nhanBC(t) { var n = NHAN_BC[t.bc]; return n ? '<span class="bc ' + n[1] + '">' + n[0] + (t.bcNgay ? " · " + esc(t.bcNgay) : "") + "</span>" : ""; }
@@ -995,7 +995,7 @@
         if (!b)
             return "";
         var k = "tc-" + c.id.toLowerCase();
-        return '<div class="khoi tc-khoi"><h2>Giáo trình ' + esc(TC.phienBan || "thực chiến") + " " + nhanTC() + "</h2>" +
+        return '<div class="khoi tc-khoi"><h2>Giáo trình ' + esc(TC.phienBan || "thực chiến") + " " + nhanTC(b) + "</h2>" +
             '<p class="tc-cau">' + mdTC(b.cauHoi) + "</p>" + (b.sanPham ? '<p class="tc-sp"><b>Học xong làm ra:</b> ' + mdTC(b.sanPham) + "</p>" : "") +
             '<p class="tc-meta">' + esc(b.so + " slide · khoảng " + String(Math.round(b.phut / 6) / 10).replace(".", ",") + " giờ (10% nền tảng · 20% thao tác · 70% thực hành) · " + b.phienBan + " · cập nhật " + (TC.capNhat || "")) + "</p>" +
             xemSlide(c.id, b, "thuc-chien") + nutSlide(c.id, b, "thuc-chien") +
@@ -1057,7 +1057,7 @@
             return "";
         return '<h2 class="tc-tieu">Giáo trình ' + esc(TC.phienBan || "thực chiến") + " " + nhanTC() + '</h2><div class="luoi-sl">' + ds.map(function (c) {
             var b = boTC(c.id);
-            return '<div class="khoi sl-the"><div class="sl-dau"><span class="so">' + esc(c.id) + "</span>" + nhanTC() + '</div><a class="sl-ten" href="' + lkCD(c.id) + '">' + esc(b.ten) + "</a><p>" + esc(b.so + " slide · " + b.tinhHuong.length + " tình huống · " + b.prompt.length + " prompt · " + b.phienBan) + "</p>" + xemSlide(c.id, b, "thuc-chien") + nutSlide(c.id, b, "thuc-chien") + "</div>";
+            return '<div class="khoi sl-the"><div class="sl-dau"><span class="so">' + esc(c.id) + "</span>" + nhanTC(b) + '</div><a class="sl-ten" href="' + lkCD(c.id) + '">' + esc(b.ten) + "</a><p>" + esc(b.so + " slide · " + b.tinhHuong.length + " tình huống · " + b.prompt.length + " prompt · " + b.phienBan) + "</p>" + xemSlide(c.id, b, "thuc-chien") + nutSlide(c.id, b, "thuc-chien") + "</div>";
         }).join("") + "</div>";
     }
     function acSlide() {
