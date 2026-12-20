@@ -60,6 +60,7 @@ CDS.loaiYeuCau = [
     { id: "tu-van-cds", ten: "Tư vấn chuyển đổi số" },
     { id: "dao-tao-ai", ten: "Đăng ký đào tạo AI", moRong: true },
     { id: "nhan-kien-thuc", ten: "Nhận kiến thức công nghệ", moRong: true },
+    { id: "ai-agent", ten: "Tư vấn, cài đặt AI Agent", moRong: true },
     { id: "dat-lich", ten: "Đặt lịch làm việc" },
     { id: "tong-the", ten: "Xây dựng giải pháp tổng thể" },
     { id: "dat-mua", ten: "Đặt mua" }
