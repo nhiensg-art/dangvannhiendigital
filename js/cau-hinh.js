@@ -1,6 +1,6 @@
 window.CDS = window.CDS || {};
 CDS.cauHinh = {
-    phienBan: "2.2.49 · 20/12/2026",
+    phienBan: "2.2.50 · 20/12/2026",
     cheDo: "duyet",
     moRong: { congKhai: true, daoTao: true },
     anMuc: ["du-an"],
@@ -98,6 +98,7 @@ CDS.cauHinh = {
     seo: {
         tieuDe: "ĐẶNG VĂN NHIÊN DIGITAL – Chuyển đổi số cùng Viettel",
         moTa: "Giải pháp chuyển đổi số Viettel cho doanh nghiệp và phường, xã tại Đồng Nai: hóa đơn điện tử, chữ ký số, hợp đồng điện tử, dịch vụ công một cửa điện tử, Internet doanh nghiệp, Tendoo cho hộ kinh doanh. Đăng ký tư vấn, khảo sát trực tuyến.",
+        xacMinh: { google: "", bing: "" },
         tuKhoa: ["chuyển đổi số doanh nghiệp", "chuyển đổi số phường xã", "chuyển đổi số hộ kinh doanh", "chuyển đổi số Đồng Nai", "giải pháp Viettel Đồng Nai", "hóa đơn điện tử", "chữ ký số", "hợp đồng điện tử", "dịch vụ công một cửa điện tử", "Tendoo", "Internet doanh nghiệp", "Tammi OA"]
     }
 };

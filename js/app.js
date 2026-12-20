@@ -34,7 +34,7 @@
         return g + "/" + r + "/";
     }
     function thuYC(k) { var em = (C.tiepNhan && C.tiepNhan.emailNhan) || CN.email; if (!em)
-        return ""; return "mailto:" + em + "?subject=" + encodeURIComponent((k.laDon ? "Đơn đặt mua " : "Yêu cầu tư vấn ") + k.ma) + "&body=" + encodeURIComponent(String(k.tin).slice(0, 1500)); }
+        return ""; return "mailto:" + em + "?subject=" + encodeURIComponent((k.laDon ? "Đơn đặt mua " : "Yêu cầu tư vấn ") + k.ma + " – từ web " + (TH.tenNgan || TH.ten)) + "&body=" + encodeURIComponent(String(k.tin).slice(0, 1800)); }
     function sdtDep(s) { s = String(s).replace(/\D/g, ""); return s.length === 10 ? s.slice(0, 4) + " " + s.slice(4, 7) + " " + s.slice(7) : s; }
     function ngayVN(iso) { var d = new Date(iso); if (isNaN(d))
         return ""; return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear(); }
@@ -1792,12 +1792,23 @@
             r += a[Math.floor(Math.random() * a.length)];
         return C.tiepNhan.maTruoc + "-" + String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + "-" + r;
     }
+    var KHONG_GHI_XEM = ["dang-ky", "don-hang", "quan-tri"];
+    function ghiXem(r, td) { if (KHONG_GHI_XEM.indexOf(r) >= 0)
+        return; try {
+        sessionStorage.setItem("cds-xem", JSON.stringify({ r: r, td: String(td || r).slice(0, 90) }));
+    }
+    catch (e) { } }
+    function diaChiTrang(r) { var u = lk(r); if (u.charAt(0) === "#")
+        return location.origin + location.pathname + u; return /^https?:/.test(u) ? u : location.origin + u; }
     function nguonTruyCap() {
-        var n = { trang: "", gioiThieu: "", chienDich: "" };
+        var n = { trang: "", gioiThieu: "", chienDich: "", web: TH.ten + " (" + location.host + ")", tuTrang: "", tuLink: "" };
         try {
             n.trang = sessionStorage.getItem("cds-vao") || tuyen();
             n.chienDich = sessionStorage.getItem("cds-cd") || "";
             n.gioiThieu = (document.referrer || "").replace(/^https?:\/\//, "").split("/")[0];
+            var x = JSON.parse(sessionStorage.getItem("cds-xem") || "null") || { r: tuyen(), td: document.title };
+            n.tuTrang = x.td;
+            n.tuLink = diaChiTrang(x.r);
         }
         catch (e) { }
         return n;
@@ -1855,7 +1866,8 @@
         var loaiTen = laDon ? "ĐƠN ĐẶT MUA" : (CDS.loaiYeuCau.filter(function (l) { return l.id === v.loai; })[0] || {}).ten || "";
         var dtTen = (CDS.doiTuong.filter(function (l) { return l.id === v.doiTuong; })[0] || {}).ten || "";
         var tin = "Mã yêu cầu: " + ma + "\n" + loaiTen + "\nHọ tên: " + v.hoTen + "\nĐiện thoại: " + v.dienThoai + (v.email ? "\nEmail: " + v.email : "") + (v.donVi ? "\nĐơn vị: " + v.donVi : "") + (dtTen ? "\nNhóm: " + dtTen : "") + (v.diaPhuong ? "\nĐịa phương: " + v.diaPhuong : "") +
-            (ban.quanTamTen.length ? (laDon ? "\nGói đặt mua:\n- " + ban.quanTamTen.join("\n- ") : "\nQuan tâm: " + ban.quanTamTen.join(", ")) : "") + (v.nhuCau ? "\nNhu cầu: " + v.nhuCau : "") + "\nLiên hệ: " + v.thoiGian;
+            (ban.quanTamTen.length ? (laDon ? "\nGói đặt mua:\n- " + ban.quanTamTen.join("\n- ") : "\nQuan tâm: " + ban.quanTamTen.join(", ")) : "") + (v.nhuCau ? "\nNhu cầu: " + v.nhuCau : "") + "\nLiên hệ: " + v.thoiGian +
+            "\nĐăng ký từ: " + ban.nguon.web + (ban.nguon.tuTrang ? "\nTrang đang xem: " + ban.nguon.tuTrang + (ban.nguon.tuLink ? " – " + ban.nguon.tuLink : "") : "") + (ban.nguon.chienDich ? "\nChiến dịch: " + ban.nguon.chienDich : "");
         function xong(k) { k.ma = k.ma || ma; k.tin = tin; k.email = v.email; k.laDon = laDon; dk.ketQua = k; dk.sp = []; dk.nhuCau = ""; nhoDK(); if (laDon && k.kenh !== "loi") {
             DON = [];
             luuDon();
@@ -1970,7 +1982,7 @@
             h += ds.length ? '<div class="bang-bo"><table><thead><tr><th>Mã · thời gian</th><th>Khách hàng</th><th>Nhu cầu</th><th>Trạng thái</th><th>Ghi chú · doanh thu</th><th></th></tr></thead><tbody>' + ds.map(function (x) {
                 return "<tr><td><b>" + esc(x.ma) + "</b><br><span style=\"color:var(--than)\">" + esc(gioVN(x.tao)) + "</span>" + (x.thu ? '<br><span class="tt cho">Dữ liệu thử</span>' : "") + (x.trung ? '<br><span class="tt xam">Trùng ' + esc(x.trung) + "</span>" : "") + "</td>" +
                     "<td><b>" + esc(x.hoTen) + "</b><br>" + esc(sdtDep(x.dienThoai)) + (x.email ? "<br>" + esc(x.email) : "") + (x.donVi ? "<br>" + esc(x.donVi) : "") + (x.diaPhuong ? "<br><span style=\"color:var(--than)\">" + esc(x.diaPhuong) + "</span>" : "") + "</td>" +
-                    "<td>" + esc((CDS.loaiYeuCau.filter(function (l) { return l.id === x.loai; })[0] || {}).ten || "") + ((x.quanTamTen || []).length ? "<br><b>" + esc(x.quanTamTen.join(", ")) + "</b>" : "") + (x.nhuCau ? "<br>" + esc(x.nhuCau) : "") + "<br><span style=\"color:var(--than)\">Liên hệ: " + esc(x.thoiGian || "") + "</span></td>" +
+                    "<td>" + esc((CDS.loaiYeuCau.filter(function (l) { return l.id === x.loai; })[0] || {}).ten || "") + ((x.quanTamTen || []).length ? "<br><b>" + esc(x.quanTamTen.join(", ")) + "</b>" : "") + (x.nhuCau ? "<br>" + esc(x.nhuCau) : "") + "<br><span style=\"color:var(--than)\">Liên hệ: " + esc(x.thoiGian || "") + "</span>" + (x.nguon && (x.nguon.tuTrang || x.nguon.web) ? "<br><span style=\"color:var(--than)\">Đăng ký từ: " + esc([x.nguon.web, x.nguon.tuTrang].filter(Boolean).join(" · ")) + "</span>" : "") + "</td>" +
                     '<td><label class="an-chu" for="tt-' + esc(x.ma) + '">Trạng thái</label><select id="tt-' + esc(x.ma) + '" data-tt="' + esc(x.ma) + '">' + CDS.trangThai.map(function (s) { return '<option value="' + s.id + '"' + (x.trangThai === s.id ? " selected" : "") + ">" + esc(s.ten) + "</option>"; }).join("") + "</select></td>" +
                     '<td><label class="an-chu" for="gc-' + esc(x.ma) + '">Ghi chú</label><input id="gc-' + esc(x.ma) + '" type="text" data-gc="' + esc(x.ma) + '" value="' + esc(x.ghiChu || "") + '" placeholder="Ghi chú chăm sóc" style="min-width:170px;padding:7px 10px;font-size:13.5px;margin-bottom:6px"><label class="an-chu" for="dt-' + esc(x.ma) + '">Doanh thu</label><input id="dt-' + esc(x.ma) + '" type="text" inputmode="numeric" data-dthu="' + esc(x.ma) + '" value="' + (x.doanhThu ? esc(x.doanhThu) : "") + '" placeholder="Doanh thu (đồng)" style="min-width:170px;padding:7px 10px;font-size:13.5px"></td>' +
                     '<td><button class="nut nut-mo nut-nho" data-xoa-yc="' + esc(x.ma) + '">Xóa</button></td></tr>';
@@ -2572,6 +2584,7 @@
             acd.parentNode.scrollLeft = Math.max(0, acd.offsetLeft - acd.parentNode.offsetLeft - 20);
         if (C.duongDan !== "thu-muc")
             document.title = r === "trang-chu" ? td : td + " · " + TH.ten;
+        ghiXem(r, td);
         danhDauMenu(r);
         if (r === "trang-chu")
             veNen();
