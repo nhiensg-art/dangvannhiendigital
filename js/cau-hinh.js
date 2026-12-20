@@ -1,6 +1,6 @@
 window.CDS = window.CDS || {};
 CDS.cauHinh = {
-    phienBan: "2.2.46 · 20/12/2026",
+    phienBan: "2.2.47 · 20/12/2026",
     cheDo: "duyet",
     moRong: { congKhai: true, daoTao: true },
     datMua: false,
@@ -16,6 +16,8 @@ CDS.cauHinh = {
         logo: "assets/logo/dvn-mark.png",
         logo2x: "assets/logo/dvn-mark@2x.png",
         logoDayDu: "assets/logo/dvn-logo-day-du.png",
+        logoChan: "assets/logo/dvn-logo-chan.png",
+        logoChan2x: "assets/logo/dvn-logo-chan@2x.png",
         logoNgang: "assets/logo/dvn-logo-ngang.png",
         logoNgang2x: "assets/logo/dvn-logo-ngang@2x.png",
         tenChu: "ĐẶNG VĂN NHIÊN",
