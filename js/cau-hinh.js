@@ -1,6 +1,6 @@
 window.CDS = window.CDS || {};
 CDS.cauHinh = {
-    phienBan: "2.2.44 · 20/12/2026",
+    phienBan: "2.2.45 · 20/12/2026",
     cheDo: "duyet",
     moRong: { congKhai: true, daoTao: true },
     datMua: false,
@@ -27,7 +27,7 @@ CDS.cauHinh = {
     },
     doiTac: [
         { id: "viettel", ten: "Viettel", logo: "assets/logo-viettel.png", trangChinhThuc: "https://viettel.vn",
-            tuyenBo: "Website cá nhân của Đặng Văn Nhiên, không phải cổng thông tin hay kênh bán hàng chính thức của Tập đoàn Viettel. Thông tin, hình ảnh, giá sản phẩm Viettel lấy từ trang chính thức và ghi nguồn; áp dụng theo báo giá chính thức tại thời điểm ký." }
+            tuyenBo: "" }
     ],
     caNhan: {
         hoTen: "Đặng Văn Nhiên",
