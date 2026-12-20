@@ -799,3 +799,4 @@ html.sl-khoa,html.sl-khoa body{overflow:hidden}
 .lx-dong{margin:6px 0 0;font-size:13px}
 .lx-dong:has(.luot-xem[hidden]){display:none}
 .gv-chinh .luot-xem{color:inherit;opacity:.92}
+.bv-meta .luot-xem::before{content:none}
