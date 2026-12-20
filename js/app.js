@@ -33,6 +33,8 @@
             return g + "/tu-van/danh-gia/";
         return g + "/" + r + "/";
     }
+    function thuYC(k) { var em = (C.tiepNhan && C.tiepNhan.emailNhan) || CN.email; if (!em)
+        return ""; return "mailto:" + em + "?subject=" + encodeURIComponent((k.laDon ? "Đơn đặt mua " : "Yêu cầu tư vấn ") + k.ma) + "&body=" + encodeURIComponent(String(k.tin).slice(0, 1500)); }
     function sdtDep(s) { s = String(s).replace(/\D/g, ""); return s.length === 10 ? s.slice(0, 4) + " " + s.slice(4, 7) + " " + s.slice(7) : s; }
     function ngayVN(iso) { var d = new Date(iso); if (isNaN(d))
         return ""; return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear(); }
@@ -1633,19 +1635,19 @@
             '<div class="truong"><label for="dk-tg">Thời gian mong muốn được liên hệ</label><select id="dk-tg">' + CDS.thoiGian.map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("") + "</select></div>" +
             '<div class="bay" aria-hidden="true"><label for="dk-web">Website</label><input id="dk-web" type="text" tabindex="-1" autocomplete="off"></div>' +
             '<label class="dong-y"><input type="checkbox" id="dk-dy"><span>Tôi đồng ý để ' + esc(CN.hoTen) + " và " + esc(CN.donVi) + ' sử dụng thông tin trên để liên hệ tư vấn theo <a class="lk" href="' + lk("bao-mat") + '">Chính sách bảo mật</a>. <i style="font-style:normal;color:var(--do)">*</i><br><span class="loi" id="l-dy"></span></span></label>' +
-            (tuDong ? "" : '<p class="ghi-chu xam" style="margin-bottom:12px">Hệ thống gửi tự động đang hoàn thiện. Bấm nút dưới, trang soạn sẵn nội dung để anh chị sao chép, gửi qua Tammi (ID ' + esc(C.tammi.id) + ") hoặc gọi " + sdtDep(CN.dienThoai) + ". Trang không lưu thông tin anh chị nhập.</p>") +
-            '<button class="nut nut-do" type="submit" id="dk-gui" style="width:100%">' + (tuDong ? (laDon ? "Gửi đơn đặt mua" : "Gửi yêu cầu") : (laDon ? "Tạo đơn để gửi qua Tammi" : "Tạo nội dung để gửi qua Tammi")) + "</button>" +
+            (tuDong ? "" : '<p class="ghi-chu xam" style="margin-bottom:12px">Bấm nút dưới, máy anh chị mở thư đã điền sẵn nội dung gửi tới tôi, anh chị chỉ cần bấm Gửi. Không dùng email thì sao chép nội dung gửi qua Tammi (ID ' + esc(C.tammi.id) + ") hoặc gọi " + sdtDep(CN.dienThoai) + ". Trang không lưu thông tin anh chị nhập.</p>") +
+            '<button class="nut nut-do" type="submit" id="dk-gui" style="width:100%">' + (tuDong ? (laDon ? "Gửi đơn đặt mua" : "Gửi yêu cầu") : (laDon ? "Gửi đơn qua email" : "Gửi qua email")) + "</button>" +
             (DUYET ? '<p class="ghi-chu" style="margin-top:14px">Bản xem thử: yêu cầu được lưu vào dữ liệu thử để anh kiểm tra trang Quản trị. Chưa gửi email vì máy chủ gửi thư chưa được nối. Không nhập thông tin khách hàng thật.</p>' : "") + "</form>";
     }
     function veKetQua(k) {
         var tt = k.kenh === "may-chu" ? '<p class="ghi-chu xam"><b>Đã ghi nhận.</b> ' + (k.email ? "Thư xác nhận sẽ được gửi tới " + esc(k.email) + "." : "Chúng tôi sẽ liên hệ theo thời gian anh chị chọn.") + "</p>"
-            : k.kenh === "tammi" ? '<p class="ghi-chu"><b>Bước cuối: gửi nội dung này cho tôi.</b> Anh chị bấm “Sao chép nội dung”, rồi gửi qua Tammi (ID ' + esc(C.tammi.id) + ') hoặc gọi <a class="lk" href="tel:' + esc(CN.dienThoai) + '">' + sdtDep(CN.dienThoai) + "</a>. Trang chưa gửi tự động và không lưu thông tin anh chị nhập.</p>"
+            : k.kenh === "tammi" ? '<p class="ghi-chu"><b>Bước cuối: bấm Gửi trong thư vừa mở.</b> Thư đã điền sẵn nội dung gửi tới tôi. Chưa thấy thư mở ra, anh chị bấm “Gửi qua email” bên dưới; hoặc “Sao chép nội dung” rồi gửi qua Tammi (ID ' + esc(C.tammi.id) + '), hoặc gọi <a class="lk" href="tel:' + esc(CN.dienThoai) + '">' + sdtDep(CN.dienThoai) + "</a>. Trang không lưu thông tin anh chị nhập.</p>"
                 : k.kenh === "thu" ? '<p class="ghi-chu"><b>Đã lưu vào dữ liệu thử.</b> Chưa có email nào được gửi vì máy chủ gửi thư chưa nối. Anh xem yêu cầu này ở trang Quản trị.</p>'
                     : '<p class="ghi-chu do"><b>Chưa gửi được tự động.</b> ' + esc(k.lyDo || "Hệ thống tiếp nhận chưa sẵn sàng.") + " Anh chị sao chép nội dung dưới đây và gửi qua Tammi, hoặc gọi trực tiếp.</p>";
         return '<div class="kq" role="status"><span class="nhan">Mã yêu cầu</span><div class="ma so" style="margin:6px 0 12px">' + esc(k.ma) + "</div>" + tt +
             (k.trung ? '<p class="ghi-chu xam" style="margin-top:10px">Số điện thoại này đã có yêu cầu ' + esc(k.trung) + " trước đó; hai yêu cầu được gộp để chăm sóc một lần.</p>" : "") +
             '<pre class="tin" id="kq-tin">' + esc(k.tin) + "</pre>" +
-            '<div class="hang-nut" style="margin-top:0"><button class="nut nut-den nut-nho" data-chep-tu="kq-tin">Sao chép nội dung</button><button class="nut nut-vien nut-nho" data-tammi="1">' + bt("qr") + 'Kết nối Tammi</button><button class="nut nut-mo nut-nho" id="dk-moi">' + (k.laDon ? "Đặt đơn khác" : "Gửi yêu cầu khác") + '</button></div></div>';
+            '<div class="hang-nut" style="margin-top:0">' + (k.kenh !== "may-chu" && k.kenh !== "thu" && thuYC(k) ? '<a class="nut nut-do nut-nho" id="kq-thu" href="' + esc(thuYC(k)) + '">' + bt("thu") + "Gửi qua email</a>" : "") + '<button class="nut nut-den nut-nho" data-chep-tu="kq-tin">Sao chép nội dung</button><button class="nut nut-vien nut-nho" data-tammi="1">' + bt("qr") + 'Kết nối Tammi</button><button class="nut nut-mo nut-nho" id="dk-moi">' + (k.laDon ? "Đặt đơn khác" : "Gửi yêu cầu khác") + '</button></div></div>';
     }
     function taoMa() {
         var d = new Date(), a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = "";
@@ -1743,6 +1745,9 @@
         }
         if (!DUYET && !C.tiepNhan.diemNhan) {
             xong({ kenh: "tammi" });
+            var thu = thuYC({ ma: ma, tin: tin, laDon: laDon });
+            if (thu)
+                location.href = thu;
             return;
         }
         xong({ kenh: "loi", lyDo: nenDaXong ? "Trang chưa được nối máy chủ tiếp nhận." : "Trang đang kết nối, anh chị thử lại sau ít giây." });
