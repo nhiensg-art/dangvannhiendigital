@@ -33,8 +33,12 @@
             return g + "/tu-van/danh-gia/";
         return g + "/" + r + "/";
     }
-    function thuYC(k) { var em = (C.tiepNhan && C.tiepNhan.emailNhan) || CN.email; if (!em)
-        return ""; return "mailto:" + em + "?subject=" + encodeURIComponent((k.laDon ? "Đơn đặt mua " : "Yêu cầu tư vấn ") + k.ma + " – từ web " + (TH.tenNgan || TH.ten)) + "&body=" + encodeURIComponent(String(k.tin).slice(0, 1800)); }
+    function emYC() { return (C.tiepNhan && C.tiepNhan.emailNhan) || CN.email; }
+    function tdYC(k) { return (k.laDon ? "Đơn đặt hàng " : "Yêu cầu tư vấn ") + k.ma + " – từ web " + (TH.tenNgan || TH.ten); }
+    function thuYC(k) { var em = emYC(); if (!em)
+        return ""; return "mailto:" + em + "?subject=" + encodeURIComponent(tdYC(k)) + "&body=" + encodeURIComponent(String(k.tin).slice(0, 1800)); }
+    function gmailYC(k) { var em = emYC(); if (!em)
+        return ""; return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(em) + "&su=" + encodeURIComponent(tdYC(k)) + "&body=" + encodeURIComponent(String(k.tin).slice(0, 1800)); }
     function sdtDep(s) { s = String(s).replace(/\D/g, ""); return s.length === 10 ? s.slice(0, 4) + " " + s.slice(4, 7) + " " + s.slice(7) : s; }
     function ngayVN(iso) { var d = new Date(iso); if (isNaN(d))
         return ""; return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear(); }
@@ -191,7 +195,7 @@
         var khac = dsBaiViet().filter(function (x) { return x.id !== b.id; }).slice(0, 3);
         var h = dauTrang(tenCM(b.chuyenMuc), b.tieuDe, b.tomTat || "", [["bai-viet", "Bài viết"], ["", tenCM(b.chuyenMuc)]]);
         if (!b.duyet)
-            h += '<div class="khung" style="margin-top:20px"><p class="ghi-chu">Bản nháp' + (b.soanBoi === "tro-ly" ? (b.ngayDocNguon ? " do trợ lý soạn từ các nguồn ghi cuối bài" : " do trợ lý soạn từ thông tin trên trang chính thức Viettel") : "") + ", chờ anh duyệt. Bài chỉ hiện ở bản xem thử; duyệt ở trang Quản trị › Nội dung thì bài mới lên bản công khai.</p></div>";
+            h += '<div class="khung" style="margin-top:20px"><p class="ghi-chu">Bản nháp' + (b.soanBoi === "tro-ly" ? (b.ngayDocNguon ? " do trợ lý soạn từ các nguồn ghi cuối bài" : b.chiaSe ? " do trợ lý soạn theo góc nhìn của anh, không dùng số liệu bên ngoài" : " do trợ lý soạn từ thông tin trên trang chính thức Viettel") : "") + ", chờ anh duyệt. Bài chỉ hiện ở bản xem thử; duyệt ở trang Quản trị › Nội dung thì bài mới lên bản công khai.</p></div>";
         h += '<section class="dai"><div class="khung bv-ct"><article class="bv-bai">' +
             '<div class="bv-meta"><span>' + esc(CN.hoTen) + "</span>" + (b.ngay ? "<span>" + esc(ngayVN(b.ngay)) + "</span>" : "") + oLX("bv-" + b.id, 1) + "</div>" +
             (b.anh ? '<figure class="bv-hinh"><img src="' + esc(b.anh) + '" alt="" width="1200" height="800"><figcaption>' + (/^https:/.test(b.anhGoc || "") ? "Ảnh từ trang chính thức " + esc(tenMien(b.anhGoc)) : "Ảnh minh họa") + "</figcaption></figure>" : "") +
@@ -298,7 +302,7 @@
                 '<div class="khung chinh"><a class="thuong-hieu" href="' + lk("trang-chu") + '" aria-label="' + esc(TH.ten) + ' – Trang chủ">' + logoTH() + "</a>" +
                 '<form class="tim-dau" id="f-tim" role="search"><label class="an-chu" for="tim-dau">Tìm sản phẩm</label><input id="tim-dau" type="search" placeholder="Tìm sản phẩm, giải pháp…" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Tìm">' + bt("tim") + "</button></form>" +
                 '<a class="nut-qt" id="nut-qt" href="' + lk("dang-ky") + '" data-r="dang-ky" aria-label="Sản phẩm quan tâm">' + bt("tim-tim") + '<span class="chu">Quan tâm</span> <b>0</b></a>' +
-                (coDatMua() ? '<a class="nut-don" id="nut-don" href="' + lk("don-hang") + '" data-r="don-hang" hidden>' + bt("gio") + '<span class="chu">Đơn</span> <b>0</b></a>' : "") +
+                (coDatMua() ? '<a class="nut-don" id="nut-don" href="' + lk("don-hang") + '" data-r="don-hang" hidden>' + bt("gio") + '<span class="chu">Giỏ hàng</span> <b>0</b></a>' : "") +
                 '<button class="nut-menu" id="nut-menu" type="button" aria-label="Mở toàn bộ mục" aria-expanded="false" aria-controls="ngan-keo">' + bt("menu") + "</button>" +
                 '<div class="thanh-menu" id="thanh-menu"><nav class="menu" id="menu" aria-label="Menu chính">' +
                 menuHien().map(function (m) {
@@ -794,6 +798,8 @@
             var sl = CD.filter(function (c) { var s = (AC.slidePDF || {})[c.id]; return s && s.tt === "duyet"; }).length, gt = CD.filter(function (c) { return c.gt && c.gt.duyet; }).map(function (c) { return c.id; });
             return (sl ? sl + " chuyên đề đã có slide bài giảng" + (sl < CD.length ? "" : " (đủ cả " + CD.length + ")") + "; " : "") + (gt.length ? "giáo trình đầy đủ: " + gt.join(", ") + "; " : "") + "video đang chuẩn bị.";
         })() + "</p></div></section>";
+        if (NL && acCo("ac-nang-luc"))
+            h += '<section class="dai kem"><div class="khung">' + dauDai("Cách làm", NL.ten, "Công cụ AI đổi hằng tháng. Cách giao việc và kiểm soát thì dùng được lâu.", '<a class="lk" href="' + lk("ac-nang-luc") + '">Xem bảy nguyên tắc ' + bt("mui") + "</a>") + nhanNhap() + nlBan() + "</div></section>";
         if ((AC.prompt || []).length)
             h += '<section class="dai kem"><div class="khung">' + dauDai("Thư viện", "Prompt và Skill", "Bản đào tạo đã loại bỏ dữ liệu riêng. Sao chép, sửa phần trong ngoặc vuông rồi dùng.") +
                 '<div class="ac-hai"><div><div class="luoi-pr mot">' + (AC.prompt || []).slice(0, 2).map(function (p) { return thePrompt(p, true); }).join("") + '</div><a class="lk" href="' + lk("ac-prompt") + '">Cả ' + (AC.prompt || []).length + " Prompt " + bt("mui") + "</a></div>" +
@@ -1202,6 +1208,26 @@
             (sau ? '<a class="khoi phai" href="' + lkCD(sau.id) + '"><small>Chuyên đề tiếp theo</small><b>' + esc(sau.id + " · " + sau.ten) + "</b></a>" : '<a class="khoi phai" href="' + lk("ac-lo-trinh") + '"><small>Tiếp theo</small><b>Lộ trình học</b></a>') + "</div></section>";
         return h;
     }
+    var NL = AC.nangLuc;
+    function nlBan() { return '<ol class="nl-ban">' + NL.ds.map(function (n) { return '<li><span class="so">' + n.so + "</span><b>" + esc(n.ten) + "</b><small>" + esc(n.mot) + "</small></li>"; }).join("") + "</ol>"; }
+    function acNangLuc() {
+        var h = acDau(NL.ten, NL.mo, NL.menu, "ac-nang-luc");
+        h += '<section class="dai"><div class="khung">' + nhanNhap() + nlBan() +
+            '<div class="nl-luoi">' + NL.ds.map(function (n) {
+            return '<article class="nl-the"><div class="nl-dau"><span class="o3d m-' + ["do", "xanh", "vang"][(n.so - 1) % 3] + '">' + bt(n.bt) + '</span><div><small>Nguyên tắc ' + n.so + "</small><h2>" + esc(n.ten) + "</h2></div></div>" +
+                '<p class="nl-mot">' + esc(n.mot) + "</p><p><b>Vì sao:</b> " + esc(n.viSao) + '</p><h3>Làm thế nào</h3><ol class="ds-gon so-thu-tu">' + n.lamGi.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" +
+                (n.viDu ? '<p class="nl-vd"><b>Ví dụ thực tế:</b> ' + esc(n.viDu) + "</p>" : "") +
+                '<p class="nl-sai"><b>Sai thường gặp:</b> ' + esc(n.sai) + "</p>" +
+                '<h3>Câu lệnh mẫu</h3><pre class="tin" id="nl-cl-' + n.so + '">' + esc(n.cauLenh) + '</pre><button class="nut nut-vien nut-nho" data-chep-tu="nl-cl-' + n.so + '">Sao chép câu lệnh</button>' +
+                '<p><b>Bài tập:</b> ' + esc(n.baiTap) + '</p><div class="chip-hang">' + n.cd.map(chipCD).join("") + "</div></article>";
+        }).join("") + "</div></div></section>";
+        if (NL.phieu)
+            h += '<section class="dai kem"><div class="khung">' + dauDai("Mẫu dùng ngay", "Phiếu giao việc cho AI", "Điền phiếu, dán vào khung chat cùng tài liệu kèm theo. Giao càng đủ, AI càng ít đoán.") +
+                '<div class="khoi nl-phieu"><pre class="tin" id="nl-phieu">' + esc(NL.phieu) + '</pre><button class="nut nut-do nut-nho" data-chep-tu="nl-phieu">Sao chép phiếu giao việc</button></div></div></section>';
+        h += '<section class="dai"><div class="khung">' + dauDai("Bắt đầu", "Bốn tuần, một việc thật", "Không cần áp dụng đủ bảy nguyên tắc ngay. Làm một vòng nhỏ, đo, rồi cải tiến.") +
+            '<ol class="pp-buoc nl-buoc">' + NL.batDau.map(function (x, i) { return '<li><span class="so">' + (i + 1) + "</span><b>" + esc(x) + "</b></li>"; }).join("") + "</ol>" + tvBanXemThu() + "</div></section>";
+        return h;
+    }
     function acPrompt() {
         var nhom = [];
         (AC.prompt || []).forEach(function (p) { if (nhom.indexOf(p.nhom) < 0)
@@ -1551,25 +1577,29 @@
     }
     catch (e) { } capNhatNutDon(); }
     function capNhatNutDon() { var n = donHopLe().length, o = $("#nut-don"); if (!o)
-        return; o.hidden = !n; $("b", o).textContent = n; o.setAttribute("aria-label", "Đơn đặt mua: " + n + " gói"); }
+        return; o.hidden = !n; $("b", o).textContent = n; o.setAttribute("aria-label", "Giỏ hàng: " + n + " gói"); }
     function nutChonGoi(spId, ni, gi) {
         if (!coDatMua())
             return "";
         var k = spId + "|" + ni + "|" + gi, co = DON.some(function (x) { return x.k === k; });
-        return '<button type="button" class="nut nut-nho chon-goi' + (co ? " da-chon" : "") + '" data-chon-goi="' + esc(k) + '" aria-pressed="' + co + '">' + (co ? "Đã chọn" : "Chọn gói") + "</button>";
+        return '<button type="button" class="nut nut-nho chon-goi' + (co ? " da-chon" : "") + '" data-chon-goi="' + esc(k) + '" aria-pressed="' + co + '">' + (co ? "Đã trong giỏ" : "Thêm vào giỏ") + "</button>";
     }
     function dongDon(g) { return g.spTen + " – " + (g.nhom ? g.nhom + " – " : "") + g.goi + " × " + g.sl + " (giá niêm yết " + giaVN(g.gia) + ", " + g.nhanGia + ")"; }
+    function buocGio() {
+        var may = !!C.tiepNhan.diemNhan || DUYET;
+        return '<ol class="gio-buoc"><li><b>1</b><span>Thêm gói vào giỏ</span></li><li><b>2</b><span>Điền họ tên, số điện thoại, email</span></li><li><b>3</b><span>Bấm Gửi đơn một lần</span></li><li><b>4</b><span>' + (may ? "Nhận ngay thư xác nhận kèm bảng giá" : "Nhân viên gọi lại xác nhận") + "</span></li></ol>";
+    }
     function donHang() {
         var ds = donHopLe(), coGia = spHien().filter(function (p) { return p.bangGia && (p.bangGia.nhom || []).length; });
-        var h = dauTrang("", "Đơn đặt mua", "Chọn gói ở mục Bảng giá của từng sản phẩm, rồi gửi đơn tại đây. Tôi hoặc nhân viên phụ trách sẽ liên hệ xác nhận và ký hợp đồng theo quy định của Viettel.", [["", "Đơn đặt mua"]]);
+        var h = dauTrang("", "Giỏ hàng", "Chọn nhiều gói ở các sản phẩm khác nhau, gửi một lần. Nhân viên phụ trách liên hệ xác nhận và ký hợp đồng theo quy định của Viettel.", [["", "Giỏ hàng"]]);
         h += '<section class="dai"><div class="khung">';
         if (!ds.length) {
-            h += '<div class="trong"><b>Chưa có gói nào trong đơn</b>Các sản phẩm dưới đây có bảng giá niêm yết. Anh chị mở sản phẩm, bấm “Chọn gói” ở gói phù hợp.</div>';
+            h += '<div class="trong"><b>Giỏ hàng chưa có gói nào</b>Các sản phẩm dưới đây có bảng giá niêm yết. Anh chị mở sản phẩm, bấm “Thêm vào giỏ” ở gói phù hợp.</div>';
         }
         else {
             var nguon = {};
             ds.forEach(function (g) { nguon[g.nguon + "|" + g.ngayDoc] = g; });
-            h += '<div class="bang-cuon"><table class="bang-don"><thead><tr><th scope="col">Sản phẩm, gói</th><th scope="col">Giá niêm yết</th><th scope="col">Số lượng</th><th scope="col"><span class="chu-an">Bỏ</span></th></tr></thead><tbody>' +
+            h += buocGio() + '<div class="bang-cuon"><table class="bang-don"><thead><tr><th scope="col">Sản phẩm, gói</th><th scope="col">Giá niêm yết</th><th scope="col">Số lượng</th><th scope="col"><span class="chu-an">Bỏ</span></th></tr></thead><tbody>' +
                 ds.map(function (g) {
                     return '<tr><td><a class="lk" href="' + lk("sp-" + g.p.id) + '">' + esc(g.spTen) + "</a><small>" + esc((g.nhom ? g.nhom + " · " : "") + g.goi) + '</small></td><td class="so-gia">' + giaVN(g.gia) + "<small>" + esc(g.nhanGia) + "</small></td>" +
                         '<td><input class="sl" type="number" inputmode="numeric" min="1" max="999" value="' + g.sl + '" data-sl="' + esc(g.k) + '" aria-label="Số lượng ' + esc(g.goi) + '"></td>' +
@@ -1577,7 +1607,7 @@
                 }).join("") + "</tbody></table></div>" +
                 Object.keys(nguon).map(function (k) { var g = nguon[k]; return '<p class="bg-nguon" style="text-align:left;max-width:none;margin:10px 0 0">Giá ' + esc(g.spTen) + ' là giá niêm yết trên <a href="' + esc(g.nguon) + '" target="_blank" rel="noopener">' + esc(g.nguon.replace(/^https:\/\//, "")) + "</a>, đọc ngày " + esc(ngayVN(g.ngayDoc)) + ".</p>"; }).join("") +
                 '<p class="ghi-chu xam" style="margin-top:12px">Giá có thể thay đổi; giá áp dụng theo báo giá chính thức tại thời điểm ký. Trang không cộng tổng tiền vì các gói tính theo đơn vị khác nhau; tổng tiền có trong báo giá.</p>' +
-                '<div class="bm" style="margin-top:28px"><div><h2 style="font-size:clamp(22px,2.6vw,30px);font-weight:900">Thông tin người đặt</h2><p style="color:var(--than);margin-top:8px">Điền để tôi liên hệ xác nhận đơn. Thông tin chỉ dùng để tư vấn, ký hợp đồng.</p></div><div id="vung-dk"></div></div>';
+                '<div class="bm" style="margin-top:28px"><div><h2 style="font-size:clamp(22px,2.6vw,30px);font-weight:900">Thông tin người đặt</h2><p style="color:var(--than);margin-top:8px">Chỉ cần họ tên, số điện thoại và email. Thông tin chỉ dùng để liên hệ xác nhận đơn, ký hợp đồng.</p></div><div id="vung-dk"></div></div>';
         }
         h += '<h2 class="tieu-de-dai" style="margin-top:40px">Sản phẩm có bảng giá</h2>' + luoiSP(coGia) + "</div></section>";
         return h;
@@ -1600,7 +1630,7 @@
             h += '<div class="bg-tab" role="tablist" aria-label="Nhóm gói cước">' + ds.map(function (n, i) { return '<button type="button" role="tab" data-bg="' + i + '" aria-selected="' + (i === 0) + '">' + esc(n.ten) + "</button>"; }).join("") + "</div>";
         h += ds.map(function (n, i) { return '<div class="bg-nhom" data-bg-nhom="' + i + '"' + (i ? " hidden" : "") + ">" + (ds.length === 1 && n.ten ? '<h3 class="bg-ten-nhom">' + esc(n.ten) + "</h3>" : "") + (n.__i = i, n.goi.length > 6 ? bang(n) : '<div class="luoi-gia">' + n.goi.map(function (g, gi) { return theGoi(g, i, gi); }).join("") + "</div>") + "</div>"; }).join("");
         h += '<p class="bg-nguon">Giá niêm yết trên trang chính thức <a href="' + esc(b.nguon) + '" target="_blank" rel="noopener">' + esc(b.nguon.replace(/^https:\/\//, "")) + "</a>, đọc ngày " + esc(ngayVN(b.ngayDoc)) + ". Giá có thể thay đổi; giá áp dụng cho đơn vị theo báo giá chính thức tại thời điểm ký.</p>" +
-            '<div class="hang-nut giua">' + (coDatMua() ? '<a class="nut nut-do" href="' + lk("don-hang") + '">Xem đơn đặt mua</a>' + nutDK("bao-gia", "Yêu cầu báo giá", "nut-vien") : nutDK("bao-gia", "Yêu cầu báo giá", "nut-do")) + nutDK("dung-thu", "Đăng ký trải nghiệm", "nut-mo") + "</div></div></section>";
+            '<div class="hang-nut giua">' + (coDatMua() ? '<a class="nut nut-do" href="' + lk("don-hang") + '">Xem giỏ hàng, gửi đơn</a>' + nutDK("bao-gia", "Yêu cầu báo giá", "nut-vien") : nutDK("bao-gia", "Yêu cầu báo giá", "nut-do")) + nutDK("dung-thu", "Đăng ký trải nghiệm", "nut-mo") + "</div></div></section>";
         return h;
     }
     function nutQT(id) { var co = dk.sp.indexOf(id) >= 0; return '<button type="button" class="nut nut-mo nut-quan-tam' + (co ? " co" : "") + '" data-quan-tam="' + id + '" aria-pressed="' + co + '">' + bt("tim-tim") + (co ? "Đã quan tâm" : "Quan tâm") + "</button>"; }
@@ -1759,10 +1789,10 @@
             (laDon ? "" : '<fieldset class="truong"><legend>Anh chị cần gì?</legend><div class="chon-hang">' + CDS.loaiYeuCau.filter(function (l) { return l.id !== "dat-mua" && (!l.moRong || moDT()); }).map(function (l) { return '<label><input type="radio" name="loai" value="' + l.id + '"' + (dk.loai === l.id ? " checked" : "") + ">" + esc(l.ten) + "</label>"; }).join("") + "</div></fieldset>") +
             '<div class="hang2"><div class="truong"><label for="dk-ten">Họ và tên <i>*</i></label><input id="dk-ten" type="text" autocomplete="name" maxlength="80"><span class="loi" id="l-ten"></span></div>' +
             '<div class="truong"><label for="dk-sdt">Số điện thoại <i>*</i></label><input id="dk-sdt" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="09xx xxx xxx"><span class="loi" id="l-sdt"></span></div></div>' +
-            '<div class="hang2"><div class="truong"><label for="dk-email">Email</label><input id="dk-email" type="email" autocomplete="email" maxlength="120" placeholder="Để nhận thư xác nhận"><span class="loi" id="l-email"></span></div>' +
+            '<div class="hang2"><div class="truong"><label for="dk-email">' + (laDon ? "Email nhận báo giá" : "Email") + '</label><input id="dk-email" type="email" autocomplete="email" maxlength="120" placeholder="' + (laDon ? "Để nhận thư xác nhận kèm bảng giá" : "Để nhận thư xác nhận") + '"><span class="loi" id="l-email"></span></div>' +
             '<div class="truong"><label for="dk-dv">Doanh nghiệp, hộ kinh doanh, cơ quan</label><input id="dk-dv" type="text" autocomplete="organization" maxlength="120"></div></div>' +
-            '<div class="hang2"><div class="truong"><label for="dk-dt">Anh chị thuộc nhóm</label><select id="dk-dt"><option value="">Chọn nhóm</option>' + CDS.doiTuong.map(function (d) { return '<option value="' + d.id + '"' + (dk.doiTuong === d.id ? " selected" : "") + ">" + esc(d.ten) + "</option>"; }).join("") + "</select></div>" +
-            '<div class="truong"><label for="dk-dp">Địa phương</label><input id="dk-dp" type="text" maxlength="80" placeholder="Phường, xã hoặc khu công nghiệp nơi đơn vị hoạt động"></div></div>' +
+            (laDon ? '<input type="hidden" id="dk-dt" value=""><input type="hidden" id="dk-dp" value="">' : '<div class="hang2"><div class="truong"><label for="dk-dt">Anh chị thuộc nhóm</label><select id="dk-dt"><option value="">Chọn nhóm</option>' + CDS.doiTuong.map(function (d) { return '<option value="' + d.id + '"' + (dk.doiTuong === d.id ? " selected" : "") + ">" + esc(d.ten) + "</option>"; }).join("") + "</select></div>" +
+                '<div class="truong"><label for="dk-dp">Địa phương</label><input id="dk-dp" type="text" maxlength="80" placeholder="Phường, xã hoặc khu công nghiệp nơi đơn vị hoạt động"></div></div>') +
             (laDon ? "" : '<div class="truong"><label for="dk-them">Sản phẩm, giải pháp quan tâm</label><div class="da-chon" id="dk-chon">' + dsDK.map(function (id) { if (dk.sp.indexOf(id) < 0)
                 return '<span class="chip-tinh">' + esc(tenSP(id)) + "</span>"; return '<button type="button" data-bo="' + esc(id) + '" aria-label="Bỏ ' + esc(tenSP(id)) + '">' + esc(tenSP(id)) + " ×</button>"; }).join("") + "</div>" +
                 '<select id="dk-them"><option value="">+ Thêm sản phẩm, giải pháp</option>' + con.map(function (p) { return '<option value="' + p.id + '">' + esc(p.ten) + "</option>"; }).join("") + "</select><small>Chưa rõ nên chọn gì cũng không sao, anh chị mô tả nhu cầu bên dưới.</small></div>") +
@@ -1772,19 +1802,36 @@
             '<div class="truong"><label for="dk-tg">Thời gian mong muốn được liên hệ</label><select id="dk-tg">' + CDS.thoiGian.map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("") + "</select></div>" +
             '<div class="bay" aria-hidden="true"><label for="dk-web">Website</label><input id="dk-web" type="text" tabindex="-1" autocomplete="off"></div>' +
             '<label class="dong-y"><input type="checkbox" id="dk-dy"><span>Tôi đồng ý để ' + esc(CN.hoTen) + " và " + esc(CN.donVi) + ' sử dụng thông tin trên để liên hệ tư vấn theo <a class="lk" href="' + lk("bao-mat") + '">Chính sách bảo mật</a>. <i style="font-style:normal;color:var(--do)">*</i><br><span class="loi" id="l-dy"></span></span></label>' +
-            (tuDong ? "" : '<p class="ghi-chu xam" style="margin-bottom:12px">Bấm nút dưới, máy anh chị mở thư đã điền sẵn nội dung gửi tới tôi, anh chị chỉ cần bấm Gửi. Không dùng email thì sao chép nội dung gửi qua Tammi (ID ' + esc(C.tammi.id) + ") hoặc gọi " + sdtDep(CN.dienThoai) + ". Trang không lưu thông tin anh chị nhập.</p>") +
-            '<button class="nut nut-do" type="submit" id="dk-gui" style="width:100%">' + (tuDong ? (laDon ? "Gửi đơn đặt mua" : "Gửi yêu cầu") : (laDon ? "Gửi đơn qua email" : "Gửi qua email")) + "</button>" +
+            (tuDong ? "" : '<p class="ghi-chu xam" style="margin-bottom:12px">Bấm nút dưới, trang soạn sẵn nội dung và mở Gmail hoặc ứng dụng thư để anh chị bấm Gửi. Không dùng email thì sao chép nội dung gửi qua Tammi (ID ' + esc(C.tammi.id) + ") hoặc gọi " + sdtDep(CN.dienThoai) + ". Trang không lưu thông tin anh chị nhập.</p>") +
+            '<button class="nut nut-do" type="submit" id="dk-gui" style="width:100%">' + (tuDong ? (laDon ? "Gửi đơn" : "Gửi yêu cầu") : (laDon ? "Soạn đơn để gửi" : "Soạn yêu cầu để gửi")) + "</button>" +
             (DUYET ? '<p class="ghi-chu" style="margin-top:14px">Bản xem thử: yêu cầu được lưu vào dữ liệu thử để anh kiểm tra trang Quản trị. Chưa gửi email vì máy chủ gửi thư chưa được nối. Không nhập thông tin khách hàng thật.</p>' : "") + "</form>";
     }
+    function ttMayChu(k) {
+        if (k.laDon)
+            return '<p class="ghi-chu xam"><b>Hệ thống đã nhận được đơn đặt hàng của anh chị.</b> Nhân viên sẽ liên hệ anh chị sớm nhất để xác nhận và ký hợp đồng. ' +
+                (k.email ? (k.thuXN === "da-gui" ? "Thư xác nhận kèm bảng giá các gói đã chọn đã gửi tới " : "Thư xác nhận kèm bảng giá các gói đã chọn sẽ gửi tới ") + esc(k.email) + ". Chưa thấy thư, anh chị xem thêm mục Thư rác hoặc Quảng cáo." : "Anh chị lưu lại mã đơn và bảng giá dưới đây.") + "</p>";
+        return '<p class="ghi-chu xam"><b>Hệ thống đã nhận được yêu cầu của anh chị.</b> ' + (k.email ? (k.thuXN === "da-gui" ? "Thư xác nhận đã gửi tới " : "Thư xác nhận sẽ gửi tới ") + esc(k.email) + "." : "Chúng tôi sẽ liên hệ theo thời gian anh chị chọn.") + "</p>";
+    }
+    function bangKQ(k) {
+        var ds = k.goi || [];
+        if (!ds.length)
+            return "";
+        var nguon = {};
+        ds.forEach(function (g) { nguon[g.nguon + "|" + g.ngayDoc] = g; });
+        return '<h3 class="kq-tieu">Bảng giá các gói anh chị đã chọn</h3><div class="bang-cuon"><table class="bang-don"><thead><tr><th scope="col">Sản phẩm, gói</th><th scope="col">Số lượng</th><th scope="col">Giá niêm yết</th></tr></thead><tbody>' +
+            ds.map(function (g) { return "<tr><td>" + esc(g.spTen) + "<small>" + esc((g.nhom ? g.nhom + " · " : "") + g.goi) + "</small></td><td>" + g.sl + '</td><td class="so-gia">' + giaVN(g.gia) + "<small>" + esc(g.nhanGia) + "</small></td></tr>"; }).join("") + "</tbody></table></div>" +
+            Object.keys(nguon).map(function (x) { var g = nguon[x]; return '<p class="bg-nguon" style="text-align:left;max-width:none;margin:8px 0 0">Giá ' + esc(g.spTen) + " niêm yết trên " + esc(String(g.nguon).replace(/^https:\/\//, "")) + ", đọc ngày " + esc(ngayVN(g.ngayDoc)) + ".</p>"; }).join("") +
+            '<p class="ghi-chu xam" style="margin:10px 0 14px">Giá có thể thay đổi; áp dụng theo báo giá chính thức tại thời điểm ký. Đây là bảng giá tham khảo, không phải hợp đồng hay hóa đơn. Trang không thu tiền.</p>';
+    }
     function veKetQua(k) {
-        var tt = k.kenh === "may-chu" ? '<p class="ghi-chu xam"><b>Đã ghi nhận.</b> ' + (k.email ? "Thư xác nhận sẽ được gửi tới " + esc(k.email) + "." : "Chúng tôi sẽ liên hệ theo thời gian anh chị chọn.") + "</p>"
-            : k.kenh === "tammi" ? '<p class="ghi-chu"><b>Bước cuối: bấm Gửi trong thư vừa mở.</b> Thư đã điền sẵn nội dung gửi tới tôi. Chưa thấy thư mở ra, anh chị bấm “Gửi qua email” bên dưới; hoặc “Sao chép nội dung” rồi gửi qua Tammi (ID ' + esc(C.tammi.id) + '), hoặc gọi <a class="lk" href="tel:' + esc(CN.dienThoai) + '">' + sdtDep(CN.dienThoai) + "</a>. Trang không lưu thông tin anh chị nhập.</p>"
+        var tt = k.kenh === "may-chu" ? ttMayChu(k)
+            : k.kenh === "tammi" ? '<p class="ghi-chu"><b>Bước cuối: bấm Gửi để nội dung tới được tôi.</b> Anh chị bấm “Mở Gmail để gửi” (máy tính) hoặc “Gửi bằng ứng dụng thư” (điện thoại), rồi bấm Gửi trong thư. Không dùng email thì “Sao chép nội dung” gửi qua Tammi (ID ' + esc(C.tammi.id) + '), hoặc gọi <a class="lk" href="tel:' + esc(CN.dienThoai) + '">' + sdtDep(CN.dienThoai) + "</a>. Trang không lưu thông tin anh chị nhập.</p>"
                 : k.kenh === "thu" ? '<p class="ghi-chu"><b>Đã lưu vào dữ liệu thử.</b> Chưa có email nào được gửi vì máy chủ gửi thư chưa nối. Anh xem yêu cầu này ở trang Quản trị.</p>'
                     : '<p class="ghi-chu do"><b>Chưa gửi được tự động.</b> ' + esc(k.lyDo || "Hệ thống tiếp nhận chưa sẵn sàng.") + " Anh chị sao chép nội dung dưới đây và gửi qua Tammi, hoặc gọi trực tiếp.</p>";
-        return '<div class="kq" role="status"><span class="nhan">Mã yêu cầu</span><div class="ma so" style="margin:6px 0 12px">' + esc(k.ma) + "</div>" + tt +
+        return '<div class="kq" role="status"><span class="nhan">' + (k.laDon ? "Mã đơn hàng" : "Mã yêu cầu") + "</span>" + '<div class="ma so" style="margin:6px 0 12px">' + esc(k.ma) + "</div>" + tt +
             (k.trung ? '<p class="ghi-chu xam" style="margin-top:10px">Số điện thoại này đã có yêu cầu ' + esc(k.trung) + " trước đó; hai yêu cầu được gộp để chăm sóc một lần.</p>" : "") +
-            '<pre class="tin" id="kq-tin">' + esc(k.tin) + "</pre>" +
-            '<div class="hang-nut" style="margin-top:0">' + (k.kenh !== "may-chu" && k.kenh !== "thu" && thuYC(k) ? '<a class="nut nut-do nut-nho" id="kq-thu" href="' + esc(thuYC(k)) + '">' + bt("thu") + "Gửi qua email</a>" : "") + '<button class="nut nut-den nut-nho" data-chep-tu="kq-tin">Sao chép nội dung</button><button class="nut nut-vien nut-nho" data-tammi="1">' + bt("qr") + 'Kết nối Tammi</button><button class="nut nut-mo nut-nho" id="dk-moi">' + (k.laDon ? "Đặt đơn khác" : "Gửi yêu cầu khác") + '</button></div></div>';
+            bangKQ(k) + (k.kenh === "may-chu" ? "" : '<pre class="tin" id="kq-tin">' + esc(k.tin) + "</pre>") +
+            '<div class="hang-nut" style="margin-top:0">' + (k.kenh !== "may-chu" && k.kenh !== "thu" && thuYC(k) ? '<a class="nut nut-do nut-nho" id="kq-gmail" href="' + esc(gmailYC(k)) + '" target="_blank" rel="noopener">' + bt("thu") + 'Mở Gmail để gửi</a><a class="nut nut-vien nut-nho" id="kq-thu" href="' + esc(thuYC(k)) + '">Gửi bằng ứng dụng thư</a>' : "") + (k.kenh === "may-chu" ? "" : '<button class="nut nut-den nut-nho" data-chep-tu="kq-tin">Sao chép nội dung</button>') + '<button class="nut nut-vien nut-nho" data-tammi="1">' + bt("qr") + 'Kết nối Tammi</button><button class="nut nut-mo nut-nho" id="dk-moi">' + (k.laDon ? "Đặt đơn khác" : "Gửi yêu cầu khác") + '</button></div></div>';
     }
     function taoMa() {
         var d = new Date(), a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = "";
@@ -1861,14 +1908,14 @@
         var ban = {
             ma: ma, tao: gio, hoTen: v.hoTen, dienThoai: v.dienThoai, email: v.email, donVi: v.donVi, doiTuong: v.doiTuong, diaPhuong: v.diaPhuong,
             quanTam: laDon ? dsDon.map(function (g) { return g.k + "×" + g.sl; }) : spDK(), quanTamTen: laDon ? dsDon.map(dongDon) : spDK().map(tenSP), loai: v.loai, nhuCau: v.nhuCau, thoiGian: v.thoiGian,
-            nguon: nguonTruyCap(), trangThai: "moi", dongY: true, dongYLuc: gio, thu: DUYET, ghiChu: "", doanhThu: 0
+            nguon: nguonTruyCap(), don: laDon ? dsDon.map(function (g) { return { k: g.k, sl: g.sl }; }) : [], web: location.origin, trangThai: "moi", dongY: true, dongYLuc: gio, thu: DUYET, ghiChu: "", doanhThu: 0
         };
-        var loaiTen = laDon ? "ĐƠN ĐẶT MUA" : (CDS.loaiYeuCau.filter(function (l) { return l.id === v.loai; })[0] || {}).ten || "";
+        var loaiTen = laDon ? "ĐƠN ĐẶT HÀNG" : (CDS.loaiYeuCau.filter(function (l) { return l.id === v.loai; })[0] || {}).ten || "";
         var dtTen = (CDS.doiTuong.filter(function (l) { return l.id === v.doiTuong; })[0] || {}).ten || "";
-        var tin = "Mã yêu cầu: " + ma + "\n" + loaiTen + "\nHọ tên: " + v.hoTen + "\nĐiện thoại: " + v.dienThoai + (v.email ? "\nEmail: " + v.email : "") + (v.donVi ? "\nĐơn vị: " + v.donVi : "") + (dtTen ? "\nNhóm: " + dtTen : "") + (v.diaPhuong ? "\nĐịa phương: " + v.diaPhuong : "") +
-            (ban.quanTamTen.length ? (laDon ? "\nGói đặt mua:\n- " + ban.quanTamTen.join("\n- ") : "\nQuan tâm: " + ban.quanTamTen.join(", ")) : "") + (v.nhuCau ? "\nNhu cầu: " + v.nhuCau : "") + "\nLiên hệ: " + v.thoiGian +
+        var tin = (laDon ? "Mã đơn hàng: " : "Mã yêu cầu: ") + ma + "\n" + loaiTen + "\nHọ tên: " + v.hoTen + "\nĐiện thoại: " + v.dienThoai + (v.email ? "\nEmail: " + v.email : "") + (v.donVi ? "\nĐơn vị: " + v.donVi : "") + (dtTen ? "\nNhóm: " + dtTen : "") + (v.diaPhuong ? "\nĐịa phương: " + v.diaPhuong : "") +
+            (ban.quanTamTen.length ? (laDon ? "\nGói đặt hàng:\n- " + ban.quanTamTen.join("\n- ") : "\nQuan tâm: " + ban.quanTamTen.join(", ")) : "") + (v.nhuCau ? "\nNhu cầu: " + v.nhuCau : "") + "\nLiên hệ: " + v.thoiGian +
             "\nĐăng ký từ: " + ban.nguon.web + (ban.nguon.tuTrang ? "\nTrang đang xem: " + ban.nguon.tuTrang + (ban.nguon.tuLink ? " – " + ban.nguon.tuLink : "") : "") + (ban.nguon.chienDich ? "\nChiến dịch: " + ban.nguon.chienDich : "");
-        function xong(k) { k.ma = k.ma || ma; k.tin = tin; k.email = v.email; k.laDon = laDon; dk.ketQua = k; dk.sp = []; dk.nhuCau = ""; nhoDK(); if (laDon && k.kenh !== "loi") {
+        function xong(k) { k.ma = k.ma || ma; k.tin = tin; k.email = v.email; k.laDon = laDon; k.goi = laDon ? dsDon : null; dk.ketQua = k; dk.sp = []; dk.nhuCau = ""; nhoDK(); if (laDon && k.kenh !== "loi") {
             DON = [];
             luuDon();
         } veBieuMau(); var q = $(".kq"); if (q)
@@ -1877,7 +1924,7 @@
             fetch(C.tiepNhan.diemNhan, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(ban) })
                 .then(function (r) { return r.json(); })
                 .then(function (j) { if (j && j.ok)
-                xong({ kenh: "may-chu", ma: j.ma || ma, trung: j.trung || "" });
+                xong({ kenh: "may-chu", ma: j.ma || ma, trung: j.trung || "", thuXN: j.thuXN || "" });
             else
                 xong({ kenh: "loi", lyDo: (j && j.loi) || "Máy chủ từ chối yêu cầu." }); })
                 .catch(function () { xong({ kenh: "loi", lyDo: "Không kết nối được máy chủ tiếp nhận." }); });
@@ -1895,7 +1942,7 @@
         if (!DUYET && !C.tiepNhan.diemNhan) {
             xong({ kenh: "tammi" });
             var thu = thuYC({ ma: ma, tin: tin, laDon: laDon });
-            if (thu)
+            if (thu && window.matchMedia && matchMedia("(pointer:coarse)").matches)
                 location.href = thu;
             return;
         }
@@ -1907,7 +1954,7 @@
         ["Tạo mã yêu cầu, ghi thời gian, nguồn truy cập, sản phẩm quan tâm", "chay", "Mỗi yêu cầu có mã dạng YC-ngày-4 ký tự."],
         ["Phát hiện đăng ký trùng", "chay", "Trùng số điện thoại trong 30 ngày thì gắn mã yêu cầu cũ."],
         ["Lưu yêu cầu, cập nhật bảng theo dõi", "thu", "Bản xem thử lưu vào dữ liệu thử của trang. Bản thật lưu vào Google Sheet qua máy chủ."],
-        ["Gửi email báo cho anh, email xác nhận cho khách", "viet", "Mã máy chủ đã viết (may-chu/TiepNhan.gs), chưa triển khai, chưa gửi thử thư thật."],
+        ["Gửi email báo cho anh, email xác nhận cho khách (đơn đặt hàng kèm bảng giá niêm yết)", "viet", "Mã máy chủ 1.4 đã viết và chạy thử bằng Google giả lập (may-chu/TiepNhan.gs), chưa triển khai, chưa gửi thử thư thật."],
         ["Gửi lại khi thư lỗi, nhật ký gửi thư, không gửi trùng", "viet", "Nằm trong mã máy chủ; chạy theo lịch 15 phút một lần sau khi triển khai."],
         ["Nhắc lịch chăm sóc", "thu", "Trang Quản trị đánh dấu yêu cầu mới quá 24 giờ. Thư nhắc hằng ngày nằm trong mã máy chủ, chưa triển khai."],
         ["Trợ lý AI tư vấn 24/7", "thu", "Chạy trong trang xem thử trên Claude. Trang công khai cần máy chủ AI riêng, chờ anh quyết chi phí."],
@@ -2487,7 +2534,7 @@
         }
         else if (r === "don-hang" && coDatMua()) {
             h = donHang();
-            td = "Đơn đặt mua";
+            td = "Giỏ hàng";
         }
         else if (r === "lien-he") {
             h = lienHe();
@@ -2536,6 +2583,10 @@
         else if (r === "ac-template" && moDT() && acCo("ac-template")) {
             h = acTemplate();
             td = "Thư viện Template · DVN Academy";
+        }
+        else if (r === "ac-nang-luc" && moDT() && NL && acCo("ac-nang-luc")) {
+            h = acNangLuc();
+            td = NL.ten + " · DVN Academy";
         }
         else if (r === "ac-cong-cu" && moDT() && acCo("ac-cong-cu")) {
             h = acCongCu();
@@ -2789,15 +2840,15 @@
                 vt = i; });
             if (vt >= 0) {
                 DON.splice(vt, 1);
-                bao("Đã bỏ gói khỏi đơn.");
+                bao("Đã bỏ gói khỏi giỏ.");
             }
             else {
                 DON.push({ k: kg, sl: 1 });
-                bao("Đã thêm vào đơn. Bấm nút Đơn ở đầu trang để gửi.");
+                bao("Đã thêm vào giỏ. Chọn tiếp gói khác, hoặc bấm Giỏ hàng ở đầu trang để gửi một lần.");
             }
             luuDon();
             var co = vt < 0;
-            $$('[data-chon-goi="' + kg + '"]').forEach(function (b) { b.classList.toggle("da-chon", co); b.setAttribute("aria-pressed", co); b.textContent = co ? "Đã chọn" : "Chọn gói"; });
+            $$('[data-chon-goi="' + kg + '"]').forEach(function (b) { b.classList.toggle("da-chon", co); b.setAttribute("aria-pressed", co); b.textContent = co ? "Đã trong giỏ" : "Thêm vào giỏ"; });
             return;
         }
         if (t.dataset.boGoi) {
