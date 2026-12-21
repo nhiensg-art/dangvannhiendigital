@@ -1568,7 +1568,62 @@
         var n = (p.bangGia.nhom || [])[+a[1]], g = n && n.goi[+a[2]];
         if (!g)
             return null;
-        return { k: k, p: p, spTen: tenNgan(p.ten), nhom: n.ten || "", goi: g.ten, gia: g.gia, nhanGia: g.nhanGia || "Giá gói", nguon: p.bangGia.nguon, ngayDoc: p.bangGia.ngayDoc };
+        var t = thueGoi(g);
+        return { k: k, p: p, spTen: tenNgan(p.ten), nhom: n.ten || "", goi: g.ten, gia: g.gia, nhanGia: g.nhanGia || "Giá gói", nguon: p.bangGia.nguon, ngayDoc: p.bangGia.ngayDoc, vat: t.vat, ts: t.ts };
+    }
+    function thueGoi(g) {
+        var r = (g.dong || []).filter(function (x) { return /^Thuế( VAT| GTGT)?$/i.test(String(x[0]).trim()); })[0], t = String(r ? r[1] : ((/(chưa|đã) (gồm )?VAT/i.exec(g.nhanGia || "") || [""])[0]));
+        var vat = /không chịu/i.test(t) ? "khong" : /chưa/i.test(t) ? "chua" : /đã|bao gồm/i.test(t) ? "da" : "", m = /(\d+(?:[.,]\d+)?)\s*%/.exec(t);
+        var ts = typeof g.thueSuat === "number" ? g.thueSuat : m ? Number(m[1].replace(",", ".")) : null;
+        return { vat: vat, ts: vat && vat !== "khong" ? ts : null };
+    }
+    function tienGoi(g) {
+        var a = Math.round((Number(g.gia) || 0) * (Number(g.sl) || 1)), r = g.ts == null ? null : g.ts / 100;
+        if (g.vat === "khong")
+            return { tien: a, truoc: a, thue: 0, sau: a };
+        if (g.vat === "chua") {
+            var t = r == null ? null : Math.round(a * r);
+            return { tien: a, truoc: a, thue: t, sau: t == null ? null : a + t };
+        }
+        if (g.vat === "da") {
+            var tr = r == null ? null : Math.round(a / (1 + r));
+            return { tien: a, truoc: tr, thue: tr == null ? null : a - tr, sau: a };
+        }
+        return { tien: a, truoc: null, thue: null, sau: null };
+    }
+    function tongGio(ds) {
+        var t = { truoc: 0, thue: 0, sau: 0 }, ly = {}, ts = {};
+        ds.forEach(function (g) {
+            var x = tienGoi(g);
+            ["truoc", "thue", "sau"].forEach(function (k) { if (t[k] !== null)
+                t[k] = x[k] === null ? null : t[k] + x[k]; });
+            if (x.truoc === null || x.thue === null || x.sau === null) {
+                var lo = g.vat || "?";
+                ly[lo] = ly[lo] || {};
+                ly[lo][g.spTen] = 1;
+            }
+            ts[g.vat === "khong" ? 0 : g.ts == null ? "?" : g.ts] = 1;
+        });
+        var k = Object.keys(ts), nhan = "VAT" + (k.length === 1 && k[0] !== "?" ? " (" + k[0] + "%)" : "");
+        var cau = { da: "đã gồm VAT nhưng trang niêm yết không ghi thuế suất", chua: "chưa gồm VAT và trang niêm yết không ghi thuế suất", "?": "trang niêm yết không ghi VAT" };
+        if (t.truoc !== null && t.thue !== null && t.sau !== null)
+            return { hang: [["Tổng trước VAT", t.truoc], [nhan, t.thue], ["Tổng sau VAT", t.sau]], chu: "" };
+        if (t.sau !== null)
+            return { hang: [["Tổng thanh toán", t.sau, "đã gồm VAT"]], chu: "Giá " + Object.keys(ly.da || {}).join(", ") + " đã gồm VAT; trang niêm yết không ghi thuế suất nên không tách riêng tiền thuế, hóa đơn chính thức sẽ ghi rõ." };
+        return { hang: [["Tổng cộng", ds.reduce(function (s, g) { return s + tienGoi(g).tien; }, 0), "theo giá niêm yết"]], chu: "Tổng theo giá niêm yết, chưa tính đủ VAT vì " + Object.keys(ly).map(function (lo) { return "giá " + Object.keys(ly[lo]).join(", ") + " " + cau[lo]; }).join("; ") + "; VAT ghi trong báo giá chính thức." };
+    }
+    function tongHTML(ds) {
+        var t = tongGio(ds);
+        return '<div class="gio-tong">' + t.hang.map(function (x, i, a) { return '<div class="gt-dong' + (i === a.length - 1 ? " gt-cuoi" : "") + '"><span>' + esc(x[0]) + (x[2] ? "<small>" + esc(x[2]) + "</small>" : "") + "</span><b>" + giaVN(x[1]) + "</b></div>"; }).join("") + "</div>" +
+            (t.chu ? '<p class="gt-chu">' + esc(t.chu) + "</p>" : "");
+    }
+    function capNhatTong() {
+        var ds = donHopLe(), o = $("#gio-tong-vung");
+        if (!o)
+            return;
+        o.innerHTML = tongHTML(ds);
+        ds.forEach(function (g) { document.querySelectorAll("[data-tt]").forEach(function (c) { if (c.dataset.tt === g.k)
+            c.textContent = giaVN(tienGoi(g).tien); }); });
     }
     function donHopLe() { return DON.map(function (x) { var g = goiTheoKhoa(x.k); if (g)
         g.sl = x.sl || 1; return g; }).filter(Boolean); }
@@ -1599,14 +1654,16 @@
         else {
             var nguon = {};
             ds.forEach(function (g) { nguon[g.nguon + "|" + g.ngayDoc] = g; });
-            h += buocGio() + '<div class="bang-cuon"><table class="bang-don"><thead><tr><th scope="col">Sản phẩm, gói</th><th scope="col">Giá niêm yết</th><th scope="col">Số lượng</th><th scope="col"><span class="chu-an">Bỏ</span></th></tr></thead><tbody>' +
+            h += buocGio() + '<div class="bang-cuon"><table class="bang-don"><thead><tr><th scope="col">Sản phẩm, gói</th><th scope="col">Giá niêm yết</th><th scope="col">Số lượng</th><th scope="col">Thành tiền</th><th scope="col"><span class="chu-an">Bỏ</span></th></tr></thead><tbody>' +
                 ds.map(function (g) {
                     return '<tr><td><a class="lk" href="' + lk("sp-" + g.p.id) + '">' + esc(g.spTen) + "</a><small>" + esc((g.nhom ? g.nhom + " · " : "") + g.goi) + '</small></td><td class="so-gia">' + giaVN(g.gia) + "<small>" + esc(g.nhanGia) + "</small></td>" +
                         '<td><input class="sl" type="number" inputmode="numeric" min="1" max="999" value="' + g.sl + '" data-sl="' + esc(g.k) + '" aria-label="Số lượng ' + esc(g.goi) + '"></td>' +
+                        '<td class="so-gia" data-tt="' + esc(g.k) + '">' + giaVN(tienGoi(g).tien) + "</td>" +
                         '<td><button type="button" class="nut-bo" data-bo-goi="' + esc(g.k) + '" aria-label="Bỏ ' + esc(g.goi) + '">×</button></td></tr>';
                 }).join("") + "</tbody></table></div>" +
                 Object.keys(nguon).map(function (k) { var g = nguon[k]; return '<p class="bg-nguon" style="text-align:left;max-width:none;margin:10px 0 0">Giá ' + esc(g.spTen) + ' là giá niêm yết trên <a href="' + esc(g.nguon) + '" target="_blank" rel="noopener">' + esc(g.nguon.replace(/^https:\/\//, "")) + "</a>, đọc ngày " + esc(ngayVN(g.ngayDoc)) + ".</p>"; }).join("") +
-                '<p class="ghi-chu xam" style="margin-top:12px">Giá có thể thay đổi; giá áp dụng theo báo giá chính thức tại thời điểm ký. Trang không cộng tổng tiền vì các gói tính theo đơn vị khác nhau; tổng tiền có trong báo giá.</p>' +
+                '<div id="gio-tong-vung">' + tongHTML(ds) + "</div>" +
+                '<p class="ghi-chu xam" style="margin-top:12px">Giá có thể thay đổi; giá áp dụng theo báo giá chính thức tại thời điểm ký. Tổng tiền tính theo giá niêm yết để anh chị tham khảo, không phải hóa đơn; trang không thu tiền.</p>' +
                 '<div class="bm" style="margin-top:28px"><div><h2 style="font-size:clamp(22px,2.6vw,30px);font-weight:900">Thông tin người đặt</h2><p style="color:var(--than);margin-top:8px">Chỉ cần họ tên, số điện thoại và email. Thông tin chỉ dùng để liên hệ xác nhận đơn, ký hợp đồng.</p></div><div id="vung-dk"></div></div>';
         }
         h += '<h2 class="tieu-de-dai" style="margin-top:40px">Sản phẩm có bảng giá</h2>' + luoiSP(coGia) + "</div></section>";
@@ -1818,8 +1875,8 @@
             return "";
         var nguon = {};
         ds.forEach(function (g) { nguon[g.nguon + "|" + g.ngayDoc] = g; });
-        return '<h3 class="kq-tieu">Bảng giá các gói anh chị đã chọn</h3><div class="bang-cuon"><table class="bang-don"><thead><tr><th scope="col">Sản phẩm, gói</th><th scope="col">Số lượng</th><th scope="col">Giá niêm yết</th></tr></thead><tbody>' +
-            ds.map(function (g) { return "<tr><td>" + esc(g.spTen) + "<small>" + esc((g.nhom ? g.nhom + " · " : "") + g.goi) + "</small></td><td>" + g.sl + '</td><td class="so-gia">' + giaVN(g.gia) + "<small>" + esc(g.nhanGia) + "</small></td></tr>"; }).join("") + "</tbody></table></div>" +
+        return '<h3 class="kq-tieu">Bảng giá các gói anh chị đã chọn</h3><div class="bang-cuon"><table class="bang-don"><thead><tr><th scope="col">Sản phẩm, gói</th><th scope="col">Số lượng</th><th scope="col">Giá niêm yết</th><th scope="col">Thành tiền</th></tr></thead><tbody>' +
+            ds.map(function (g) { return "<tr><td>" + esc(g.spTen) + "<small>" + esc((g.nhom ? g.nhom + " · " : "") + g.goi) + "</small></td><td>" + g.sl + '</td><td class="so-gia">' + giaVN(g.gia) + "<small>" + esc(g.nhanGia) + '</small></td><td class="so-gia">' + giaVN(tienGoi(g).tien) + "</td></tr>"; }).join("") + "</tbody></table></div>" + tongHTML(ds) +
             Object.keys(nguon).map(function (x) { var g = nguon[x]; return '<p class="bg-nguon" style="text-align:left;max-width:none;margin:8px 0 0">Giá ' + esc(g.spTen) + " niêm yết trên " + esc(String(g.nguon).replace(/^https:\/\//, "")) + ", đọc ngày " + esc(ngayVN(g.ngayDoc)) + ".</p>"; }).join("") +
             '<p class="ghi-chu xam" style="margin:10px 0 14px">Giá có thể thay đổi; áp dụng theo báo giá chính thức tại thời điểm ký. Đây là bảng giá tham khảo, không phải hợp đồng hay hóa đơn. Trang không thu tiền.</p>';
     }
@@ -3123,6 +3180,7 @@
             DON.forEach(function (x) { if (x.k === e.target.dataset.sl)
                 x.sl = sl; });
             luuDon();
+            capNhatTong();
             return;
         }
         var t = e.target;

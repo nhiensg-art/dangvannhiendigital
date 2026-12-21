@@ -1085,3 +1085,16 @@ html.sl-khoa,html.sl-khoa body{overflow:hidden}
 .kq-tieu{font-size:17px;font-weight:800;margin:6px 0 10px}
 .kq .bang-don small{display:block}
 @media (max-width:760px){.gio-buoc{grid-template-columns:1fr 1fr}.gio-buoc li{font-size:13px;padding:9px 10px}}
+
+.gio-tong{margin:14px 0 0 auto;max-width:440px;border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;background:#fff}
+.gt-dong{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 16px;border-bottom:1px solid var(--ke);font-size:15px}
+.gt-dong:last-child{border-bottom:0}
+.gt-dong span{color:var(--than)}
+.gt-dong small{display:block;font-size:12.5px;margin-top:2px}
+.gt-dong b{white-space:nowrap;font-weight:800}
+.gt-dong.gt-cuoi{background:var(--toi);color:#fff}
+.gt-dong.gt-cuoi span{color:#fff;font-weight:800}
+.gt-dong.gt-cuoi small{color:#fff;opacity:.85;font-weight:400}
+.gt-dong.gt-cuoi b{font-size:19px}
+.gt-chu{margin:8px 0 0 auto;max-width:440px;font-size:13px;color:var(--than)}
+@media (max-width:560px){.gio-tong,.gt-chu{max-width:none}}
