@@ -1848,13 +1848,14 @@
             '<div class="truong"><label for="dk-sdt">Số điện thoại <i>*</i></label><input id="dk-sdt" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="09xx xxx xxx"><span class="loi" id="l-sdt"></span></div></div>' +
             '<div class="hang2"><div class="truong"><label for="dk-email">' + (laDon ? "Email nhận báo giá" : "Email") + '</label><input id="dk-email" type="email" autocomplete="email" maxlength="120" placeholder="' + (laDon ? "Để nhận thư xác nhận kèm bảng giá" : "Để nhận thư xác nhận") + '"><span class="loi" id="l-email"></span></div>' +
             '<div class="truong"><label for="dk-dv">Doanh nghiệp, hộ kinh doanh, cơ quan</label><input id="dk-dv" type="text" autocomplete="organization" maxlength="120"></div></div>' +
-            (laDon ? '<input type="hidden" id="dk-dt" value=""><input type="hidden" id="dk-dp" value="">' : '<div class="hang2"><div class="truong"><label for="dk-dt">Anh chị thuộc nhóm</label><select id="dk-dt"><option value="">Chọn nhóm</option>' + CDS.doiTuong.map(function (d) { return '<option value="' + d.id + '"' + (dk.doiTuong === d.id ? " selected" : "") + ">" + esc(d.ten) + "</option>"; }).join("") + "</select></div>" +
-                '<div class="truong"><label for="dk-dp">Địa phương</label><input id="dk-dp" type="text" maxlength="80" placeholder="Phường, xã hoặc khu công nghiệp nơi đơn vị hoạt động"></div></div>') +
+            (laDon ? '<input type="hidden" id="dk-dt" value="">' : '<div class="truong"><label for="dk-dt">Anh chị thuộc nhóm</label><select id="dk-dt"><option value="">Chọn nhóm</option>' + CDS.doiTuong.map(function (d) { return '<option value="' + d.id + '"' + (dk.doiTuong === d.id ? " selected" : "") + ">" + esc(d.ten) + "</option>"; }).join("") + "</select></div>") +
+            '<div class="hang2"><div class="truong"><label for="dk-tinh">Tỉnh, thành phố <i>*</i></label><select id="dk-tinh" autocomplete="address-level1"><option value="">Chọn tỉnh, thành phố</option></select><span class="loi" id="l-tinh"></span></div>' +
+            '<div class="truong"><label for="dk-xa">Phường, xã <i>*</i></label><select id="dk-xa" autocomplete="address-level2" disabled><option value="">Chọn tỉnh, thành phố trước</option></select><span class="loi" id="l-xa"></span></div></div>' +
             (laDon ? "" : '<div class="truong"><label for="dk-them">Sản phẩm, giải pháp quan tâm</label><div class="da-chon" id="dk-chon">' + dsDK.map(function (id) { if (dk.sp.indexOf(id) < 0)
                 return '<span class="chip-tinh">' + esc(tenSP(id)) + "</span>"; return '<button type="button" data-bo="' + esc(id) + '" aria-label="Bỏ ' + esc(tenSP(id)) + '">' + esc(tenSP(id)) + " ×</button>"; }).join("") + "</div>" +
                 '<select id="dk-them"><option value="">+ Thêm sản phẩm, giải pháp</option>' + con.map(function (p) { return '<option value="' + p.id + '">' + esc(p.ten) + "</option>"; }).join("") + "</select><small>Chưa rõ nên chọn gì cũng không sao, anh chị mô tả nhu cầu bên dưới.</small></div>") +
             (function () { var ps = tuyen().indexOf("sp-") === 0 ? spTheoId(tuyen().slice(3)) : null; if (!ps || !ps.bangGia)
-                return ""; return '<div class="truong"><label for="dk-goi">Gói quan tâm</label><select id="dk-goi"><option value="">Chưa chọn, cần tư vấn</option>' + ps.bangGia.nhom.map(function (nh) { return nh.goi.map(function (g) { var t = (nh.ten && ps.bangGia.nhom.length > 1 ? nh.ten + " – " : "") + g.ten + " – " + giaVN(g.gia); return '<option value="' + esc(t) + '">' + esc(t) + "</option>"; }).join(""); }).join("") + "</select></div>"; })() +
+                return ""; return '<div class="truong"><label for="dk-goi">Gói quan tâm</label><select id="dk-goi"><option value="">Chưa chọn, cần tư vấn</option>' + ps.bangGia.nhom.map(function (nh, ni) { return nh.goi.map(function (g, gi) { var t = (nh.ten && ps.bangGia.nhom.length > 1 ? nh.ten + " – " : "") + g.ten + " – " + giaVN(g.gia); return '<option value="' + esc(t) + '" data-k="' + esc(ps.id + "|" + ni + "|" + gi) + '">' + esc(t) + "</option>"; }).join(""); }).join("") + "</select></div>"; })() +
             '<div class="truong"><label for="dk-nc">' + (laDon ? "Ghi chú cho đơn (địa chỉ lắp đặt, thời gian cần dùng…)" : "Nhu cầu tư vấn") + '</label><textarea id="dk-nc" maxlength="1000" placeholder="Ví dụ: cửa hàng cần xuất hóa đơn điện tử từ máy tính tiền; công ty cần ký hợp đồng điện tử với khách hàng…">' + esc(dk.nhuCau) + "</textarea></div>" +
             '<div class="truong"><label for="dk-tg">Thời gian mong muốn được liên hệ</label><select id="dk-tg">' + CDS.thoiGian.map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("") + "</select></div>" +
             '<div class="bay" aria-hidden="true"><label for="dk-web">Website</label><input id="dk-web" type="text" tabindex="-1" autocomplete="off"></div>' +
@@ -1862,6 +1863,36 @@
             (tuDong ? "" : '<p class="ghi-chu xam" style="margin-bottom:12px">Bấm nút dưới, trang soạn sẵn nội dung và mở Gmail hoặc ứng dụng thư để anh chị bấm Gửi. Không dùng email thì sao chép nội dung gửi qua Tammi (ID ' + esc(C.tammi.id) + ") hoặc gọi " + sdtDep(CN.dienThoai) + ". Trang không lưu thông tin anh chị nhập.</p>") +
             '<button class="nut nut-do" type="submit" id="dk-gui" style="width:100%">' + (tuDong ? (laDon ? "Gửi đơn" : "Gửi yêu cầu") : (laDon ? "Soạn đơn để gửi" : "Soạn yêu cầu để gửi")) + "</button>" +
             (DUYET ? '<p class="ghi-chu" style="margin-top:14px">Bản xem thử: yêu cầu được lưu vào dữ liệu thử để anh kiểm tra trang Quản trị. Chưa gửi email vì máy chủ gửi thư chưa được nối. Không nhập thông tin khách hàng thật.</p>' : "") + "</form>";
+        napDiaGioi();
+    }
+    function napDiaGioi() {
+        var t = $("#dk-tinh"), x = $("#dk-xa");
+        if (!t || !x)
+            return;
+        function ve() {
+            var dg = CDS.diaGioi;
+            if (!dg || !dg.tinh)
+                return;
+            t.innerHTML = '<option value="">Chọn tỉnh, thành phố</option>' + dg.tinh.map(function (a, i) { return '<option value="' + i + '"' + (dk.tinh === a[0] ? " selected" : "") + ">" + esc(a[0]) + "</option>"; }).join("");
+            function xa() {
+                var a = dg.tinh[+t.value];
+                x.disabled = !a;
+                x.innerHTML = a ? '<option value="">Chọn phường, xã</option>' + a[1].map(function (w) { return '<option' + (dk.xa === w ? " selected" : "") + ">" + esc(w) + "</option>"; }).join("") : '<option value="">Chọn tỉnh, thành phố trước</option>';
+                dk.tinh = a ? a[0] : "";
+                if (!a || a[1].indexOf(dk.xa) < 0)
+                    dk.xa = "";
+            }
+            t.onchange = function () { dk.xa = ""; xa(); $("#l-tinh").textContent = ""; };
+            x.onchange = function () { dk.xa = x.value; $("#l-xa").textContent = ""; };
+            if (t.value)
+                xa();
+        }
+        if (CDS.diaGioi)
+            return ve();
+        var s = document.createElement("script");
+        s.src = "js/dia-gioi.js?v=20261221";
+        s.onload = ve;
+        document.head.appendChild(s);
     }
     function ttMayChu(k) {
         if (k.laDon)
@@ -1921,11 +1952,12 @@
         s = "0" + s.slice(3);
     else if (s.indexOf("84") === 0 && s.length === 11)
         s = "0" + s.slice(2); return s; }
+    function goiChon() { var o = $("#dk-goi"), c = o && o.options[o.selectedIndex]; return c && c.value && c.getAttribute("data-k") ? [{ k: c.getAttribute("data-k"), sl: 1 }] : []; }
     function guiDangKy(e) {
         e.preventDefault();
         var v = {
             hoTen: $("#dk-ten").value.trim(), dienThoai: chuanSDT($("#dk-sdt").value), email: $("#dk-email").value.trim(), donVi: $("#dk-dv").value.trim(),
-            doiTuong: $("#dk-dt").value, diaPhuong: $("#dk-dp").value.trim(), nhuCau: $("#dk-nc").value.trim(), thoiGian: $("#dk-tg").value,
+            doiTuong: $("#dk-dt").value, diaPhuong: [($("#dk-xa") || {}).value, dk.tinh].filter(Boolean).join(", "), nhuCau: $("#dk-nc").value.trim(), thoiGian: $("#dk-tg").value,
             loai: ($('input[name="loai"]:checked') || {}).value || "tu-van"
         };
         var laDon = tuyen() === "don-hang", dsDon = laDon ? donHopLe() : [];
@@ -1945,6 +1977,10 @@
         loi("sdt", /^0\d{9}$/.test(v.dienThoai) ? "" : "Số điện thoại gồm 10 chữ số, ví dụ 0912345678.");
         loi("email", !v.email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email) ? "" : "Email chưa đúng định dạng.");
         loi("dy", $("#dk-dy").checked ? "" : "Vui lòng tích đồng ý để chúng tôi được phép liên hệ.");
+        if (CDS.diaGioi && $("#dk-tinh")) {
+            loi("tinh", dk.tinh ? "" : "Vui lòng chọn tỉnh, thành phố.");
+            loi("xa", !dk.tinh || ($("#dk-xa") || {}).value ? "" : "Vui lòng chọn phường, xã.");
+        }
         if (!ok) {
             var d = $$(".loi", $("#f-dk")).filter(function (x) { return x.textContent; })[0];
             if (d) {
@@ -1965,11 +2001,11 @@
         var ban = {
             ma: ma, tao: gio, hoTen: v.hoTen, dienThoai: v.dienThoai, email: v.email, donVi: v.donVi, doiTuong: v.doiTuong, diaPhuong: v.diaPhuong,
             quanTam: laDon ? dsDon.map(function (g) { return g.k + "×" + g.sl; }) : spDK(), quanTamTen: laDon ? dsDon.map(dongDon) : spDK().map(tenSP), loai: v.loai, nhuCau: v.nhuCau, thoiGian: v.thoiGian,
-            nguon: nguonTruyCap(), don: laDon ? dsDon.map(function (g) { return { k: g.k, sl: g.sl }; }) : [], web: location.origin, trangThai: "moi", dongY: true, dongYLuc: gio, thu: DUYET, ghiChu: "", doanhThu: 0
+            nguon: nguonTruyCap(), don: laDon ? dsDon.map(function (g) { return { k: g.k, sl: g.sl }; }) : goiChon(), web: location.origin, trangThai: "moi", dongY: true, dongYLuc: gio, thu: DUYET, ghiChu: "", doanhThu: 0
         };
         var loaiTen = laDon ? "ĐƠN ĐẶT HÀNG" : (CDS.loaiYeuCau.filter(function (l) { return l.id === v.loai; })[0] || {}).ten || "";
         var dtTen = (CDS.doiTuong.filter(function (l) { return l.id === v.doiTuong; })[0] || {}).ten || "";
-        var tin = (laDon ? "Mã đơn hàng: " : "Mã yêu cầu: ") + ma + "\n" + loaiTen + "\nHọ tên: " + v.hoTen + "\nĐiện thoại: " + v.dienThoai + (v.email ? "\nEmail: " + v.email : "") + (v.donVi ? "\nĐơn vị: " + v.donVi : "") + (dtTen ? "\nNhóm: " + dtTen : "") + (v.diaPhuong ? "\nĐịa phương: " + v.diaPhuong : "") +
+        var tin = (laDon ? "Mã đơn hàng: " : "Mã yêu cầu: ") + ma + "\n" + loaiTen + "\nHọ tên: " + v.hoTen + "\nĐiện thoại: " + v.dienThoai + (v.email ? "\nEmail: " + v.email : "") + (v.donVi ? "\nĐơn vị: " + v.donVi : "") + (dtTen ? "\nNhóm: " + dtTen : "") + (v.diaPhuong ? "\nĐịa chỉ: " + v.diaPhuong : "") +
             (ban.quanTamTen.length ? (laDon ? "\nGói đặt hàng:\n- " + ban.quanTamTen.join("\n- ") : "\nQuan tâm: " + ban.quanTamTen.join(", ")) : "") + (v.nhuCau ? "\nNhu cầu: " + v.nhuCau : "") + "\nLiên hệ: " + v.thoiGian +
             "\nĐăng ký từ: " + ban.nguon.web + (ban.nguon.tuTrang ? "\nTrang đang xem: " + ban.nguon.tuTrang + (ban.nguon.tuLink ? " – " + ban.nguon.tuLink : "") : "") + (ban.nguon.chienDich ? "\nChiến dịch: " + ban.nguon.chienDich : "");
         function xong(k) { k.ma = k.ma || ma; k.tin = tin; k.email = v.email; k.laDon = laDon; k.goi = laDon ? dsDon : null; dk.ketQua = k; dk.sp = []; dk.nhuCau = ""; nhoDK(); if (laDon && k.kenh !== "loi") {
