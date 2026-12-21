@@ -1,10 +1,10 @@
 window.CDS = window.CDS || {};
 CDS.cauHinh = {
-    phienBan: "2.2.55 · 21/12/2026",
+    phienBan: "2.2.57 · 21/12/2026",
     cheDo: "duyet",
     moRong: { congKhai: true, daoTao: true },
     anMuc: ["du-an"],
-    datMua: false,
+    datMua: true,
     duongDan: "hash",
     tenMien: "",
     thuongHieu: {
@@ -86,7 +86,7 @@ CDS.cauHinh = {
     },
     demLuot: { diemDem: "https://script.google.com/macros/s/AKfycbxUHnar2oc-pHDy_J1lf7KEA3itN9u8G4jGHwQm73o-r3k-QsfpWujkOwc52ml3mYuXvA/exec", ma: "dvn" },
     tiepNhan: {
-        diemNhan: "",
+        diemNhan: "https://script.google.com/macros/s/AKfycbys-BI7ZA6BBVKK9Suo52amtThCzZEB-G84p6P9S8w5RDzyghD0bRk2O6-rSnG2_LWsTg/exec",
         emailNhan: "",
         maTruoc: "YC"
     },
