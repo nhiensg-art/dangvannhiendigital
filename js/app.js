@@ -5,6 +5,12 @@
     var DT = (C.doiTac || [])[0] || { ten: "Viettel", logo: "assets/logo-viettel.png", tuyenBo: "" };
     var TRONG_CLAUDE = !!(window.claude && typeof window.claude.use === "function");
     var DUYET = DUYET_GOC && !TRONG_CLAUDE;
+    var MAY_TU_DONG = (function () { try {
+        return !!navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent || "");
+    }
+    catch (e) {
+        return false;
+    } })();
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -366,7 +372,7 @@
                 '<div class="c2-thong-diep"><span>' + bt("ai") + 'Kiến tạo giá trị từ công nghệ</span><p>Không gian chia sẻ kiến thức, đúc kết kinh nghiệm, cập nhật xu hướng và ứng dụng công nghệ, AI, chuyển đổi số vào công việc và cuộc sống.</p></div>' +
                 '<div class="dem-luot" id="dem-luot" hidden></div>' +
                 (DT.tuyenBo ? '<p class="chan-minh-bach">' + esc(DT.tuyenBo) + "</p>" : "") +
-                '<div class="duoi"><span>© ' + new Date().getFullYear() + " " + esc(TH.ten) + "</span><span>Bản " + esc(C.phienBan) + "</span></div></div>";
+                '<p class="duoi-bq">Bài viết, hình ảnh, slide trên trang do tác giả biên soạn. Không sao chép, tải về, nhân bản khi chưa được đồng ý.</p>' + '<div class="duoi"><span>© ' + new Date().getFullYear() + " " + esc(TH.ten) + "</span><span>Bản " + esc(C.phienBan) + "</span></div></div>";
         $("#nut-menu").addEventListener("click", function () { moNganKeo($("#ngan-keo").hidden); });
         $("#ngan-keo").addEventListener("click", function (e) { if (e.target.closest("a"))
             moNganKeo(false); });
@@ -1029,7 +1035,7 @@
             daDem = localStorage.getItem("cds-dem-" + d.ma) || "";
         }
         catch (e) { }
-        var lan = daDem !== hom && !DUYET;
+        var lan = daDem !== hom && !DUYET && !MAY_TU_DONG;
         fetch(d.diemDem + "?site=" + encodeURIComponent(d.ma) + (lan ? "&hit=1" : ""), { cache: "no-store" })
             .then(function (r) { return r.json(); })
             .then(function (x) { if (!x || x.loi)
@@ -1098,15 +1104,45 @@
         var ks = [];
         el.forEach(function (o) { if (ks.indexOf(o.dataset.lx) < 0)
             ks.push(o.dataset.lx); });
-        var tr = maLX(r || ""), xem = /^(bv|sps)-/.test(tr) && LX_MA.test(tr) && !DUYET && !lxDaDem(tr);
+        var tr = maLX(r || ""), xem = /^(bv|sps)-/.test(tr) && LX_MA.test(tr) && !DUYET && !MAY_TU_DONG && !lxDaDem(tr);
         lxGoi("&ds=" + ks.slice(0, 60).join(",") + (xem ? "&trang=" + tr + "&xem=1" : ""), xem ? tr : "");
     }
-    function demVD(k) { if (!lxNoi() || DUYET || !LX_MA.test(k) || lxDaDem(k))
+    function demVD(k) { if (!lxNoi() || DUYET || MAY_TU_DONG || !LX_MA.test(k) || lxDaDem(k))
         return; lxGoi("&trang=" + k + "&xem=1", k); }
     document.addEventListener("play", function (e) { var o = e.target && e.target.closest && e.target.closest("[data-lx-vd]"); if (o)
         demVD(o.dataset.lxVd); }, true);
     document.addEventListener("click", function (e) { var a = e.target && e.target.closest && e.target.closest("[data-yt],a[href*='youtube.com/watch']"), o = a && a.closest("[data-lx-vd]"); if (o)
         demVD(o.dataset.lxVd); }, true);
+    function oNhap(el) { return !!(el && el.closest && el.closest("input, textarea, select, [contenteditable]")); }
+    function trongBai(el) { return !!(el && el.closest && el.closest(".bv-bai")); }
+    document.addEventListener("copy", function (e) {
+        if (oNhap(document.activeElement))
+            return;
+        var s = window.getSelection ? window.getSelection() : null, chu = s ? String(s) : "";
+        if (!chu.trim())
+            return;
+        var n = s.anchorNode, el = n && (n.nodeType === 1 ? n : n.parentElement);
+        if (trongBai(el)) {
+            e.preventDefault();
+            bao("Bài viết chỉ đọc trên trang. Muốn chia sẻ, anh chị gửi đường dẫn bài.");
+            return;
+        }
+        if (chu.length < 60 || !e.clipboardData || (el && el.closest && el.closest("pre, code, .tin")))
+            return;
+        e.preventDefault();
+        e.clipboardData.setData("text/plain", chu + "\n\nNguồn: " + document.title + " – " + location.href);
+    });
+    document.addEventListener("contextmenu", function (e) { if (trongBai(e.target) && !oNhap(e.target))
+        e.preventDefault(); });
+    document.addEventListener("keydown", function (e) {
+        if (!(e.ctrlKey || e.metaKey) || e.altKey)
+            return;
+        var k = (e.key || "").toLowerCase();
+        if (k === "s" || k === "u" || (k === "p" && $(".bv-bai"))) {
+            e.preventDefault();
+            bao(k === "p" ? "Bài viết chỉ đọc trên trang." : "Nội dung trang chỉ xem trực tuyến.");
+        }
+    });
     function nhanSlide(s) { return s.tt === "duyet" ? '<span class="tt-kh m-xanh">Đã duyệt ' + esc(s.duyet || "") + "</span>" : nhanNhap(); }
     function khoiSlide(c) {
         var s = slideCD(c.id);
@@ -2778,7 +2814,7 @@
             $("#noi").hidden = r === "quan-tri";
     }
     function demLuot(r) {
-        if (DUYET || !C.tiepNhan.diemNhan || r === "quan-tri")
+        if (DUYET || MAY_TU_DONG || !C.tiepNhan.diemNhan || r === "quan-tri")
             return;
         try {
             var n = nguonTruyCap();
