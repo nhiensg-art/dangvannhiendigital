@@ -1098,3 +1098,44 @@ html.sl-khoa,html.sl-khoa body{overflow:hidden}
 .gt-dong.gt-cuoi b{font-size:19px}
 .gt-chu{margin:8px 0 0 auto;max-width:440px;font-size:13px;color:var(--than)}
 @media (max-width:560px){.gio-tong,.gt-chu{max-width:none}}
+
+.bvx-ml{margin:8px 0 26px;padding:18px 20px;background:#FFF8E5;border:1px solid #FFD54A;border-radius:14px}
+.bvx-ml>b{display:block;font-size:15px;color:#123D82;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.bvx-ml ol{margin:0;padding:0;list-style:none;columns:2;column-gap:28px}
+.bvx-ml li{margin:0 0 6px;break-inside:avoid}
+.bvx-ml button{all:unset;cursor:pointer;color:#123D82;font-size:15.5px;line-height:1.45;font-weight:600}
+.bvx-ml button:hover,.bvx-ml button:focus-visible{color:#F00016;text-decoration:underline}
+.bvx-hinh{margin:22px 0 26px;text-align:center}
+.bvx-hinh img{width:100%;max-width:560px;height:auto;border-radius:16px;border:1px solid #E4E7EC;background:#fff}
+.bvx-hinh figcaption{font-size:13.5px;color:#526174;margin-top:8px}
+.bvx-pr{margin:12px 0 18px;padding:14px 18px;border-left:5px solid #B5BCC6;background:#F5F6F8;border-radius:0 12px 12px 0}
+.bvx-pr.tot{border-left-color:#F00016;background:#FFF8E5}
+.bvx-pr span{display:inline-block;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#526174;margin-bottom:4px}
+.bvx-pr.tot span{color:#F00016}
+.bvx-pr p{margin:0;font-weight:600;color:#123D82}
+.bvx-so{margin:0 0 18px;padding-left:24px}.bvx-so li{margin-bottom:8px}.bvx-so li::marker{color:#F00016;font-weight:800}
+.bvx-qt{list-style:none;margin:10px 0 22px;padding:0;display:grid;gap:8px}
+.bvx-qt li{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fff;border:1px solid #E4E7EC;border-radius:12px;font-weight:600;color:#123D82}
+.bvx-qt b{flex:0 0 32px;height:32px;display:grid;place-items:center;border-radius:8px;background:#F00016;color:#fff;box-shadow:3px 3px 0 #B3000F;font-size:15px}
+.bvx-th{margin:18px 0 28px;padding:16px 18px 6px;background:#fff;border:1.5px solid #123D82;border-radius:14px;box-shadow:5px 5px 0 #FFD54A}
+.bvx-th-dau{display:flex;align-items:center;gap:8px;margin:0 0 8px!important;font-weight:800;color:#123D82;font-size:16px}
+.bvx-th-dau svg{width:20px;height:20px;color:#F00016;flex:0 0 20px}
+.bvx-th ol{margin:0 0 12px;padding-left:22px;font-size:16px}.bvx-th li{margin-bottom:6px}
+.bvx-th-hoc{font-size:14.5px;border-top:1px dashed #E4E7EC;padding-top:10px;color:#526174}
+.bvx-th-hoc a{color:#F00016;font-weight:700}
+.bvx-cap{list-style:none;margin:12px 0 22px;padding:0;display:grid;gap:10px}
+.bvx-cap li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:#fff;border:1px solid #E4E7EC;border-radius:14px}
+.bvx-cap i{flex:0 0 40px;height:40px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:19px;color:#fff;background:#123D82;border-radius:10px;box-shadow:3px 3px 0 #0B2A5E,6px 6px 0 #FFD54A}
+.bvx-cap li:nth-child(4) i{background:#F00016;box-shadow:3px 3px 0 #B3000F,6px 6px 0 #FFD54A}
+.bvx-cap b{display:block;color:#123D82;line-height:1.35}.bvx-cap span{display:block;font-size:15.5px;color:#526174;line-height:1.55;margin-top:4px}
+.bvx-trich{margin:22px 0;padding:18px 20px;text-align:center;font-weight:800;font-size:clamp(18px,2.4vw,22px);color:#fff;background:#F00016;border-radius:14px;border-bottom:4px solid #FFD54A;line-height:1.4}
+.bvx-h3{font-size:18px;font-weight:800;color:#123D82;margin:22px 0 8px}
+.bvx-sl{margin:18px 0 26px}
+.bvx-doc{margin:26px 0 18px;padding:16px 18px;background:#FFF8E5;border-radius:14px;border:1px solid #E4E7EC}
+.bvx-doc b{display:block;color:#123D82;margin-bottom:6px}.bvx-doc ul{margin:0;padding-left:20px}.bvx-doc a{color:#123D82;font-weight:600}
+@media (max-width:560px){.bvx-ml ol{columns:1}.bvx-th{padding:14px 14px 4px}.bvx-ml button{font-size:15px}}
+
+
+.bv-ct .bv-bai{position:relative;z-index:1;background:#fff;border:1px solid #ECE6DA;border-radius:16px;padding:28px 34px 30px;box-shadow:0 10px 28px rgba(18,61,130,.06)}
+.bv-ct .bv-chu{color:#1B1D22}
+@media (max-width:560px){.bv-ct .bv-bai{padding:20px 16px 22px;border-radius:12px}}
