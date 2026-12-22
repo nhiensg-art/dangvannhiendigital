@@ -1962,8 +1962,8 @@
     function ttMayChu(k) {
         if (k.laDon)
             return '<p class="ghi-chu xam"><b>Hệ thống đã nhận được đơn đặt hàng của anh chị.</b> Nhân viên sẽ liên hệ anh chị sớm nhất để xác nhận và ký hợp đồng. ' +
-                (k.email && k.thuXN !== "khong" ? (k.thuXN === "da-gui" ? "Thư xác nhận kèm bảng giá các gói đã chọn đã gửi tới " : "Thư xác nhận kèm bảng giá các gói đã chọn sẽ gửi tới ") + esc(k.email) + ". Chưa thấy thư, anh chị xem thêm mục Thư rác hoặc Quảng cáo." : (k.email ? "Email này vừa nhận thư xác nhận ít phút trước nên lần này không gửi thêm thư. " : "") + "Anh chị lưu lại mã đơn và bảng giá dưới đây.") + "</p>";
-        return '<p class="ghi-chu xam"><b>Hệ thống đã nhận được yêu cầu của anh chị.</b> ' + (k.email && k.thuXN !== "khong" ? (k.thuXN === "da-gui" ? "Thư xác nhận đã gửi tới " : "Thư xác nhận sẽ gửi tới ") + esc(k.email) + ". Chưa thấy thư, anh chị xem thêm mục Thư rác hoặc Quảng cáo. " : (k.email ? "Email này vừa nhận thư xác nhận ít phút trước nên lần này không gửi thêm thư. " : "")) + "Chúng tôi sẽ liên hệ theo thời gian anh chị chọn." + "</p>";
+                (k.email && k.thuXN !== "khong" ? (k.thuXN === "da-gui" ? "Thư xác nhận kèm bảng giá các gói đã chọn đã gửi tới " : "Thư xác nhận kèm bảng giá các gói đã chọn sẽ gửi tới ") + esc(k.email) + ". Chưa thấy thư, anh chị xem thêm mục Thư rác hoặc Quảng cáo." : (k.email ? "Email này đã nhận nhiều thư xác nhận trong một giờ qua nên lần này không gửi thêm thư. " : "") + "Anh chị lưu lại mã đơn và bảng giá dưới đây.") + "</p>";
+        return '<p class="ghi-chu xam"><b>Hệ thống đã nhận được yêu cầu của anh chị.</b> ' + (k.email && k.thuXN !== "khong" ? (k.thuXN === "da-gui" ? "Thư xác nhận đã gửi tới " : "Thư xác nhận sẽ gửi tới ") + esc(k.email) + ". Chưa thấy thư, anh chị xem thêm mục Thư rác hoặc Quảng cáo. " : (k.email ? "Email này đã nhận nhiều thư xác nhận trong một giờ qua nên lần này không gửi thêm thư. " : "")) + "Chúng tôi sẽ liên hệ theo thời gian anh chị chọn." + "</p>";
     }
     function bangKQ(k) {
         var ds = k.goi || [];
