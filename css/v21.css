@@ -1144,3 +1144,10 @@ html.sl-khoa,html.sl-khoa body{overflow:hidden}
 .bv-bai{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media print{body:has(.bv-bai)>*{display:none!important}body:has(.bv-bai)::before{content:"Bài viết chỉ đọc trực tuyến trên trang web.";display:block;padding:48px 24px;font:600 18px/1.5 sans-serif}}
 .duoi-bq{margin:6px 0 0;font-size:12.5px;line-height:1.5;opacity:.8}
+
+.bn-khoi{border-top:4px solid var(--do)}
+.bn-video{list-style:none;padding:0;margin:8px 0 6px;display:grid;gap:10px}
+.bn-video li{background:#fff;border:1px solid #e4e7ec;border-left:4px solid var(--vang);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:3px}
+.bn-video a{font-weight:700;color:var(--xanh);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.bn-kenh{font-size:13.5px;color:var(--do);font-weight:600}
+.bn-ghi{font-size:14px;color:var(--than)}

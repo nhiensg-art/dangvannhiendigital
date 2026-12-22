@@ -930,7 +930,7 @@
             k.focus();
     }
     var DOC = null;
-    function tenBo(id, goc) { var b = goc === "thuc-chien" && TC.bo && TC.bo[id]; if (b)
+    function tenBo(id, goc) { var b = (goc === "thuc-chien" && TC.bo && TC.bo[id]) || (goc === "ban-ngan" && BN.bo && BN.bo[id]); if (b)
         return b.ten; var c = CD.filter(function (x) { return x.id === id; })[0]; return c ? c.ten : ""; }
     function moDoc(k) {
         var id = k.dataset.sl, so = +k.dataset.so, goc = k.dataset.goc, ten = tenBo(id, goc), tr = "";
@@ -1152,6 +1152,34 @@
             xemSlide(c.id, s) + nutSlide(c.id, s) +
             '<p style="color:var(--than);font-size:13.5px;margin-top:8px">Cấu trúc: Giới thiệu – Kiến thức nền – Thực hành từng bước – Case Study – Tài nguyên – Tổng kết. Ảnh thao tác thật bổ sung khi quay video; không dùng ảnh dựng giả.</p></div>';
     }
+    var BN = (window.CDS && CDS.banNgan) || {};
+    function boBN(id) { return BN.bo && (DUYET || BN.tt === "duyet") ? BN.bo[id] || null : null; }
+    function nhanBN() { return BN.tt === "duyet" ? '<span class="tt-kh m-xanh">Đã duyệt ' + esc(BN.duyet || "") + "</span>" : nhanNhap(); }
+    function videoBN(b) {
+        if (!b.video || !b.video.length)
+            return "";
+        return '<h3>Video nên xem sau buổi học</h3><ul class="bn-video">' + b.video.map(function (v) {
+            return '<li><a href="' + esc(v.url) + '" target="_blank" rel="noopener nofollow">' + esc(v.ten) + '</a><span class="bn-kenh">' + esc(v.kenh) + "</span>" + (v.ghi ? '<span class="bn-ghi">' + esc(v.ghi) + "</span>" : "") + "</li>";
+        }).join("") + '</ul><p class="tc-ghi">Video thuộc về tác giả từng kênh, mở trên YouTube. Bài học chỉ tóm ý và ghi nguồn; tên mục, giá gói trong video có thể đã đổi, kiểm lại tại trang chính thức.</p>';
+    }
+    function khoiBN(c) {
+        var b = boBN(c.id);
+        if (!b)
+            return "";
+        return '<div class="khoi bn-khoi"><h2>Bản ngắn – học nhanh ' + nhanBN() + "</h2>" +
+            '<p class="tc-cau">' + mdTC(b.cauHoi || b.phuDe) + "</p>" +
+            '<p class="tc-meta">' + esc(b.thoiLuong + " · " + b.soDungSai + " trang câu lệnh sai – đúng để gõ thử · " + b.phienBan) + "</p>" +
+            xemSlide(c.id, b, "ban-ngan") + nutSlide(c.id, b, "ban-ngan") + videoBN(b) + "</div>";
+    }
+    function dsBN() {
+        var ds = CD.filter(function (c) { return boBN(c.id); });
+        if (!ds.length)
+            return "";
+        return '<h2 style="margin:28px 0 14px">Bản ngắn 10–15 trang ' + nhanBN() + '</h2><div class="luoi-sl">' + ds.map(function (c) {
+            var b = boBN(c.id);
+            return '<div class="khoi sl-the"><div class="sl-dau"><span class="so">' + esc(c.id) + "</span>" + nhanBN() + '</div><a class="sl-ten" href="' + lkCD(c.id) + '">' + esc(b.ten) + "</a><p>" + esc(b.so + " slide · " + b.soDungSai + " trang câu lệnh sai – đúng · " + b.video.length + " video tham khảo") + "</p>" + xemSlide(c.id, b, "ban-ngan") + "</div>";
+        }).join("") + "</div>";
+    }
     var TC = (window.CDS && CDS.thucChien) || {};
     function boTC(id) { return TC.bo && (DUYET || TC.tt === "duyet") ? TC.bo[id] || null : null; }
     function nhanTC(b) { return TC.tt === "duyet" ? '<span class="tt-kh m-xanh">Đã duyệt ' + esc((b && b.duyet) || TC.duyet || "") + "</span>" : nhanNhap(); }
@@ -1234,7 +1262,7 @@
             '<section class="dai"><div class="khung">' + (ds.some(function (c) { return slideCD(c.id).tt !== "duyet"; }) ? nhanNhap() : "") + (ds.length ? '<div class="luoi-sl">' + ds.map(function (c) {
             var s = slideCD(c.id);
             return '<div class="khoi sl-the"><div class="sl-dau"><span class="so">' + esc(c.id) + '</span>' + nhanSlide(s) + '</div><a class="sl-ten" href="' + lkCD(c.id) + '">' + esc(c.ten) + '</a><p>' + esc(s.so + " slide · " + s.phienBan) + "</p>" + xemSlide(c.id, s) + nutSlide(c.id, s) + "</div>";
-        }).join("") + "</div>" : "<p>Chưa có bộ slide nào được duyệt công khai.</p>") + dsTC() + tvBanXemThu() + "</div></section>";
+        }).join("") + "</div>" : "<p>Chưa có bộ slide nào được duyệt công khai.</p>") + dsBN() + dsTC() + tvBanXemThu() + "</div></section>";
     }
     function khoiGT(c) {
         var g = c.gt;
@@ -1263,7 +1291,7 @@
             '<div class="khoi"><h2>Dùng trong chương trình</h2>' + (ct.length ? '<div class="chip-hang lon">' + ct.map(function (k) { return '<a class="chip" href="' + lk("kh-" + k.id) + '">' + esc(k.so + " · " + k.ten) + "</a>"; }).join("") + "</div>" : "<p>Chưa gắn chương trình.</p>") + "</div>" +
             (lt.length ? '<div class="khoi"><h2>Có trong lộ trình</h2><div class="chip-hang lon">' + lt.map(function (l) { return '<a class="chip" href="' + lk("ac-lo-trinh") + '">' + esc(l.ten) + "</a>"; }).join("") + "</div></div>" : "") +
             (pr.length ? '<div class="khoi"><h2>Prompt mẫu ' + (c.gt && c.gt.duyet ? '<span class="tt-kh m-xanh">' + esc(daDuyet(c.gt.duyet)) + "</span>" : nhanNhap()) + "</h2>" + pr.map(function (p) { return thePrompt(p); }).join("") + "</div>" : "") +
-            khoiTC(c) + khoiSlide(c) + khoiGT(c) +
+            khoiBN(c) + khoiTC(c) + khoiSlide(c) + khoiGT(c) +
             '<div class="khoi"><h2>Chuẩn giáo trình 18 hạng mục</h2><p style="color:var(--than);font-size:14.5px">Chuyên đề chỉ được ghi “Đã chuẩn hóa” khi đủ 18 hạng mục.' + (c.gt ? " " + esc(c.gt.chua) : "") + '</p><ol class="gt18">' + (AC.chuanGT || []).map(function (x, j) { var co = gtDa(c).indexOf(j) >= 0; return '<li class="' + (co ? "co" : "") + '"><span>' + esc(x) + "</span><i>" + (co ? esc(gtNhan(c, j)) : (c.gt && c.gt.ghi && c.gt.ghi[j] ? esc(c.gt.ghi[j]) : "Chưa có")) + "</i></li>"; }).join("") + "</ol></div>" +
             '</div><aside class="kh-ben"><div class="khoi">' + (ttKH(c.tt) ? "<h3>Trạng thái</h3>" + ttKH(c.tt) : "<h3>Học liệu</h3>") + '<p class="kh-moc"><b>Học liệu:</b> ' + (c.gt ? gtDa(c).length + "/18 hạng mục" + (c.gt.duyet ? ", bản " + gtBan(c) + " " + daDuyet(c.gt.duyet).toLowerCase() + "; còn thiếu video, chưa dạy thử." : ", bản nháp chờ anh duyệt.") : "mới có đề cương (" + gtDa(c).length + "/18 hạng mục).") + "</p>" +
             '<h3 style="margin-top:16px">Cấp độ</h3><p><span class="so">' + c.cap + "</span> " + esc(cp.ten) + " – " + esc(cp.phu) + "</p>" +
