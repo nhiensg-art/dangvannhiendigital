@@ -2095,7 +2095,7 @@
         var ban = {
             ma: ma, tao: gio, hoTen: v.hoTen, dienThoai: v.dienThoai, email: v.email, donVi: v.donVi, doiTuong: v.doiTuong, diaPhuong: v.diaPhuong,
             quanTam: laDon ? dsDon.map(function (g) { return g.k + "×" + g.sl; }) : spDK(), quanTamTen: laDon ? dsDon.map(dongDon) : spDK().map(tenSP), loai: v.loai, nhuCau: v.nhuCau, thoiGian: v.thoiGian,
-            nguon: nguonTruyCap(), don: laDon ? dsDon.map(function (g) { return { k: g.k, sl: g.sl }; }) : goiChon(), web: location.origin, trangThai: "moi", dongY: true, dongYLuc: gio, thu: DUYET, ghiChu: "", doanhThu: 0
+            nguon: nguonTruyCap(), don: laDon ? dsDon.map(function (g) { return { k: g.k, sl: g.sl }; }) : goiChon(), web: location.origin, bay: $("#dk-web").value, tgDien: Date.now() - dk.batDau, trangThai: "moi", dongY: true, dongYLuc: gio, thu: DUYET, ghiChu: "", doanhThu: 0
         };
         var loaiTen = laDon ? "ĐƠN ĐẶT HÀNG" : (CDS.loaiYeuCau.filter(function (l) { return l.id === v.loai; })[0] || {}).ten || "";
         var dtTen = (CDS.doiTuong.filter(function (l) { return l.id === v.doiTuong; })[0] || {}).ten || "";
