@@ -1962,8 +1962,8 @@
     function ttMayChu(k) {
         if (k.laDon)
             return '<p class="ghi-chu xam"><b>Hệ thống đã nhận được đơn đặt hàng của anh chị.</b> Nhân viên sẽ liên hệ anh chị sớm nhất để xác nhận và ký hợp đồng. ' +
-                (k.email ? (k.thuXN === "da-gui" ? "Thư xác nhận kèm bảng giá các gói đã chọn đã gửi tới " : "Thư xác nhận kèm bảng giá các gói đã chọn sẽ gửi tới ") + esc(k.email) + ". Chưa thấy thư, anh chị xem thêm mục Thư rác hoặc Quảng cáo." : "Anh chị lưu lại mã đơn và bảng giá dưới đây.") + "</p>";
-        return '<p class="ghi-chu xam"><b>Hệ thống đã nhận được yêu cầu của anh chị.</b> ' + (k.email ? (k.thuXN === "da-gui" ? "Thư xác nhận đã gửi tới " : "Thư xác nhận sẽ gửi tới ") + esc(k.email) + "." : "Chúng tôi sẽ liên hệ theo thời gian anh chị chọn.") + "</p>";
+                (k.email && k.thuXN !== "khong" ? (k.thuXN === "da-gui" ? "Thư xác nhận kèm bảng giá các gói đã chọn đã gửi tới " : "Thư xác nhận kèm bảng giá các gói đã chọn sẽ gửi tới ") + esc(k.email) + ". Chưa thấy thư, anh chị xem thêm mục Thư rác hoặc Quảng cáo." : (k.email ? "Email này vừa nhận thư xác nhận ít phút trước nên lần này không gửi thêm thư. " : "") + "Anh chị lưu lại mã đơn và bảng giá dưới đây.") + "</p>";
+        return '<p class="ghi-chu xam"><b>Hệ thống đã nhận được yêu cầu của anh chị.</b> ' + (k.email && k.thuXN !== "khong" ? (k.thuXN === "da-gui" ? "Thư xác nhận đã gửi tới " : "Thư xác nhận sẽ gửi tới ") + esc(k.email) + ". Chưa thấy thư, anh chị xem thêm mục Thư rác hoặc Quảng cáo. " : (k.email ? "Email này vừa nhận thư xác nhận ít phút trước nên lần này không gửi thêm thư. " : "")) + "Chúng tôi sẽ liên hệ theo thời gian anh chị chọn." + "</p>";
     }
     function bangKQ(k) {
         var ds = k.goi || [];
@@ -1981,7 +1981,8 @@
             : k.kenh === "tammi" ? '<p class="ghi-chu"><b>Bước cuối: bấm Gửi để nội dung tới được tôi.</b> Anh chị bấm “Mở Gmail để gửi” (máy tính) hoặc “Gửi bằng ứng dụng thư” (điện thoại), rồi bấm Gửi trong thư. Không dùng email thì “Sao chép nội dung” gửi qua Tammi (ID ' + esc(C.tammi.id) + '), hoặc gọi <a class="lk" href="tel:' + esc(CN.dienThoai) + '">' + sdtDep(CN.dienThoai) + "</a>. Trang không lưu thông tin anh chị nhập.</p>"
                 : k.kenh === "thu" ? '<p class="ghi-chu"><b>Đã lưu vào dữ liệu thử.</b> Chưa có email nào được gửi vì máy chủ gửi thư chưa nối. Anh xem yêu cầu này ở trang Quản trị.</p>'
                     : '<p class="ghi-chu do"><b>Chưa gửi được tự động.</b> ' + esc(k.lyDo || "Hệ thống tiếp nhận chưa sẵn sàng.") + " Anh chị sao chép nội dung dưới đây và gửi qua Tammi, hoặc gọi trực tiếp.</p>";
-        return '<div class="kq" role="status"><span class="nhan">' + (k.laDon ? "Mã đơn hàng" : "Mã yêu cầu") + "</span>" + '<div class="ma so" style="margin:6px 0 12px">' + esc(k.ma) + "</div>" + tt +
+        var ok = k.kenh === "may-chu" ? '<div class="kq-ok"><span class="kq-ok-dau" aria-hidden="true">✓</span><div><b>' + (k.laDon ? "Đặt hàng thành công!" : "Đăng ký thành công!") + "</b><span>Cảm ơn anh chị" + (k.ten ? " " + esc(k.ten) : "") + ". Thông tin đã được tiếp nhận, mã " + (k.laDon ? "đơn" : "yêu cầu") + " ở bên dưới.</span></div></div>" : "";
+        return '<div class="kq" role="status">' + ok + '<span class="nhan">' + (k.laDon ? "Mã đơn hàng" : "Mã yêu cầu") + "</span>" + '<div class="ma so" style="margin:6px 0 12px">' + esc(k.ma) + "</div>" + tt +
             (k.trung ? '<p class="ghi-chu xam" style="margin-top:10px">Số điện thoại này đã có yêu cầu ' + esc(k.trung) + " trước đó; hai yêu cầu được gộp để chăm sóc một lần.</p>" : "") +
             bangKQ(k) + (k.kenh === "may-chu" ? "" : '<pre class="tin" id="kq-tin">' + esc(k.tin) + "</pre>") +
             '<div class="hang-nut" style="margin-top:0">' + (k.kenh !== "may-chu" && k.kenh !== "thu" && thuYC(k) ? '<a class="nut nut-do nut-nho" id="kq-gmail" href="' + esc(gmailYC(k)) + '" target="_blank" rel="noopener">' + bt("thu") + 'Mở Gmail để gửi</a><a class="nut nut-vien nut-nho" id="kq-thu" href="' + esc(thuYC(k)) + '">Gửi bằng ứng dụng thư</a>' : "") + (k.kenh === "may-chu" ? "" : '<button class="nut nut-den nut-nho" data-chep-tu="kq-tin">Sao chép nội dung</button>') + '<button class="nut nut-vien nut-nho" data-tammi="1">' + bt("qr") + 'Kết nối Tammi</button><button class="nut nut-mo nut-nho" id="dk-moi">' + (k.laDon ? "Đặt đơn khác" : "Gửi yêu cầu khác") + '</button></div></div>';
@@ -2073,11 +2074,12 @@
         var tin = (laDon ? "Mã đơn hàng: " : "Mã yêu cầu: ") + ma + "\n" + loaiTen + "\nHọ tên: " + v.hoTen + "\nĐiện thoại: " + v.dienThoai + (v.email ? "\nEmail: " + v.email : "") + (v.donVi ? "\nĐơn vị: " + v.donVi : "") + (dtTen ? "\nNhóm: " + dtTen : "") + (v.diaPhuong ? "\nĐịa chỉ: " + v.diaPhuong : "") +
             (ban.quanTamTen.length ? (laDon ? "\nGói đặt hàng:\n- " + ban.quanTamTen.join("\n- ") : "\nQuan tâm: " + ban.quanTamTen.join(", ")) : "") + (v.nhuCau ? "\nNhu cầu: " + v.nhuCau : "") + "\nLiên hệ: " + v.thoiGian +
             "\nĐăng ký từ: " + ban.nguon.web + (ban.nguon.tuTrang ? "\nTrang đang xem: " + ban.nguon.tuTrang + (ban.nguon.tuLink ? " – " + ban.nguon.tuLink : "") : "") + (ban.nguon.chienDich ? "\nChiến dịch: " + ban.nguon.chienDich : "");
-        function xong(k) { k.ma = k.ma || ma; k.tin = tin; k.email = v.email; k.laDon = laDon; k.goi = laDon ? dsDon : null; dk.ketQua = k; dk.sp = []; dk.nhuCau = ""; nhoDK(); if (laDon && k.kenh !== "loi") {
+        function xong(k) { k.ma = k.ma || ma; k.tin = tin; k.email = v.email; k.ten = v.hoTen; k.laDon = laDon; k.goi = laDon ? dsDon : null; dk.ketQua = k; dk.sp = []; dk.nhuCau = ""; nhoDK(); if (laDon && k.kenh !== "loi") {
             DON = [];
             luuDon();
         } veBieuMau(); var q = $(".kq"); if (q)
-            q.scrollIntoView({ block: "center" }); }
+            q.scrollIntoView({ block: "start" }); if (k.kenh === "may-chu")
+            bao((laDon ? "Đặt hàng thành công – mã " : "Đăng ký thành công – mã ") + k.ma); }
         if (C.tiepNhan.diemNhan) {
             fetch(C.tiepNhan.diemNhan, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(ban) })
                 .then(function (r) { return r.json(); })
