@@ -1,6 +1,6 @@
 window.CDS = window.CDS || {};
 CDS.cauHinh = {
-    phienBan: "2.2.66 · 22/12/2026",
+    phienBan: "2.2.69 · 23/12/2026",
     cheDo: "duyet",
     moRong: { congKhai: true, daoTao: true },
     anMuc: ["du-an"],

@@ -214,6 +214,12 @@
             return '<ol class="bvx-cap">' + k.cap.map(function (c, j) { return '<li><i aria-hidden="true">' + (j + 1) + "</i><div><b>" + esc(c[0]) + "</b><span>" + esc(c[1]) + "</span></div></li>"; }).join("") + "</ol>";
         if (k.trich)
             return '<blockquote class="bvx-trich">' + esc(k.trich) + "</blockquote>";
+        if (k.phu)
+            return '<p class="bvx-phu">' + esc(k.phu) + "</p>";
+        if (k.bang)
+            return '<figure class="bvx-bang">' + (k.bang.ten ? "<figcaption>" + esc(k.bang.ten) + "</figcaption>" : "") + '<div class="bvx-bang-cuon" tabindex="0"><table><thead><tr>' + k.bang.dau.map(function (x) { return '<th scope="col">' + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>" + k.bang.dong.map(function (d) { return "<tr>" + d.map(function (x, j) { return j ? '<td data-nhan="' + esc(k.bang.dau[j] || "") + '">' + esc(x) + "</td>" : '<th scope="row">' + esc(x) + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" + (k.bang.chu ? "<small>" + esc(k.bang.chu) + "</small>" : "") + "</figure>";
+        if (k.ky)
+            return '<p class="bvx-ky">' + k.ky.map(function (x, j) { return j ? "<span>" + esc(x) + "</span>" : "<b>" + esc(x) + "</b>"; }).join("") + "</p>";
         if (k.slide)
             return k.slide.so ? '<div class="bvx-sl"><p class="bvx-th-dau">' + bt("tai-lieu") + esc(k.slide.ten || "Slide") + "</p>" + xemSlide(b.id, k.slide, k.slide.thuMuc) + nutSlide() + "</div>" : "";
         if (k.doc) {
@@ -229,11 +235,9 @@
         var spLQ = (b.spLienQuan || []).map(spTheoId).filter(function (p) { return p && spHien().indexOf(p) >= 0; });
         var khac = dsBaiViet().filter(function (x) { return x.id !== b.id; }).slice(0, 3);
         var h = dauTrang(tenCM(b.chuyenMuc), b.tieuDe, b.tomTat || "", [["bai-viet", "Bài viết"], ["", tenCM(b.chuyenMuc)]]);
-        if (!b.duyet)
-            h += '<div class="khung" style="margin-top:20px"><p class="ghi-chu">Bản nháp' + (b.soanBoi === "tro-ly" ? (b.ngayDocNguon ? " do trợ lý soạn từ các nguồn ghi cuối bài" : b.chiaSe ? " do trợ lý soạn theo góc nhìn của anh, không dùng số liệu bên ngoài" : " do trợ lý soạn từ thông tin trên trang chính thức Viettel") : "") + ", chờ anh duyệt. Bài chỉ hiện ở bản xem thử; duyệt ở trang Quản trị › Nội dung thì bài mới lên bản công khai.</p></div>";
         h += '<section class="dai"><div class="khung bv-ct"><article class="bv-bai">' +
             '<div class="bv-meta"><span>' + esc(CN.hoTen) + "</span>" + (b.ngay ? "<span>" + esc(ngayVN(b.ngay)) + "</span>" : "") + oLX("bv-" + b.id, 1) + "</div>" +
-            (b.anh ? '<figure class="bv-hinh"><img src="' + esc(b.anh) + '" alt="" width="1200" height="800"><figcaption>' + (/^https:/.test(b.anhGoc || "") ? "Ảnh từ trang chính thức " + esc(tenMien(b.anhGoc)) : "Ảnh minh họa") + "</figcaption></figure>" : "") +
+            (b.anh ? '<figure class="bv-hinh"><img src="' + esc(b.anh) + '" alt="' + esc(b.anhAlt || "") + '" width="1200" height="800"><figcaption>' + (/^https:/.test(b.anhGoc || "") ? "Ảnh từ trang chính thức " + esc(tenMien(b.anhGoc)) : "Ảnh minh họa") + "</figcaption></figure>" : "") +
             '<div class="bv-chu">' + (function (mlc) { return b.noiDung.map(function (k) { return khoiBV(k, b, mlc); }).join(""); })({}) + "</div>" +
             ((b.nguonThamKhao || []).length ? '<div class="bv-tk"><h3>Nguồn tham khảo</h3><ul>' + b.nguonThamKhao.filter(function (x) { return httpsOk(x.url); }).map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.ten) + "</a></li>"; }).join("") + "</ul><p>" + (b.ngayDocNguon ? "Số liệu theo nguồn tại thời điểm đọc (" + esc(ngayVN(b.ngayDocNguon)) + "); có thể đã được cập nhật sau đó." + ((b.spLienQuan || []).length ? " " : "") : "") + ((b.spLienQuan || []).length || !b.ngayDocNguon ? "Thông tin sản phẩm có thể thay đổi; áp dụng theo thông tin chính thức của Viettel tại thời điểm triển khai." : "") + "</p></div>" : "") +
             "</article>" +
@@ -1095,12 +1099,8 @@
         var el = $$("[data-lx]");
         if (!el.length)
             return;
-        if (!lxNoi()) {
-            if (DUYET)
-                el.forEach(function (o) { if (!o.classList.contains("lon"))
-                    return; o.querySelector("b").textContent = "Lượt xem hiện ở web thật khi nối máy đếm"; o.hidden = false; });
+        if (!lxNoi())
             return;
-        }
         var ks = [];
         el.forEach(function (o) { if (ks.indexOf(o.dataset.lx) < 0)
             ks.push(o.dataset.lx); });
