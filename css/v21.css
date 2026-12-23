@@ -1175,3 +1175,48 @@ html.sl-khoa,html.sl-khoa body{overflow:hidden}
   .bvx-bang td:last-child{padding-bottom:12px}
   .bvx-bang td::before{content:attr(data-nhan);font-weight:700;color:#526174;font-size:13.5px}
 }
+
+
+.bv-phut{font-weight:600;color:#123D82}
+.bvx-cs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 22px;padding:12px 14px;background:#FFF8E5;border:1px solid #FFD54A;border-radius:14px}
+.bvx-cs>span{font-weight:800;color:#123D82;font-size:15px;margin-right:4px}
+.bvx-bh{margin:22px 0 26px;padding:16px 20px;background:#fff;border:1px solid #E4E7EC;border-left:6px solid #FFD54A;border-radius:0 14px 14px 0;box-shadow:0 4px 14px rgba(18,61,130,.07)}
+.bvx-bh h3{margin:0 0 6px;font-size:19px;line-height:1.35;color:#F00016;font-weight:800}
+.bvx-bh p{margin:6px 0}
+.bvx-bh-lam{margin-top:10px!important;padding:10px 12px;background:#FFF8E5;border-radius:10px;color:#123D82}
+.bvx-bh-lam b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#F00016;margin-bottom:2px}
+.bvx-if{margin:24px 0 28px;background:#fff;border:1px solid #E4E7EC;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px rgba(18,61,130,.08)}
+.bvx-if-dau{background:#F00016;color:#fff;border-bottom:4px solid #FFD54A;padding:13px 18px;font-size:19px;line-height:1.35;font-weight:800}
+.bvx-if-than{padding:16px 18px 14px}
+.bvx-if-cot{display:grid;gap:9px;margin:4px 0 6px}
+.bvx-if-hang{display:grid;grid-template-columns:minmax(92px,128px) 1fr 72px;gap:10px;align-items:center;font-size:14.5px;line-height:1.3}
+.bvx-if-hang>span{color:#123D82;font-weight:600}
+.bvx-if-hang>b{text-align:right;color:#123D82;font-variant-numeric:tabular-nums}
+.bvx-if-ray{display:block;height:16px;background:#F2F4F8;border-radius:4px;overflow:hidden}
+.bvx-if-ray>i{display:block;height:100%;border-radius:4px}
+.bvx-if-chong{display:flex;height:40px;border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.bvx-if-chong span{display:block;text-align:center;line-height:40px;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.bvx-if-the{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0}
+.bvx-if-the>div{background:#FFFCF5;border:1px solid #E4E7EC;border-top:4px solid #FFD54A;border-radius:10px;padding:12px 14px}
+.bvx-if-the b{display:block;color:#F00016;font-size:16.5px;line-height:1.35;margin-bottom:4px}
+.bvx-if-the span{display:block;font-size:14.5px;line-height:1.5;color:#123D82}
+.bvx-if-the ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.bvx-if-the li{font-size:14.5px;line-height:1.45;color:#123D82}
+.bvx-if-the li strong{display:block;font-size:13px;letter-spacing:.03em;color:#B3000F}
+.bvx-if-tieu{margin:16px 0 8px;padding-top:12px;border-top:1px solid #E4E7EC;font-size:16px;color:#123D82;font-weight:800}
+.bvx-if-don{display:block;font-size:13px;color:#526174;margin-top:4px}
+.bvx-if-chu{font-size:14.5px;line-height:1.55;color:#123D82;margin:10px 0 0}
+.bvx-if-luu{font-size:13px;color:#526174;line-height:1.5;margin:12px 0 0;padding-top:8px;border-top:1px dashed #E4E7EC}
+@media (max-width:600px){
+  .bvx-if-dau{font-size:17px;padding:12px 14px}.bvx-if-than{padding:12px}
+  .bvx-if-hang{grid-template-columns:84px 1fr 54px;gap:6px;font-size:13px}
+  .bvx-if-the{grid-template-columns:1fr}
+  .bvx-bh{padding:14px 15px}.bvx-cs{padding:10px 12px}
+}
+.bvx-ls{margin:0 0 24px;padding:14px 18px;background:#fff;border:1px solid #E4E7EC;border-radius:14px}
+.bvx-ls>b{display:block;font-size:15px;color:#123D82;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.bvx-ls ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.bvx-ls li{font-size:14.5px;line-height:1.5;color:#526174}
+.bvx-ls li span{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:6px;font-size:12.5px;font-weight:800;letter-spacing:.03em}
+.bvx-ls-0{background:#123D82;color:#fff}.bvx-ls-1{background:#F00016;color:#fff}.bvx-ls-2{background:#FFD54A;color:#123D82}.bvx-ls-3{background:#FFF8E5;color:#B3000F;border:1px solid #FFD54A}
+@media (max-width:600px){.bvx-ls ul{grid-template-columns:1fr}}

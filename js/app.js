@@ -222,11 +222,62 @@
             return '<p class="bvx-ky">' + k.ky.map(function (x, j) { return j ? "<span>" + esc(x) + "</span>" : "<b>" + esc(x) + "</b>"; }).join("") + "</p>";
         if (k.slide)
             return k.slide.so ? '<div class="bvx-sl"><p class="bvx-th-dau">' + bt("tai-lieu") + esc(k.slide.ten || "Slide") + "</p>" + xemSlide(b.id, k.slide, k.slide.thuMuc) + nutSlide() + "</div>" : "";
+        if (k.bhoc)
+            return '<aside class="bvx-bh"><h3>' + esc(k.bhoc.ten || "") + "</h3>" + (k.bhoc.chu || []).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + (k.bhoc.lam ? '<p class="bvx-bh-lam"><b>Việc có thể làm</b>' + esc(k.bhoc.lam) + "</p>" : "") + "</aside>";
+        if (k.info)
+            return infoBV(k.info);
+        if (k.loaiSo)
+            return '<aside class="bvx-ls" aria-label="' + esc(k.ten || "Cách đọc số liệu") + '"><b>' + esc(k.ten || "Cách đọc số liệu") + "</b><ul>" + k.loaiSo.map(function (x, i) { return '<li><span class="bvx-ls-' + (i % 4) + '">' + esc(x[0]) + "</span>" + esc(x[1]) + "</li>"; }).join("") + "</ul></aside>";
         if (k.doc) {
             var ds = (k.bv || []).map(bvTheoId).filter(function (x) { return x && (x.noiDung || []).length; });
             return ds.length ? '<div class="bvx-doc"><b>' + esc(k.doc) + "</b><ul>" + ds.map(function (x) { return '<li><a href="' + lk("bv-" + x.id) + '">' + esc(x.tieuDe) + "</a></li>"; }).join("") + "</ul></div>" : "";
         }
         return "";
+    }
+    function infoBV(f) {
+        var rong = function (x) { return /^\d{1,3}(\.\d+)?%$/.test(x) && parseFloat(x) <= 100 ? x : "0%"; }, mau = function (x) { return /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(x) ? x : "#123D82"; };
+        var dam = function (t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); };
+        return '<figure class="bvx-if"><figcaption class="bvx-if-dau">' + esc(f.ten) + '</figcaption><div class="bvx-if-than">' + (f.phan || []).map(function (p) {
+            if (p.cot)
+                return '<div class="bvx-if-cot">' + p.cot.map(function (r) { return '<div class="bvx-if-hang"><span>' + esc(r[0]) + '</span><i class="bvx-if-ray" aria-hidden="true"><i style="width:' + rong(r[1]) + ";background:" + mau(r[2]) + '"></i></i><b>' + esc(r[3]) + "</b></div>"; }).join("") + "</div>";
+            if (p.chong)
+                return '<div class="bvx-if-chong" aria-hidden="true">' + p.chong.map(function (r) { return '<span style="width:' + rong(r[0]) + ";background:" + mau(r[1]) + ";color:" + mau(r[2]) + '">' + esc(r[3]) + "</span>"; }).join("") + "</div>";
+            if (p.the)
+                return '<div class="bvx-if-the">' + p.the.map(function (t) { return "<div><b>" + esc(t.b) + "</b>" + (t.dong ? "<ul>" + t.dong.map(function (d) { return "<li><strong>" + esc(d[0]) + "</strong> " + esc(d[1]) + "</li>"; }).join("") + "</ul>" : "<span>" + esc(t.chu || "") + "</span>") + "</div>"; }).join("") + "</div>";
+            if (p.tieu)
+                return '<h4 class="bvx-if-tieu">' + esc(p.tieu) + "</h4>";
+            if (p.don)
+                return '<small class="bvx-if-don">' + esc(p.don) + "</small>";
+            if (p.luu)
+                return '<p class="bvx-if-luu">' + esc(p.luu) + "</p>";
+            if (p.chu)
+                return '<p class="bvx-if-chu">' + dam(p.chu) + "</p>";
+            return "";
+        }).join("") + "</div></figure>";
+    }
+    function phutDoc(b) {
+        var n = 0;
+        (function dem(x) { if (typeof x === "string")
+            n += (x.match(/[\p{L}\p{N}]+/gu) || []).length;
+        else if (Array.isArray(x))
+            x.forEach(dem);
+        else if (x && typeof x === "object")
+            Object.keys(x).forEach(function (k) { if (k !== "muc" && k !== "cot" && k !== "chong")
+                dem(x[k]); }); })(b.noiDung);
+        return Math.max(1, Math.round(n / 230));
+    }
+    function urlBV(b) {
+        if (C.duongDan === "thu-muc")
+            return location.origin + location.pathname;
+        var tm = C.tenMien || (TH.tenMienDuKien ? "https://" + TH.tenMienDuKien : "");
+        return tm ? tm.replace(/\/$/, "") + "/bai-viet/" + b.id + "/" : location.href;
+    }
+    function nutChiaSe(b) {
+        return '<div class="bvx-cs" role="group" aria-label="Chia sẻ bài viết"><span>Chia sẻ bài viết</span>' +
+            (navigator.share ? '<button type="button" class="nut nut-do nut-nho" data-cs="may" data-cs-id="' + esc(b.id) + '">Chia sẻ</button>' : "") +
+            '<button type="button" class="nut nut-vien nut-nho" data-cs="fb" data-cs-id="' + esc(b.id) + '">Facebook</button>' +
+            '<button type="button" class="nut nut-vien nut-nho" data-cs="li" data-cs-id="' + esc(b.id) + '">LinkedIn</button>' +
+            '<button type="button" class="nut nut-vien nut-nho" data-cs="chep" data-cs-id="' + esc(b.id) + '">Sao chép đường dẫn</button></div>';
     }
     function baiVietCT(id) {
         var b = bvTheoId(id);
@@ -236,9 +287,9 @@
         var khac = dsBaiViet().filter(function (x) { return x.id !== b.id; }).slice(0, 3);
         var h = dauTrang(tenCM(b.chuyenMuc), b.tieuDe, b.tomTat || "", [["bai-viet", "Bài viết"], ["", tenCM(b.chuyenMuc)]]);
         h += '<section class="dai"><div class="khung bv-ct"><article class="bv-bai">' +
-            '<div class="bv-meta"><span>' + esc(CN.hoTen) + "</span>" + (b.ngay ? "<span>" + esc(ngayVN(b.ngay)) + "</span>" : "") + oLX("bv-" + b.id, 1) + "</div>" +
+            '<div class="bv-meta"><span>' + esc(CN.hoTen) + "</span>" + (b.ngay ? "<span>" + esc(ngayVN(b.ngay)) + "</span>" : "") + (b.docPhut ? '<span class="bv-phut">Khoảng ' + phutDoc(b) + " phút đọc</span>" : "") + oLX("bv-" + b.id, 1) + "</div>" + (b.chiaSe ? nutChiaSe(b) : "") +
             (b.anh ? '<figure class="bv-hinh"><img src="' + esc(b.anh) + '" alt="' + esc(b.anhAlt || "") + '" width="1200" height="800"><figcaption>' + (/^https:/.test(b.anhGoc || "") ? "Ảnh từ trang chính thức " + esc(tenMien(b.anhGoc)) : "Ảnh minh họa") + "</figcaption></figure>" : "") +
-            '<div class="bv-chu">' + (function (mlc) { return b.noiDung.map(function (k) { return khoiBV(k, b, mlc); }).join(""); })({}) + "</div>" +
+            '<div class="bv-chu">' + (function (mlc) { return b.noiDung.map(function (k) { return khoiBV(k, b, mlc); }).join(""); })({}) + "</div>" + (b.chiaSe ? nutChiaSe(b) : "") +
             ((b.nguonThamKhao || []).length ? '<div class="bv-tk"><h3>Nguồn tham khảo</h3><ul>' + b.nguonThamKhao.filter(function (x) { return httpsOk(x.url); }).map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.ten) + "</a></li>"; }).join("") + "</ul><p>" + (b.ngayDocNguon ? "Số liệu theo nguồn tại thời điểm đọc (" + esc(ngayVN(b.ngayDocNguon)) + "); có thể đã được cập nhật sau đó." + ((b.spLienQuan || []).length ? " " : "") : "") + ((b.spLienQuan || []).length || !b.ngayDocNguon ? "Thông tin sản phẩm có thể thay đổi; áp dụng theo thông tin chính thức của Viettel tại thời điểm triển khai." : "") + "</p></div>" : "") +
             "</article>" +
             '<aside class="dinh"><div class="khoi"><div class="nguoi-tv"><img src="' + esc(CN.anhVuong || CN.anhNho) + '" alt="' + esc(CN.hoTen) + '" width="64" height="64" loading="lazy"><div><small>Tư vấn trực tiếp</small><b>' + esc(CN.hoTen) + "</b><span>" + esc(CN.chucDanhNgan) + " · " + esc(CN.donVi) + '</span><a class="so" href="tel:' + esc(CN.dienThoai) + '">' + sdtDep(CN.dienThoai) + "</a></div></div>" +
@@ -2880,6 +2931,24 @@
     });
     ["contextmenu", "dragstart"].forEach(function (ev) { document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest("img, video, audio, .sps-trang, .sl-xem, .sl-doc"))
         e.preventDefault(); }); });
+    document.addEventListener("click", function (e) {
+        var n = e.target.closest("[data-cs]");
+        if (!n)
+            return;
+        var b = bvTheoId(n.dataset.csId);
+        if (!b)
+            return;
+        var u = urlBV(b);
+        if (n.dataset.cs === "may") {
+            navigator.share({ title: b.tieuDe, text: b.tomTat || "", url: u }).catch(function () { });
+            return;
+        }
+        if (n.dataset.cs === "chep") {
+            chep(u, "Đã sao chép đường dẫn bài viết.");
+            return;
+        }
+        window.open((n.dataset.cs === "fb" ? "https://www.facebook.com/sharer/sharer.php?u=" : "https://www.linkedin.com/sharing/share-offsite/?url=") + encodeURIComponent(u), "_blank", "noopener,width=640,height=560");
+    });
     document.addEventListener("click", function (e) { var b = e.target.closest("[data-cuon]"); if (!b)
         return; var el = document.getElementById(b.dataset.cuon); if (el)
         el.scrollIntoView({ behavior: "smooth", block: "start" }); });
