@@ -1220,3 +1220,13 @@ html.sl-khoa,html.sl-khoa body{overflow:hidden}
 .bvx-ls li span{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:6px;font-size:12.5px;font-weight:800;letter-spacing:.03em}
 .bvx-ls-0{background:#123D82;color:#fff}.bvx-ls-1{background:#F00016;color:#fff}.bvx-ls-2{background:#FFD54A;color:#123D82}.bvx-ls-3{background:#FFF8E5;color:#B3000F;border:1px solid #FFD54A}
 @media (max-width:600px){.bvx-ls ul{grid-template-columns:1fr}}
+
+
+.sl-gioi{color:var(--than);font-size:14.5px;margin:0 0 14px}
+.sl-gap{margin:26px 0 0;border:1px solid #E4E7EC;border-radius:16px;background:#fff}
+.sl-gap>summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:17px;color:#123D82}
+.sl-gap>summary::-webkit-details-marker{display:none}
+.sl-gap>summary::after{content:"Mở xem ▾";margin-left:auto;font-size:14px;font-weight:600;color:#F00016}
+.sl-gap[open]>summary::after{content:"Thu gọn ▴"}
+.sl-gap>summary>span{flex-basis:100%;font-size:14px;color:#526174}
+.sl-gap>.luoi-sl{padding:0 14px 16px}

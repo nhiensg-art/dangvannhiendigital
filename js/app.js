@@ -1222,11 +1222,13 @@
             '<p class="tc-meta">' + esc(b.thoiLuong + " · " + b.soDungSai + " trang câu lệnh sai – đúng để gõ thử · " + b.phienBan) + "</p>" +
             xemSlide(c.id, b, "ban-ngan") + nutSlide(c.id, b, "ban-ngan") + videoBN(b) + "</div>";
     }
+    function khoangSo(a) { a = a.filter(function (x) { return x > 0; }); if (!a.length)
+        return ""; var lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return lo === hi ? String(lo) : lo + "–" + hi; }
     function dsBN() {
         var ds = CD.filter(function (c) { return boBN(c.id); });
         if (!ds.length)
             return "";
-        return '<h2 style="margin:28px 0 14px">Bản ngắn 10–15 trang ' + nhanBN() + '</h2><div class="luoi-sl">' + ds.map(function (c) {
+        return '<h2 style="margin:0 0 6px">Bản ngắn – học nhanh ' + nhanBN() + '</h2><p class="sl-gioi">' + esc(ds.length + " bộ, mỗi bộ " + khoangSo(ds.map(function (c) { return boBN(c.id).so; })) + " trang: câu lệnh sai – đúng gõ thử được, làm ngay 3 bước, video nên xem.") + '</p><div class="luoi-sl">' + ds.map(function (c) {
             var b = boBN(c.id);
             return '<div class="khoi sl-the"><div class="sl-dau"><span class="so">' + esc(c.id) + "</span>" + nhanBN() + '</div><a class="sl-ten" href="' + lkCD(c.id) + '">' + esc(b.ten) + "</a><p>" + esc(b.so + " slide · " + b.soDungSai + " trang câu lệnh sai – đúng · " + b.video.length + " video tham khảo") + "</p>" + xemSlide(c.id, b, "ban-ngan") + "</div>";
         }).join("") + "</div>";
@@ -1302,18 +1304,20 @@
         var ds = CD.filter(function (c) { return boTC(c.id); });
         if (!ds.length)
             return "";
-        return '<h2 class="tc-tieu">Giáo trình ' + esc(TC.phienBan || "thực chiến") + " " + nhanTC() + '</h2><div class="luoi-sl">' + ds.map(function (c) {
+        return '<details class="sl-gap"><summary><b>Giáo trình ' + esc(TC.phienBan || "thực chiến") + "</b> " + nhanTC() + '<span>' + esc(ds.length + " bộ, " + khoangSo(ds.map(function (c) { return boTC(c.id).so; })) + " trang · tình huống và prompt chi tiết") + '</span></summary><div class="luoi-sl">' + ds.map(function (c) {
             var b = boTC(c.id);
             return '<div class="khoi sl-the"><div class="sl-dau"><span class="so">' + esc(c.id) + "</span>" + nhanTC(b) + '</div><a class="sl-ten" href="' + lkCD(c.id) + '">' + esc(b.ten) + "</a><p>" + esc(b.so + " slide · " + b.tinhHuong.length + " tình huống · " + b.prompt.length + " prompt · " + b.phienBan) + "</p>" + xemSlide(c.id, b, "thuc-chien") + nutSlide(c.id, b, "thuc-chien") + "</div>";
-        }).join("") + "</div>";
+        }).join("") + "</div></details>";
     }
     function acSlide() {
         var ds = CD.filter(function (c) { return slideCD(c.id); });
-        return acDau("Thư viện slide bài giảng", "Bộ slide theo phương pháp cầm tay chỉ việc cho từng chuyên đề. Lật xem ngay trên trang; chỉ xem, không tải về.", "Slide PDF", "ac-slide") +
-            '<section class="dai"><div class="khung">' + (ds.some(function (c) { return slideCD(c.id).tt !== "duyet"; }) ? nhanNhap() : "") + (ds.length ? '<div class="luoi-sl">' + ds.map(function (c) {
+        var bn = dsBN();
+        var dai = ds.length ? '<details class="sl-gap"><summary><b>Bản đầy đủ – đọc sâu</b> ' + (ds.some(function (c) { return slideCD(c.id).tt !== "duyet"; }) ? nhanNhap() : "") + '<span>' + esc(ds.length + " bộ, " + khoangSo(ds.map(function (c) { return slideCD(c.id).so; })) + " trang · dùng khi giảng đủ buổi") + '</span></summary><div class="luoi-sl">' + ds.map(function (c) {
             var s = slideCD(c.id);
             return '<div class="khoi sl-the"><div class="sl-dau"><span class="so">' + esc(c.id) + '</span>' + nhanSlide(s) + '</div><a class="sl-ten" href="' + lkCD(c.id) + '">' + esc(c.ten) + '</a><p>' + esc(s.so + " slide · " + s.phienBan) + "</p>" + xemSlide(c.id, s) + nutSlide(c.id, s) + "</div>";
-        }).join("") + "</div>" : "<p>Chưa có bộ slide nào được duyệt công khai.</p>") + dsBN() + dsTC() + tvBanXemThu() + "</div></section>";
+        }).join("") + "</div></details>" : "";
+        return acDau("Thư viện slide bài giảng", "Mỗi chuyên đề có bản ngắn để học nhanh. Cần đọc sâu thì mở bản đầy đủ hoặc giáo trình thực chiến ở cuối trang. Lật xem ngay trên trang; chỉ xem, không tải về.", "Slide PDF", "ac-slide") +
+            '<section class="dai"><div class="khung">' + bn + dai + dsTC() + (bn || dai ? "" : "<p>Chưa có bộ slide nào được duyệt công khai.</p>") + tvBanXemThu() + "</div></section>";
     }
     function khoiGT(c) {
         var g = c.gt;
