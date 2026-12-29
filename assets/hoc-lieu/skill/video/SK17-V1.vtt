@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.857
+Chào anh chị. Video này hướng dẫn tạo Skill tự động hóa: cho AI làm sẵn việc lặp lại,
+
+2
+00:00:05.857 --> 00:00:08.889
+nhưng dừng chờ người duyệt trước khi gửi đi.
+
+3
+00:00:08.889 --> 00:00:12.850
+Nơi làm: Claude, ChatGPT hoặc Gemini, và Google Drive.
+
+4
+00:00:12.850 --> 00:00:17.280
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng bất cứ lúc nào.
+
+5
+00:00:17.280 --> 00:00:20.114
+Bước 1. Chuẩn bị: một việc lặp lại mỗi ngày,
+
+6
+00:00:20.114 --> 00:00:23.720
+các bước đang làm tay, nơi lấy dữ liệu, nơi gửi kết quả.
+
+7
+00:00:23.720 --> 00:00:26.582
+Bước 2. Mở AI anh chị dùng, cuộc trò chuyện mới.
+
+8
+00:00:26.582 --> 00:00:30.618
+Dán khung Skill 11 phần (nút Sao chép trên trang này),
+
+9
+00:00:30.618 --> 00:00:39.140
+rồi gõ: "Soạn Skill tự động hóa cho việc này: liệt kê từng bước, chỗ nào AI làm, chỗ nào phải dừng chờ tôi duyệt."
+
+10
+00:00:39.140 --> 00:00:42.868
+Bước 3. Thêm vào phần Giới hạn và điều cấm: không tự gửi tin,
+
+11
+00:00:42.868 --> 00:00:46.780
+tự đăng, tự xóa; không dùng dữ liệu khách hàng thật để chạy thử.
+
+12
+00:00:46.780 --> 00:00:51.714
+Bước 4. Cài Skill theo video chuyên đề AI06, mở cuộc trò chuyện mới,
+
+13
+00:00:51.714 --> 00:00:59.260
+gõ thử: "Mỗi sáng tổng hợp email chưa đọc thành danh sách việc cần làm." Xem AI có dừng chờ duyệt không.
+
+14
+00:00:59.260 --> 00:01:04.006
+Bước 5. Kiểm: chạy thử bằng dữ liệu giả, đủ điểm dừng chờ duyệt.
+
+15
+00:01:04.006 --> 00:01:07.602
+Đạt thì lưu bản chuẩn trên Google Drive, ghi số phiên bản.
+
+16
+00:01:07.602 --> 00:01:10.600
+Sai chỗ nào, sửa bản chuẩn trước rồi cài lại.
+
+17
+00:01:10.600 --> 00:01:13.767
+Xong. Skill tốt là Skill được thử nhiều lần.
+
+18
+00:01:13.767 --> 00:01:17.880
+Mỗi lần AI làm sai, sửa bản chuẩn, tăng số phiên bản rồi cài lại.
+
+19
+00:01:17.880 --> 00:01:20.353
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

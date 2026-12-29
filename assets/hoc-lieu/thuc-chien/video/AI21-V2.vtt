@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.676
+Chào anh chị. Video này hướng dẫn: Google Sheets: Dashboard năm ô số bằng công thức đếm.
+
+2
+00:00:06.676 --> 00:00:09.041
+Nơi làm: Google Sheets – tab DASHBOARD.
+
+3
+00:00:09.041 --> 00:00:14.510
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+4
+00:00:14.510 --> 00:00:19.901
+Bước 1. Bấm dấu cộng ở góc dưới bên trái để thêm tab, đặt tên DASHBOARD.
+
+5
+00:00:19.901 --> 00:00:22.098
+Bước 2. Ô B1 gõ ngày báo cáo.
+
+6
+00:00:22.098 --> 00:00:26.190
+Ô A3 đến A7 gõ: Tổng, Xong, Đang làm, Chưa làm, Trễ hạn.
+
+7
+00:00:26.190 --> 00:00:28.628
+Bước 3. Cột B gõ công thức COUNTIFS theo thẻ mẫu.
+
+8
+00:00:28.628 --> 00:00:32.003
+Báo lỗi thì đổi dấu phẩy thành dấu chấm phẩy.
+
+9
+00:00:32.003 --> 00:00:38.703
+Bước 4. Chọn ô A4 đến B7, bấm Insert, rồi Chart, chọn biểu đồ cột.
+
+10
+00:00:38.703 --> 00:00:41.608
+Bước 5. Đếm tay tab VIEC, so với năm ô số.
+
+11
+00:00:41.608 --> 00:00:44.259
+Ghi một dòng: Nguồn: tab VIEC và giờ cập nhật.
+
+12
+00:00:44.259 --> 00:00:47.114
+Xong. Nếu màn hình của anh chị khác một chút,
+
+13
+00:00:47.114 --> 00:00:50.602
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+14
+00:00:50.602 --> 00:00:55.959
+Xem bảng chữ tiếng Anh trên màn hình ở slide 12.
+
+15
+00:00:55.959 --> 00:00:58.358
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

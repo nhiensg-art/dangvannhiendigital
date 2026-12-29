@@ -1230,3 +1230,10 @@ html.sl-khoa,html.sl-khoa body{overflow:hidden}
 .sl-gap[open]>summary::after{content:"Thu gọn ▴"}
 .sl-gap>summary>span{flex-basis:100%;font-size:14px;color:#526174}
 .sl-gap>.luoi-sl{padding:0 14px 16px}
+
+.vd-them{margin-top:18px}
+.vd-them>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:2px solid var(--do);border-radius:10px;font-weight:700;color:var(--do);background:#fff}
+.vd-them>summary::-webkit-details-marker{display:none}
+.vd-them>summary::after{content:"+";font-size:20px}
+.vd-them[open]>summary::after{content:"–"}
+.vd-them[open]>summary{margin-bottom:16px}

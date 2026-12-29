@@ -1234,8 +1234,8 @@
         }).join("") + "</div>";
     }
     var TC = (window.CDS && CDS.thucChien) || {};
-    function boTC(id) { return TC.bo && (DUYET || TC.tt === "duyet") ? TC.bo[id] || null : null; }
-    function nhanTC(b) { return TC.tt === "duyet" ? '<span class="tt-kh m-xanh">Đã duyệt ' + esc((b && b.duyet) || TC.duyet || "") + "</span>" : nhanNhap(); }
+    function boTC(id) { var b = TC.bo && (DUYET || TC.tt === "duyet") ? TC.bo[id] || null : null; return b && b.tt === "nhap" && !DUYET ? null : b; }
+    function nhanTC(b) { return TC.tt === "duyet" && !(b && b.tt === "nhap") ? '<span class="tt-kh m-xanh">Đã duyệt ' + esc((b && b.duyet) || TC.duyet || "") + "</span>" : nhanNhap(); }
     function mdTC(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
     var NHAN_BC = { kc: ["Đã kiểm chứng", "bc-kc"], td: ["Tái hiện để giảng dạy", "bc-td"], dk: ["Dự kiến – chưa thử", "bc-dk"] };
     function nhanBC(t) { var n = NHAN_BC[t.bc]; return n ? '<span class="bc ' + n[1] + '">' + n[0] + (t.bcNgay ? " · " + esc(t.bcNgay) : "") + "</span>" : ""; }
@@ -1384,11 +1384,26 @@
             '<section class="dai"><div class="khung"><div class="chip-hang lon ac-loc">' + nhom.map(function (n) { return '<span class="chip">' + esc(n) + "</span>"; }).join("") + "</div>" + nhanNhap() +
             '<div class="luoi-pr">' + (AC.prompt || []).map(function (p) { return thePrompt(p); }).join("") + "</div>" + (DUYET ? "" : '<p style="color:var(--than);font-size:14px;margin-top:16px">Đang hiện prompt của các chuyên đề đã có giáo trình. Prompt khác bổ sung khi giáo trình chuyên đề hoàn thiện.</p>') + tvBanXemThu() + "</div></section>";
     }
+    var VS = ((window.CDS && CDS.videoSkill) || {}).ds || [];
+    function videoSkill() {
+        if (!VS.length)
+            return "";
+        var dd = VS.filter(function (x) { return x.slideVideo.duyet; }).length;
+        return '<section class="dai" id="video-skill"><div class="khung">' + dauDai("Video", "Video hướng dẫn tạo từng Skill", VS.length + " video slide, giọng đọc AI tiếng Việt, có phụ đề" + (DUYET && dd < VS.length ? " · " + (VS.length - dd) + " video chờ anh duyệt" : "") + ". Mở xem, làm theo từng bước trên máy của anh chị.") +
+            '<p class="tc-ghi">Video slide: <b>chưa phải quay màn hình thật</b>, giao diện thật có thể khác. Cách cài Skill vào Claude, Gemini, ChatGPT xem ở video chuyên đề ' + chipCD("AI06") + ".</p>" + '<div class="vd-luoi">' +
+            VS.map(function (x, i) {
+                var s = x.slideVideo, khung = '<video class="vd-phat" controls controlsList="nodownload" disablePictureInPicture preload="none" playsinline poster="' + esc(s.anh) + '" src="' + esc(s.mp4) + '"><track kind="subtitles" srclang="vi" label="Tiếng Việt" src="' + esc(s.vtt) + '" default></video>';
+                return (i === 4 ? '</div><details class="vd-them"><summary>Xem thêm ' + (VS.length - 4) + ' video Skill</summary><div class="vd-luoi">' : "") + '<div class="vd-the" id="sk-' + esc(x.ma.toLowerCase()) + '">' + vdLX("vd-" + x.ma.toLowerCase(), khung) +
+                    '<p class="vd-nhan">Video slide · giọng đọc AI · ' + s.giay + " giây" + (s.duyet ? ' · <b class="vd-duyet">Đã duyệt nội dung ' + esc(s.duyet) + "</b>" : DUYET ? " · chờ anh duyệt" : "") + "</p>" +
+                    "<h4>" + esc(x.tieuDe) + " <small>" + esc(x.cd) + "</small></h4><p class=\"tc-ghi\">" + esc(x.muc.charAt(0).toUpperCase() + x.muc.slice(1)) + ".</p>" +
+                    "<details><summary>Các bước làm theo (" + x.nut.length + " bước)</summary><ol>" + x.nut.map(function (n) { return "<li>" + mdTC(n) + "</li>"; }).join("") + "</ol></details></div>";
+            }).join("") + "</div>" + (VS.length > 4 ? "</details>" : "") + "</div></section>";
+    }
     function acSkill() {
         var khung = (AC.khungSkill || []).map(function (x, i) { return (i + 1) + ". " + x + ":"; }).join("\n");
         return acDau("Thư viện Skill", "Skill mẫu bản đào tạo, đã loại bỏ dữ liệu riêng. Skill MASTER của tôi giữ riêng, không chuyển giao.", "Skill", "ac-skill") +
             '<section class="dai"><div class="khung ac-hai"><div class="khoi"><h2>Khung một Skill chuẩn ' + nhanNhap() + '</h2><pre class="tin" id="ac-khung-skill">' + esc(khung) + '</pre><button class="nut nut-vien nut-nho" data-chep-tu="ac-khung-skill">Sao chép khung Skill</button></div>' +
-            '<div class="khoi"><h2>Lưu ý theo nền tảng</h2><ul class="ds-gon"><li>ChatGPT, Claude, Gemini có cơ chế lưu hướng dẫn, dự án, Skill khác nhau. Không giả định giống nhau.</li><li>Viết Skill một lần ở dạng văn bản chung, lưu trên Google Drive; chuyển sang định dạng riêng khi nền tảng yêu cầu.</li><li>Kiểm tra lại tính năng hiện hành của từng nền tảng trước khi hướng dẫn.</li></ul></div></div></section>' +
+            '<div class="khoi"><h2>Lưu ý theo nền tảng</h2><ul class="ds-gon"><li>ChatGPT, Claude, Gemini có cơ chế lưu hướng dẫn, dự án, Skill khác nhau. Không giả định giống nhau.</li><li>Viết Skill một lần ở dạng văn bản chung, lưu trên Google Drive; chuyển sang định dạng riêng khi nền tảng yêu cầu.</li><li>Kiểm tra lại tính năng hiện hành của từng nền tảng trước khi hướng dẫn.</li></ul></div></div></section>' + videoSkill() +
             '<section class="dai kem"><div class="khung">' + dauDai("Danh mục", "17 Skill trong chương trình", "Lớp 1 – MASTER riêng của tôi. Lớp 2 – TRAINING EDITION cho học viên.") +
             '<div class="bang-cuon"><table class="bang-ac"><thead><tr><th>Skill</th><th>Chuyên đề</th>' + (DUYET ? "<th>MASTER (riêng)</th>" : "") + '<th>Training Edition</th></tr></thead><tbody>' +
             (AC.skill || []).map(function (s) { return "<tr><td><b>" + esc(s.ten) + "</b></td><td>" + chipCD(s.cd) + "</td>" + (DUYET ? "<td>" + (s.master ? '<span class="tt-kh m-xanh">Đang dùng</span>' : '<span class="tt-kh m-xam">Chưa có</span>') + "</td>" : "") + '<td><span class="tt-kh m-vang">Cần xây dựng</span></td></tr>'; }).join("") +

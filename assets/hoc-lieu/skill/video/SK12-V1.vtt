@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.545
+Chào anh chị. Video này hướng dẫn tạo Skill xây dựng website: sửa và thêm trang web theo một quy trình có kiểm tra,
+
+2
+00:00:07.545 --> 00:00:09.579
+không làm hỏng trang đang chạy.
+
+3
+00:00:09.579 --> 00:00:13.587
+Nơi làm: Claude, ChatGPT hoặc Gemini, và Google Drive.
+
+4
+00:00:13.587 --> 00:00:18.200
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng bất cứ lúc nào.
+
+5
+00:00:18.200 --> 00:00:22.050
+Bước 1. Chuẩn bị: địa chỉ trang web, nơi lưu mã nguồn,
+
+6
+00:00:22.050 --> 00:00:24.760
+bộ màu và chữ, danh sách việc cần sửa.
+
+7
+00:00:24.760 --> 00:00:27.625
+Bước 2. Mở AI anh chị dùng, cuộc trò chuyện mới.
+
+8
+00:00:27.625 --> 00:00:35.930
+Dán khung Skill 11 phần (nút Sao chép trên trang này), rồi gõ: "Soạn Skill xây dựng website: sửa từng việc nhỏ,
+
+9
+00:00:35.930 --> 00:00:40.120
+kiểm trên điện thoại và máy tính, ghi nhật ký thay đổi."
+
+10
+00:00:40.120 --> 00:00:44.033
+Bước 3. Thêm vào phần Giới hạn và điều cấm: không đưa mật khẩu,
+
+11
+00:00:44.033 --> 00:00:48.380
+khóa API vào mã; nội dung mới phải chờ duyệt trước khi lên trang thật.
+
+12
+00:00:48.380 --> 00:00:53.016
+Bước 4. Cài Skill theo video chuyên đề AI06, mở cuộc trò chuyện mới,
+
+13
+00:00:53.016 --> 00:01:00.380
+gõ thử: "Thêm số điện thoại vào chân trang." Xem AI có hỏi kiểm tra trên điện thoại trước khi đưa lên không.
+
+14
+00:01:00.380 --> 00:01:05.685
+Bước 5. Kiểm: mở trang trên điện thoại và máy tính, không vỡ bố cục, không lỗi.
+
+15
+00:01:05.685 --> 00:01:09.250
+Đạt thì lưu bản chuẩn trên Google Drive, ghi số phiên bản.
+
+16
+00:01:09.250 --> 00:01:12.380
+Sai chỗ nào, sửa bản chuẩn trước rồi cài lại.
+
+17
+00:01:12.380 --> 00:01:15.410
+Xong. Skill tốt là Skill được thử nhiều lần.
+
+18
+00:01:15.410 --> 00:01:19.666
+Mỗi lần AI làm sai, sửa bản chuẩn, tăng số phiên bản rồi cài lại.
+
+19
+00:01:19.666 --> 00:01:22.286
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

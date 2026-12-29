@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.261
+Chào anh chị. Video này hướng dẫn: Google Sheets: bảng danh mục và bảng đồng bộ.
+
+2
+00:00:05.261 --> 00:00:09.729
+Nơi làm: Google Sheets – tệp DANH-MUC-HE-THONG trong thư mục VAN-HANH.
+
+3
+00:00:09.729 --> 00:00:14.560
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+4
+00:00:14.560 --> 00:00:19.060
+Bước 1. Trong thư mục VAN-HANH, tạo bảng tính tên DANH-MUC-HE-THONG.
+
+5
+00:00:19.060 --> 00:00:25.780
+Bước 2. Tab DANH_MUC: mỗi thành phần một dòng gồm tên, tầng, phiên bản, nơi lưu, ngày sửa.
+
+6
+00:00:25.780 --> 00:00:32.900
+Bước 3. Tab DONG_BO: mỗi dòng một AI, ghi phiên bản đang cài, mã kiểm thử, ngày kiểm.
+
+7
+00:00:32.900 --> 00:00:39.540
+Bước 4. Tab NHAT_KY: mỗi lần sửa một dòng, ghi ngày, sửa gì, đã cài lại những AI nào.
+
+8
+00:00:39.540 --> 00:00:42.158
+Xong. Nếu màn hình của anh chị khác một chút,
+
+9
+00:00:42.158 --> 00:00:45.359
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+10
+00:00:45.359 --> 00:00:48.156
+Xem bảng chữ tiếng Anh trên màn hình ở slide 12.
+
+11
+00:00:48.156 --> 00:00:50.599
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

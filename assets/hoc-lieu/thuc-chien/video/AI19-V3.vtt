@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.118
+Chào anh chị. Video này hướng dẫn: Google Sheets: lưu câu trả lời đã duyệt và đếm khách theo kênh.
+
+2
+00:00:06.118 --> 00:00:09.311
+Nơi làm: Google Sheets – thêm trang tính mới.
+
+3
+00:00:09.311 --> 00:00:14.120
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+4
+00:00:14.120 --> 00:00:19.740
+Bước 1. Bấm dấu cộng ở góc dưới bên trái để thêm trang tính, đặt tên là Mẫu trả lời.
+
+5
+00:00:19.740 --> 00:00:24.920
+Bước 2. Mỗi dòng ghi câu khách hỏi, câu trả lời đã gửi, ngày duyệt, người duyệt.
+
+6
+00:00:24.920 --> 00:00:31.920
+Bước 3. Thêm trang tính Đo kênh với năm cột: tuần, kênh, lượt hỏi, số đơn, tỷ lệ.
+
+7
+00:00:31.920 --> 00:00:37.160
+Bước 4. Ô tỷ lệ gõ công thức lấy số đơn chia lượt hỏi, định dạng phần trăm.
+
+8
+00:00:37.160 --> 00:00:42.520
+Bước 5. Cuối tuần dán bảng đo cho AI đọc; chỉ nhờ nhận xét, không cho thêm số.
+
+9
+00:00:42.520 --> 00:00:45.181
+Xong. Nếu màn hình của anh chị khác một chút,
+
+10
+00:00:45.181 --> 00:00:48.432
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+11
+00:00:48.432 --> 00:00:51.277
+Xem bảng chữ tiếng Anh trên màn hình ở slide 12.
+
+12
+00:00:51.277 --> 00:00:53.629
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

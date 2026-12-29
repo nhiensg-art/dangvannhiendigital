@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.838
+Chào anh chị. Video này hướng dẫn: Google Sheets: nối câu trả lời và lọc khách đã đồng ý.
+
+2
+00:00:05.838 --> 00:00:08.786
+Nơi làm: Google Forms và Google Sheets.
+
+3
+00:00:08.786 --> 00:00:13.740
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+4
+00:00:13.740 --> 00:00:20.600
+Bước 1. Trong biểu mẫu, mở thẻ Responses, bấm Link to Sheets, chọn tạo bảng tính mới.
+
+5
+00:00:20.600 --> 00:00:25.520
+Bước 2. Mở bảng tính, thêm ba cột: Mã khách, Nhóm, Ngày hủy nhận.
+
+6
+00:00:25.520 --> 00:00:30.900
+Bước 3. Chọn dòng tiêu đề, bấm Data rồi Create a filter.
+
+7
+00:00:30.900 --> 00:00:35.620
+Bước 4. Lọc cột đồng ý là có và cột Ngày hủy nhận để trống.
+
+8
+00:00:35.620 --> 00:00:41.840
+Bước 5. Khi đưa cho AI, chỉ chép cột Mã khách, Nhóm và ngày; không chép tên, email.
+
+9
+00:00:41.840 --> 00:00:44.471
+Xong. Nếu màn hình của anh chị khác một chút,
+
+10
+00:00:44.471 --> 00:00:47.686
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+11
+00:00:47.686 --> 00:00:50.491
+Xem bảng chữ tiếng Anh trên màn hình ở slide 12.
+
+12
+00:00:50.491 --> 00:00:52.924
+Gặp chỗ khó, ghi lại để hỏi giảng viên.

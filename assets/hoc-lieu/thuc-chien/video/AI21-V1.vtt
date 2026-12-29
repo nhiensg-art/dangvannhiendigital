@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.547
+Chào anh chị. Video này hướng dẫn: Google Sheets: tạo bảng giao việc có danh sách trạng thái.
+
+2
+00:00:06.547 --> 00:00:11.219
+Nơi làm: Google Sheets trên trình duyệt máy tính.
+
+3
+00:00:11.219 --> 00:00:15.637
+Anh chị mở sẵn máy, làm theo từng bước, có thể bấm dừng video bất cứ lúc nào.
+
+4
+00:00:15.637 --> 00:00:20.807
+Bước 1. Mở Google Sheets, bấm Blank spreadsheet, đặt tên tệp là QUAN-LY-NHOM.
+
+5
+00:00:20.807 --> 00:00:27.168
+Bước 2. Đổi tên tab thành VIEC, gõ năm cột: Mã, Việc, Người làm, Hạn, Trạng thái.
+
+6
+00:00:27.168 --> 00:00:32.427
+Bước 3. Chọn cột Trạng thái, bấm Data, rồi Data validation, rồi Add rule.
+
+7
+00:00:32.427 --> 00:00:38.107
+Bước 4. Chọn Dropdown, gõ ba lựa chọn Xong, Đang làm, Chưa làm, rồi bấm Done.
+
+8
+00:00:38.107 --> 00:00:39.605
+Bước 5. Nhập 8 việc giả lập.
+
+9
+00:00:39.605 --> 00:00:43.091
+Ô hạn đúng kiểu ngày sẽ nằm sát lề phải của ô.
+
+10
+00:00:43.091 --> 00:00:45.971
+Xong. Nếu màn hình của anh chị khác một chút,
+
+11
+00:00:45.971 --> 00:00:49.492
+đừng lo: tên mục có thể đổi theo gói và theo thời gian.
+
+12
+00:00:49.492 --> 00:00:54.909
+Xem bảng chữ tiếng Anh trên màn hình ở slide 12.
+
+13
+00:00:54.909 --> 00:00:57.391
+Gặp chỗ khó, ghi lại để hỏi giảng viên.
