@@ -1,6 +1,6 @@
 window.CDS = window.CDS || {};
 CDS.cauHinh = {
-    phienBan: "2.2.74 · 29/12/2026",
+    phienBan: "2.2.75 · 29/12/2026",
     cheDo: "duyet",
     moRong: { congKhai: true, daoTao: true },
     anMuc: ["du-an"],
@@ -40,8 +40,7 @@ CDS.cauHinh = {
         chanTrang: {
             chucDanh: "PGĐ DA-KHDN Viettel Đồng Nai",
             diaChi: [
-                ["Đ/c", "2047 Nguyễn Ái Quốc, phường Trấn Biên, TP. Đồng Nai"],
-                ["NR", "21-03 P2 Vinhomes Central Park, 720A Điện Biên Phủ, phường Thạnh Mỹ Tây, TP.HCM"]
+                ["Đ/c", "2047 Nguyễn Ái Quốc, phường Trấn Biên, TP. Đồng Nai"]
             ]
         },
         diaBan: "Đồng Nai",
@@ -52,7 +51,7 @@ CDS.cauHinh = {
         anhNho: "assets/chan-dung-nho.webp",
         anhVuong: "assets/chan-dung-vuong.webp",
         gioiThieu: [
-            "Kỹ sư viễn thông, hơn 24 năm kinh nghiệm tại Viettel, từ kỹ thuật đến quản lý kinh doanh ở các tỉnh, thành phố, tổng công ty và thị trường nước ngoài.",
+            "Kỹ sư với hơn 24 năm trong ngành viễn thông, phần lớn tại Viettel, từ kỹ thuật đến quản lý kinh doanh ở các tỉnh, thành phố, tổng công ty và thị trường nước ngoài.",
             "Hiện phụ trách khối khách hàng doanh nghiệp của Viettel Đồng Nai: đồng hành cùng doanh nghiệp, phường xã và hộ kinh doanh trong chuyển đổi số.",
             "Cách làm việc: hiểu nhu cầu, tìm đúng nguyên nhân, tư vấn giá trị, thiết kế giải pháp, triển khai, đo hiệu quả và đồng hành lâu dài."
         ],
