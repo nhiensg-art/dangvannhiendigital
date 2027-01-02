@@ -118,10 +118,10 @@ CDS.sanPham = [
             }
         ],
         "bangGia": {
-            "ngayDoc": "2026-12-17",
+            "ngayDoc": "2027-01-02",
             "nguon": "https://tendoo.vn/",
             "ghiChu": [
-                "Giá gói chưa bao gồm 8% VAT (theo trang tendoo.vn).",
+                "Giá gói chưa bao gồm VAT. Từ 01/01/2027 thuế GTGT tính 10% (hết thời hạn giảm thuế theo Nghị quyết 204/2025/QH15); trang tendoo.vn ngày 02/01/2027 vẫn ghi 8%.",
                 "Trang ghi: giá áp dụng từ 23/05/2025 đến 31/12/2027 hoặc khi có thông báo mới."
             ],
             "nhom": [
@@ -132,6 +132,7 @@ CDS.sanPham = [
                             "ten": "Gói 1 năm",
                             "gia": 1800000,
                             "nhanGia": "Giá gói (chưa VAT)",
+                            "thueSuat": 10,
                             "dong": [
                                 [
                                     "Thời hạn",
@@ -139,7 +140,7 @@ CDS.sanPham = [
                                 ],
                                 [
                                     "Thuế VAT",
-                                    "Chưa gồm 8%"
+                                    "Chưa gồm 10%"
                                 ],
                                 [
                                     "Bao gồm",
@@ -152,6 +153,7 @@ CDS.sanPham = [
                             "ten": "Gói 2 năm",
                             "gia": 3420000,
                             "nhanGia": "Giá gói (chưa VAT)",
+                            "thueSuat": 10,
                             "dong": [
                                 [
                                     "Thời hạn",
@@ -159,7 +161,7 @@ CDS.sanPham = [
                                 ],
                                 [
                                     "Thuế VAT",
-                                    "Chưa gồm 8%"
+                                    "Chưa gồm 10%"
                                 ],
                                 [
                                     "Bao gồm",
@@ -172,6 +174,7 @@ CDS.sanPham = [
                             "ten": "Gói 3 năm",
                             "gia": 4860000,
                             "nhanGia": "Giá gói (chưa VAT)",
+                            "thueSuat": 10,
                             "dong": [
                                 [
                                     "Thời hạn",
@@ -179,7 +182,7 @@ CDS.sanPham = [
                                 ],
                                 [
                                     "Thuế VAT",
-                                    "Chưa gồm 8%"
+                                    "Chưa gồm 10%"
                                 ],
                                 [
                                     "Bao gồm",
